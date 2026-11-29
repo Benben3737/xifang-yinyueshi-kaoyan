@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>西方音乐史 · 考研备考</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f4ee;
+        --surface: #fffdf9;
+        --surface-2: #efe9dd;
+        --ink: #26221c;
+        --ink-soft: #5c554a;
+        --line: #ddd3c0;
+        --accent: #8c2b2b;
+        --accent-ink: #ffffff;
+        --teal: #1e5a54;
+        --teal-bg: #e7f0ee;
+        --plum: #5b2a4a;
+        --plum-bg: #f3e9ef;
+        --gold: #9a6b1e;
+        --gold-bg: #f6ecd4;
+        --shadow: 0 1px 3px rgba(60, 45, 20, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171512;
+          --surface: #211e1a;
+          --surface-2: #2a2620;
+          --ink: #ece5d8;
+          --ink-soft: #b3a893;
+          --line: #453e33;
+          --accent: #d97a6a;
+          --accent-ink: #1d130f;
+          --teal: #7fc4ba;
+          --teal-bg: #1d2f2c;
+          --plum: #d3a0c0;
+          --plum-bg: #33222e;
+          --gold: #dcb36a;
+          --gold-bg: #332a17;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      h1, h2, h3, .serif { font-family: "Noto Serif SC", "Songti SC", serif; }
+      a { color: var(--accent); }
+
+      /* ---------- top nav ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--surface);
+        border-bottom: 2px solid var(--accent);
+        box-shadow: var(--shadow);
+      }
+      .topbar-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 10px 16px 12px;
+      }
+      .topbar-title {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .topbar-title .name {
+        font-family: "Noto Serif SC", serif;
+        font-weight: 900;
+        font-size: 19px;
+        letter-spacing: 0.04em;
+      }
+      .topbar-title .tag {
+        font-size: 12px;
+        color: var(--ink-soft);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 1px 9px;
+        background: var(--surface-2);
+      }
+      nav.periods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      nav.periods a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 13.5px;
+        line-height: 1.3;
+      }
+      nav.periods a .yr { color: var(--ink-soft); font-size: 11.5px; margin-left: 5px; }
+      nav.periods a:hover { border-color: var(--accent); }
+      nav.periods a.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+      }
+      nav.periods a.active .yr { color: var(--accent-ink); opacity: 0.85; }
+
+      /* ---------- layout ---------- */
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 16px 64px; }
+      .page { display: none; }
+      .page.on { display: block; }
+
+      .draft-note {
+        display: inline-block;
+        background: var(--gold-bg);
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      /* ---------- home ---------- */
+      .hero h1 {
+        font-size: clamp(30px, 6vw, 46px);
+        font-weight: 900;
+        margin: 4px 0 10px;
+        line-height: 1.25;
+      }
+      .hero .lede { font-size: 17px; color: var(--ink-soft); max-width: 46em; margin: 0 0 8px; }
+      .hero .lede strong { color: var(--ink); }
+
+      section.block { margin-top: 40px; }
+      section.block > h2 {
+        font-size: 23px;
+        font-weight: 900;
+        margin: 0 0 6px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--line);
+      }
+      section.block > .sub { color: var(--ink-soft); margin: 6px 0 16px; font-size: 14.5px; }
+
+      .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 720px) { .book-grid { grid-template-columns: 1fr; } }
+      .book-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+      }
+      .book-card .role {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 0 9px;
+        margin-bottom: 8px;
+      }
+      .book-card h3 { margin: 0 0 6px; font-size: 18px; }
+      .book-card p { margin: 4px 0; font-size: 14.5px; color: var(--ink-soft); }
+      .book-card p b { color: var(--ink); }
+      .book-card .isbn { font-size: 13px; }
+      .division {
+        margin-top: 14px;
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 15px;
+      }
+
+      .exam-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 820px) { .exam-grid { grid-template-columns: 1fr; } }
+      .exam-card {
+        border-radius: 12px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .exam-card .pct { font-family: "Noto Serif SC", serif; font-size: 30px; font-weight: 900; line-height: 1.1; }
+      .exam-card h3 { margin: 4px 0 2px; font-size: 19px; }
+      .exam-card .per { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
+      .exam-card p { margin: 0; font-size: 14.5px; }
+      .exam-card.term .pct { color: var(--gold); }
+      .exam-card.short .pct { color: var(--teal); }
+      .exam-card.essay .pct { color: var(--plum); }
+      .exam-evidence {
+        margin-top: 14px;
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 14px 20px;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+      }
+      .exam-evidence b { color: var(--ink); }
+
+      .method-list { margin: 0; padding-left: 1.3em; }
+      .method-list li { margin: 6px 0; }
+      .three-q {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 14px;
+      }
+      @media (max-width: 720px) { .three-q { grid-template-columns: 1fr; } }
+      .three-q div {
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 15px;
+      }
+      .three-q div b { display: block; font-family: "Noto Serif SC", serif; font-size: 16.5px; margin-bottom: 2px; }
+
+      .timeline { display: flex; flex-direction: column; gap: 10px; }
+      .tl-item {
+        display: flex;
+        gap: 14px;
+        align-items: stretch;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 18px;
+        text-decoration: none;
+        color: var(--ink);
+        box-shadow: var(--shadow);
+      }
+      .tl-item:hover { border-color: var(--accent); }
+      .tl-num {
+        flex: 0 0 auto;
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Noto Serif SC", serif;
+        font-weight: 900;
+        font-size: 17px;
+        align-self: center;
+      }
+      .tl-body { flex: 1 1 auto; min-width: 0; }
+      .tl-body .t { font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 17.5px; }
+      .tl-body .y { color: var(--accent); font-size: 13.5px; font-weight: 700; margin-left: 8px; white-space: nowrap; }
+      .tl-body .d { color: var(--ink-soft); font-size: 14px; }
+      .tl-arrow { align-self: center; color: var(--ink-soft); font-size: 20px; flex: 0 0 auto; }
+
+      /* ---------- period pages ---------- */
+      .p-head .p-no {
+        font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent);
+      }
+      .p-head h1 { font-size: clamp(27px, 5.4vw, 40px); font-weight: 900; margin: 2px 0 2px; line-height: 1.3; }
+      .p-head .p-years { font-size: 16px; color: var(--ink-soft); margin: 0 0 4px; }
+      .p-head .p-sub { font-size: 15px; color: var(--ink-soft); margin: 0 0 14px; }
+      .kw-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+      .kw {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 14.5px;
+        font-weight: 700;
+      }
+
+      .pager { display: flex; gap: 12px; margin: 20px 0 6px; }
+      .pager a {
+        flex: 1 1 0;
+        display: flex; align-items: center; gap: 10px;
+        min-height: 56px;
+        padding: 10px 16px;
+        border: 1.5px solid var(--accent);
+        border-radius: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15.5px;
+        background: var(--surface);
+      }
+      .pager a.next { justify-content: flex-end; text-align: right; }
+      .pager a:hover { background: var(--accent); color: var(--accent-ink); }
+      .pager a .small { display: block; font-size: 12px; font-weight: 400; opacity: 0.75; }
+      .pager a.disabled { visibility: hidden; }
+      .pager.bottom { margin-top: 34px; }
+      @media (max-width: 560px) {
+        .pager { flex-direction: column; }
+        .pager a.disabled { display: none; }
+      }
+
+      .sec-head { display: flex; align-items: center; gap: 10px; margin: 34px 0 14px; }
+      .sec-head h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-head .sec-tag {
+        font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px;
+      }
+      .sec-head.know .sec-tag { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); }
+      .sec-head.termq .sec-tag { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); }
+      .sec-head.shortq .sec-tag { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal); }
+      .sec-head.essayq .sec-tag { background: var(--plum-bg); color: var(--plum); border: 1px solid var(--plum); }
+      .sec-note { color: var(--ink-soft); font-size: 14px; margin: -6px 0 14px; }
+
+      .ctable { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+      .crow { display: grid; grid-template-columns: 170px 1.2fr 1.6fr; }
+      .crow > div { padding: 11px 16px; border-top: 1px solid var(--line); font-size: 15px; }
+      .crow:first-child > div { border-top: none; }
+      .crow.head { background: var(--surface-2); }
+      .crow.head > div { font-weight: 700; font-size: 13.5px; color: var(--ink-soft); padding: 8px 16px; }
+      .crow .who { font-weight: 700; font-family: "Noto Serif SC", serif; }
+      .crow .note { color: var(--ink-soft); }
+      @media (max-width: 640px) {
+        .crow { grid-template-columns: 1fr; padding: 8px 0; }
+        .crow.head { display: none; }
+        .crow > div { border-top: none; padding: 2px 16px; }
+        .crow + .crow { border-top: 1px solid var(--line); }
+        .crow .work::before { content: "代表作："; color: var(--ink-soft); font-size: 13px; }
+        .crow .note::before { content: "要点："; color: var(--ink-soft); font-size: 13px; }
+      }
+
+      .terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .terms .term {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 13px;
+        font-size: 14.5px;
+        min-height: 36px;
+        display: inline-flex; align-items: center;
+      }
+      .terms-label { font-weight: 700; margin: 18px 0 0; font-size: 15.5px; }
+      .terms-label span { color: var(--ink-soft); font-weight: 400; font-size: 13.5px; margin-left: 6px; }
+
+      .q-card {
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow);
+      }
+      .q-card .q-type {
+        display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-bottom: 8px;
+      }
+      .q-card h3 { margin: 0 0 8px; font-size: 17.5px; line-height: 1.55; font-weight: 700; }
+      .q-card .hint { margin: 0; font-size: 14.5px; }
+      .q-card .hint b { font-weight: 700; }
+      .q-card .real {
+        display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 700;
+        background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 2px 9px;
+      }
+      .q-card.shortq { background: var(--teal-bg); border: 1px solid var(--teal); }
+      .q-card.shortq .q-type { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .q-card.shortq .q-type { color: #12211f; } }
+      .q-card.shortq .hint { color: var(--ink); }
+      .q-card.essayq { background: var(--plum-bg); border: 1px solid var(--plum); }
+      .q-card.essayq .q-type { background: var(--plum); color: #fff; }
+      @media (prefers-color-scheme: dark) { .q-card.essayq .q-type { color: #241423; } }
+      .q-card.termq { background: var(--gold-bg); border: 1px solid var(--gold); }
+      .q-card.termq .q-type { background: var(--gold); color: #fff; }
+      @media (prefers-color-scheme: dark) { .q-card.termq .q-type { color: #2a1f08; } }
+      .q-card.termq .ans-text { margin: 0; font-size: 15px; }
+      .q-card .ans-para { margin: 0 0 12px; font-size: 15px; }
+      .q-card .ans-para:last-child { margin-bottom: 0; }
+
+      /* ---------- key-phrase highlighting ---------- */
+      .key { color: #b91c1c; }
+      @media (prefers-color-scheme: dark) { .key { color: #f0968e; } }
+
+      /* ---------- filled (示范期) additions ---------- */
+      .filled-badge {
+        display: inline-block;
+        background: var(--teal);
+        color: #fff;
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      @media (prefers-color-scheme: dark) { .filled-badge { color: #12211f; } }
+      .tl-status {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 1px 9px;
+        margin-left: 8px;
+        vertical-align: 2px;
+        white-space: nowrap;
+      }
+      .tl-status.done { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal); }
+      .tl-status.todo { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
+      .ans-label {
+        display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-bottom: 8px;
+        background: var(--surface); color: var(--ink); border: 1px solid currentColor;
+      }
+      ol.ans-points { margin: 0; padding-left: 1.6em; font-size: 15px; }
+      ol.ans-points li { margin: 7px 0; }
+      ol.ans-points li b { font-weight: 700; }
+      .essay-part { margin: 12px 0; font-size: 15px; }
+      .essay-part .ep-title { font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 16px; display: block; margin-bottom: 2px; }
+      .demo-text {
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 15px;
+        margin: 6px 0 4px;
+      }
+      .demo-label { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+
+      .defn-group-title {
+        font-size: 19px;
+        font-weight: 900;
+        margin: 26px 0 12px;
+        padding: 8px 14px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .defn-group-title:first-of-type { margin-top: 4px; }
+
+      /* ---------- in-page text editing ---------- */
+      .edit-toggle-btn {
+        margin-left: auto;
+        min-height: 38px;
+        padding: 6px 14px;
+        border: 1.5px solid var(--accent);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .edit-toggle-btn:hover { background: var(--accent); color: var(--accent-ink); }
+      body.editing .edit-toggle-btn { background: var(--accent); color: var(--accent-ink); }
+      .edit-bar {
+        display: none;
+        background: var(--gold-bg);
+        border-bottom: 2px solid var(--gold);
+      }
+      body.editing .edit-bar { display: block; }
+      .edit-bar-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        align-items: center;
+      }
+      .edit-bar .rule { flex: 1 1 320px; font-size: 14px; line-height: 1.6; }
+      .edit-bar .rule b { font-size: 15px; }
+      .export-btn {
+        min-height: 44px;
+        padding: 9px 20px;
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 15.5px;
+        font-weight: 900;
+        cursor: pointer;
+        font-family: inherit;
+        box-shadow: var(--shadow);
+      }
+      .exit-edit-btn {
+        min-height: 44px;
+        padding: 9px 16px;
+        border: 1.5px solid var(--ink-soft);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      body.editing [contenteditable="true"] {
+        outline: 1.5px dashed var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+        cursor: text;
+      }
+      body.editing [contenteditable="true"]:focus {
+        outline: 2px solid var(--accent);
+        background: var(--surface);
+      }
+      .fmt-toolbar {
+        position: fixed;
+        z-index: 200;
+        display: none;
+        flex-wrap: wrap;
+        gap: 4px;
+        max-width: calc(100vw - 16px);
+        background: var(--ink);
+        border-radius: 10px;
+        padding: 6px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+      .fmt-toolbar.show { display: flex; }
+      .fmt-toolbar button {
+        min-height: 36px;
+        padding: 5px 11px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--bg);
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+      }
+      .fmt-toolbar button:hover { background: rgba(255, 255, 255, 0.18); }
+      .fmt-toolbar button.fmt-red { color: #ff9d94; }
+      .fmt-toolbar button.fmt-u { text-decoration: underline; }
+      .fmt-toolbar button.fmt-s { text-decoration: line-through; }
+      .fmt-toolbar button.fmt-b { font-weight: 900; }
+
+      footer.site {
+        border-top: 1px solid var(--line);
+        margin-top: 10px;
+        padding: 20px 16px 34px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 13.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-title">
+          <span class="name">西方音乐史 · 考研备考</span>
+          <span class="tag">框架版 · 答案逐期填充中</span>
+          <button type="button" class="edit-toggle-btn" id="edit-toggle">✎ 编辑文字</button>
+        </div>
+        <nav class="periods" id="topnav" aria-label="时期导航"></nav>
+      </div>
+    </header>
+
+    <div class="edit-bar" id="edit-bar">
+      <div class="edit-bar-inner">
+        <p class="rule"><b>正在编辑文字。</b>点任意虚线框内的文字即可直接改字；选中文字会浮出工具条，可标红、画线、加粗。<br />注意：页面内改动只在当前页面生效，点「导出修改版网页」下载保存后才算存住；把导出文件发回助手即可同步更新公开版。</p>
+        <button type="button" class="export-btn" id="export-btn">⬇ 导出修改版网页</button>
+        <button type="button" class="exit-edit-btn" id="exit-edit">退出编辑</button>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <!-- ================= 首页 ================= -->
+      <div class="page" id="page-home">
+        <div class="hero">
+          <span class="draft-note">框架版 · 每期知识点框架与示例题已搭好，完整答案逐期填充中</span>
+          <h1>西方音乐史 · 考研备考</h1>
+          <p class="lede">以于润洋《西方音乐通史》的七编分期为纲，<strong>一个时期一个页面</strong>；内容按考研两大题型组织——<strong>名词解释打覆盖、简答（论述）练史论</strong>。先把整条时间线走通，再逐期把答案填满。</p>
+        </div>
+
+        <section class="block">
+          <h2>参考书目 · 核实卡片</h2>
+          <p class="sub">两本书名都已按出版社著录核对过，购书与引用以核实后的书名为准。</p>
+          <div class="book-grid">
+            <div class="book-card">
+              <span class="role">主线精读</span>
+              <h3>《西方音乐通史》（音乐卷）</h3>
+              <p><b>于润洋 主编</b> · 上海音乐出版社</p>
+              <p>属「中国艺术教育大系」，与你说的那本对得上，核实无误。2001 年初版，<b>2016 修订版</b>现行，是各校考研最常列的主教材，本站分期即以它为纲。</p>
+              <p class="isbn">ISBN 9787805539508</p>
+            </div>
+            <div class="book-card">
+              <span class="role">按讲速览查漏</span>
+              <h3>《西方音乐通史教程》</h3>
+              <p><b>姚亚平 主编</b>（凌宪初等编写）· 中央音乐学院出版社</p>
+              <p>你说的「姚亚平的西方音乐通史」确有其书，准确书名带「<b>教程</b>」二字，2005 年出版。部分高校书目把它简写成《西方音乐通史》，购书、引用时以带「教程」二字的为准。</p>
+              <p class="isbn">ISBN 9787810961066</p>
+            </div>
+          </div>
+          <div class="division"><b>分工：</b>于本主线精读——简答（论述）的话语体系与它最贴合；姚本按讲速览、查漏补缺；姚亚平的观念史视角（如《西方音乐的观念》）可作简答（论述）的立意素材。</div>
+        </section>
+
+        <section class="block">
+          <h2>题型总览 · 两大题型，两种答法</h2>
+          <p class="sub">分值量级以多校考试大纲核实。先分清题型，再谈复习——两类题考的根本不是一回事。</p>
+          <div class="exam-grid">
+            <div class="exam-card term">
+              <div class="pct">约 20%</div>
+              <h3>名词解释</h3>
+              <div class="per">每条 300–500 字 · 考「点」</div>
+              <p>一句话定性 ＋ 核心特征 ＋ 代表人物或作品一例，求准、求全——拼的是覆盖面，靠每期的名词解释条目逐条过。</p>
+            </div>
+            <div class="exam-card short">
+              <div class="pct">其余约 80%</div>
+              <h3>简答（论述）</h3>
+              <div class="per">每篇 800–1000 字 · 考「线」与「面」</div>
+              <p>简答与论述是同一种论述式作答，写法相同，只是篇幅与分值不同。史论结合——开头立论，主体分段（风格判断 ＋ 作品例证），结尾评价定位；只罗列史实不得高分。</p>
+            </div>
+          </div>
+          <div class="exam-evidence">
+            <b>真题例证（杭州师范大学）：</b>真题中名词解释约占 20%，其余为简答与论述式题目（二者写法相同、篇幅与分值不同）。2009 年真题西史部分——名词解释 3 选 2（Organum、Sarabande、Mannheim School）；简答 4 选 3（例：简述蒙特威尔第的艺术成就）；论述 18 分（德奥艺术歌曲在浪漫主义时期的产生与发展）。本站第 4、6、8 期的示例题中已标出对应的真题原题。
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>复习主线</h2>
+          <ul class="method-list">
+            <li><b>时期为纲、人物体裁为目、术语为点</b>——先把八个时期排成一条线，再往线上挂人和作品，最后落实到名词解释的「点」。</li>
+            <li><b>纵向</b>按时期推进，一期一期吃透；<b>横向</b>在冲刺期按体裁史、风格比较专题重组，专供简答（论述）调用。</li>
+          </ul>
+          <div class="three-q">
+            <div><b>一问 · 风格关键词是什么</b>这一期的音乐听起来、写起来是什么样。</div>
+            <div><b>二问 · 比前一时期变了什么</b>变化点就是简答（论述）最爱考的地方。</div>
+            <div><b>三问 · 为什么变</b>社会、宗教、技术、观念——原因层是简答（论述）拉开分差的地方。</div>
+          </div>
+        </section>
+
+        <section class="block">
+          <h2>时期时间线 · 八页入口</h2>
+          <p class="sub">点任意一期进入该时期页；每页顶部也有上一期 / 下一期大按钮，可以一期一期顺着走。</p>
+          <div class="timeline" id="timeline"></div>
+        </section>
+      </div>
+
+      <!-- 时期页由脚本按统一结构生成 -->
+      <div id="period-pages"></div>
+    </main>
+
+    <footer class="site">西方音乐史 · 考研备考框架站 —— 知识点框架与示例题先行，完整答案逐期填充。</footer>
+
+    <div class="fmt-toolbar" id="fmt-toolbar" role="toolbar" aria-label="文本处理">
+      <button type="button" class="fmt-red" data-fmt="key">标红</button>
+      <button type="button" data-fmt="unkey">取消标红</button>
+      <button type="button" class="fmt-u" data-fmt="underline">下划线</button>
+      <button type="button" data-fmt="underline">取消下划线</button>
+      <button type="button" class="fmt-s" data-fmt="strike">删除线</button>
+      <button type="button" class="fmt-b" data-fmt="bold">加粗</button>
+      <button type="button" data-fmt="clear">清除格式</button>
+    </div>
+
+    <script>
+      var PERIODS = [
+        {
+          name: "古代希腊与罗马音乐",
+          nav: "古代希腊与罗马",
+          years: "约公元前8世纪 — 公元5世纪（476 西罗马帝国灭亡）",
+          navYears: "前8世纪—476",
+          sub: "",
+          desc: "单音音乐与理论奠基——西方音乐的源头",
+          filled: true,
+          badgeText: "名词解释已并入· 简答（论述）已填答案",
+          statusText: "名词解释已并入· 简答（论述）已填答案",
+          keywords: ["单音音乐", "音乐与诗歌舞蹈一体", "音乐伦理观", "理论奠基"],
+          composers: [
+            ["毕达哥拉斯", "—（理论家）", "提出音程数比理论，奠定西方音律学基础"],
+            ["柏拉图", "—（哲学家）", "音乐伦理学说：调式影响人的品格，音乐关乎城邦治理"],
+            ["亚里士多德", "—（哲学家）", "模仿说与净化说，论音乐的教育与情感作用"],
+            ["塞基洛斯", "《塞基洛斯墓志铭》", "现存最完整的古希腊乐曲，刻于墓碑之上"],
+            ["安布罗斯", "安布罗斯圣咏", "早期基督教礼拜歌调，米兰主教，承前启后"]
+          ],
+          defns: [
+            { name: "荷马史诗", ans: "《荷马史诗》是形成于约公元前8世纪的<span class='key'>两部大型史诗</span>，包括《伊利亚特》和《奥德赛》，相传由盲诗人荷马在民间短歌的基础上记载编纂而成，实为<span class='key'>集体口头创作经行吟诗人长期传唱的结晶</span>。两部史诗各24卷、各一万余行：《伊利亚特》以公元前12世纪的特洛伊战争为题材，截取战争第十年中51天的事件；《奥德赛》写英雄奥德修斯战后漂流十年返乡。史诗取材精要，叙述生动，反映了公元前12世纪至前8世纪的希腊社会状况。演唱时采用<span class='key'>「扬抑抑格六音步」（英雄诗体）</span>写作，节奏感强烈，由行吟诗人边弹里拉琴边诵唱，进行口头传播。《荷马史诗》是<span class='key'>古希腊文学与音乐的源头</span>，史诗诵唱是<span class='key'>希腊最早有记载的职业音乐活动</span>，其格律为后世史诗所宗。" },
+            { name: "抒情诗", ans: "抒情诗是<span class='key'>诗歌与音乐相结合的独唱歌曲</span>，形成于公元前8世纪。约公元前8—前6世纪，随着城邦形成与个人意识觉醒，抒情诗取代史诗成为主要诗歌体裁；它由抒情诗人自创自唱，诗人即音乐家，本质上是<span class='key'>「诗乐一体」的歌曲</span>。一般分为<span class='key'>笛歌和琴歌两种</span>：笛歌用阿夫洛斯管伴奏演唱，包含以六音步加五音步双行体写成的哀歌体，多为挽歌、战歌；琴歌用里尔琴伴奏演唱。代表诗人有创抑扬格的阿基罗库斯、斯巴达琴歌名家泰尔潘德（传说将里拉琴增至七弦）、阿尔凯奥斯和<span class='key'>女诗人萨福</span>（约前630—前570，累斯博斯岛，作爱情诗，存诗9卷、多为残篇）。抒情诗分独唱抒情诗与合唱抒情诗两类，后者通向颂歌。它确立了<span class='key'>个人情感表达的音乐传统</span>，其格律形式为后世欧洲诗歌所继承。" },
+            { name: "颂歌", ans: "颂歌是为祭祀、庆典、竞技胜利等重大仪式写作的诗歌，以华美的合唱形式演唱，唱时伴有舞蹈和乐器演奏，格律较为自由，是希腊<span class='key'>诗、乐、舞三位一体</span>的典型形态。颂歌的合唱队载歌载舞，结构上分<span class='key'>「正旋—反旋—合旋」</span>三段对应。按所颂神祇分为太阳神颂歌和<span class='key'>酒神颂歌</span>两种：前者用于赞美太阳神阿波罗，用基萨拉琴伴奏，庄重明朗；后者是在酒神节上演唱的狂野歌舞，用阿夫洛斯管伴奏，激越奔放，后演变为古希腊悲剧。创作合唱颂歌的诗人有阿尔克曼（前7世纪，作少女合唱歌）、斯特西科罗斯（叙事性合唱抒情诗）和品达（约前518—前438），<span class='key'>品达为颂歌最高代表</span>，其《凯旋颂》歌颂奥林匹克等竞技会的优胜者，存世44首。颂歌体现了古希腊音乐与宗教仪式、城邦生活的紧密结合，酒神颂歌<span class='key'>更直接孕育了西方戏剧</span>。" },
+            { name: "古希腊悲剧", ans: "古希腊悲剧是<span class='key'>公元前6世纪末起源于雅典的戏剧形式</span>，源于酒神狄奥尼索斯祭祀中的酒神颂歌，「悲剧」一词意为<span class='key'>「山羊之歌」</span>；传说泰斯庇斯（约前534年）让一名演员脱离歌队与之对话，被视为悲剧的开端。<span class='key'>三大悲剧家</span>为：埃斯库罗斯（约前525—前456，「悲剧之父」，增设第二演员，存《被缚的普罗米修斯》《俄瑞斯忒亚》）、索福克勒斯（约前496—前406，增设第三演员，存《俄狄浦斯王》）、欧里庇得斯（约前480—前406，长于心理刻画，存《美狄亚》）；三人共作近三百部，完整传世三十二部。悲剧是<span class='key'>诗、乐、舞结合的综合艺术</span>：由演员的道白、歌唱与合唱队的合唱歌（进场歌、合唱歌、退场歌）交替组成，合唱承担评论剧情、抒发情感与分场的功能，伴奏乐器为阿夫洛斯管与里拉琴，音乐是不可分割的组成部分。悲剧在雅典酒神大节上竞赛上演，由城邦资助并设奖。亚里士多德《诗学》为悲剧下定义：对严肃行动的模仿，能<span class='key'>引起怜悯与恐惧而使情感得到净化</span>。古希腊悲剧被视为<span class='key'>后世西方戏剧与歌剧的远古源头</span>。" },
+            { name: "古希腊四声音阶调式", ans: "古希腊音阶理论<span class='key'>以四音列为基本单位</span>：由四个音构成、首尾相隔纯四度，按内部音程排列分为三种「类」——自然音类（半音—全音—全音）、半音类与四分音类（等音类，含四分之一音）。四音列以「连接」或「分离」的方式叠加，构成小完全体系与跨两个八度的<span class='key'>「大完全体系」</span>，成为希腊音阶的总框架。在此基础上形成以不同四音列组合与音高位置命名的调式，如多利亚、弗里吉亚、利底亚、混合利底亚等；各调式被赋予<span class='key'>不同的伦理性格</span>：多利亚刚毅庄重、弗里吉亚激奋、利底亚柔媚。其理论来源是毕达哥拉斯学派的<span class='key'>数比学说（八度2:1、五度3:2、四度4:3、全音9:8）</span>，亚里斯多克塞努斯《和声要素》（前4世纪）则强调听觉经验，是现存最早的系统乐理著作。四音列与调式学说经波爱修斯传入中世纪，成为<span class='key'>教会调式理论的源头</span>（名称沿用而结构已变，不可混同）。" }
+          ],
+          shorts: [
+            { q: "简述古希腊音乐理论的主要成就。",
+              paras: [
+                "古希腊是<span class='key'>西方音乐理论的发源地</span>，其理论成就集中在音程数理化、音阶调式体系、记谱法与理论著述四个方面，并经中世纪的传承深刻影响了整个西方乐理体系。",
+                "首先，音程关系的数理化。约公元前6世纪，毕达哥拉斯以单弦琴实验确立了弦长比与协和音程的关系：八度为2:1、纯五度为3:2、纯四度为4:3、全音为9:8。音乐由此首次成为可以计算、可以验证的科学，而不再只是感性经验；<span class='key'>毕达哥拉斯学派</span>更由音程数比推想宇宙的和谐秩序，提出<span class='key'>「天体音乐」的哲学观念</span>，把音乐提升到认识宇宙与灵魂的高度。",
+                "其次，音阶与调式体系的建立。古希腊人以四音列为基本单位，按内部音程构成分为自然、半音、四分音三类，四音列叠合构成跨两个八度的<span class='key'>「大完全体系」</span>；在四音列的不同组合与音高位置上，形成多利亚、弗里吉亚、利底亚、混合利底亚等调式，并建立起调式伦理学说，认为不同调式具有不同的性格与情感效应——这一学说把音阶组织与美学判断联系了起来。",
+                "再次，记谱法的发明。约公元前3世纪起，古希腊出现了<span class='key'>字母记谱法</span>，分声乐谱与器乐谱两套符号体系，这是西方最早的记谱系统。存世实证如刻于墓碑的<span class='key'>《塞基洛斯墓志铭》</span>（约公元1—2世纪），是现存最完整的古希腊乐曲，证明这套记谱法确实记录下了可歌唱的旋律。",
+                "最后，理论著述的奠基与传承。亚里斯多克塞努斯的<span class='key'>《和声要素》</span>（前4世纪）主张以听觉经验修正纯粹数比的教条，是现存最早的系统乐理著作；托勒密《谐学》调和数理与听觉两派。公元6世纪初，<span class='key'>波爱修斯</span>在《音乐原理》中把希腊乐理拉丁化，提出宇宙之乐、人体之乐、器乐之乐的三分，并使音乐进入中世纪大学的「四艺」之列。",
+                "综上，古希腊音乐理论完成了从数比、体系、记谱到著述的完整奠基，其概念框架经波爱修斯传入中世纪，成为教会调式与西方乐理的源头。",
+                "从方法论上看，希腊乐理还留下了两种对立而互补的研究路径：毕达哥拉斯学派以数比推演音阶，强调音乐的数学本质；亚里斯多克塞努斯则以听觉为最高裁判，把音程、音阶作为感知对象来描述。这一『理性与听觉』之争贯穿了此后两千年的音乐理论史，文艺复兴的律学论争、近代的平均律之争，都是它的回声。"
+              ] },
+            { q: "简述古希腊音乐的社会功能学说。",
+              paras: [
+                "古希腊音乐与诗歌、舞蹈、戏剧、祭祀和教育不可分割，哲学家普遍认为音乐能够作用于人的灵魂与城邦秩序，由此形成系统的社会功能学说，其核心是<span class='key'>音乐的伦理教化功能</span>。",
+                "<span class='key'>柏拉图</span>是教化论的主要奠基者。他在《理想国》《法律篇》中主张，「音乐」（原义涵盖缪斯庇护的诗、乐、舞整体）是护卫者教育的首要科目，因为节奏与调式能直接渗入灵魂、塑造性格：他推崇刚毅的<span class='key'>多利亚调式</span>与节制的弗里吉亚调式，排斥柔媚的利底亚等调式以及阿夫洛斯、多弦里拉等易于煽情的乐器，甚至主张对音乐创新严加审查，以防新的音调败坏城邦风尚。在柏拉图看来，音乐风格的变迁会动摇城邦的根本秩序，音乐教育因而是政治问题。",
+                "<span class='key'>亚里士多德</span>在《政治学》第八卷中把音乐的社会功能系统化为三重：其一是教育——音乐能养成德性，儿童应亲身学唱学琴，但他同时批评过度专业化的炫技训练，认为那会使人流于匠气；其二是<span class='key'>净化</span>——宗教狂热的旋律能宣泄积压的情感、使人恢复平静，他的悲剧净化说与此一脉相通；其三是<span class='key'>闲暇消遣</span>——音乐是自由民在闲暇中从事的理性娱乐，能陶冶性情、增进判断。这一三分法比柏拉图更全面，也更宽容。",
+                "这些学说在城邦实践中得到印证：斯巴达以军歌、战歌陶铸尚武精神，提尔泰奥斯的战歌即为显例；雅典设有音乐学校，戏剧节与竞技会中的音乐比赛皆由城邦组织、资助，音乐从来不是私人消遣，而是公共生活的一部分。",
+                "总之，古希腊的社会功能学说确立了西方<span class='key'>「音乐塑造人」的传统</span>：它经波爱修斯与中世纪教会音乐观延续下来，至文艺复兴又被人文主义者重新标举，成为西方音乐教育思想的源头。",
+                "还要看到，这一学说并非纯粹的书斋理论：它直接塑造了希腊的音乐实践——城邦对乐器、调式的取舍，戏剧竞赛与体育竞技中音乐的设置，乃至军乐的编制，无不以『音乐影响性情』为前提。正因如此，古希腊音乐在社会生活中的地位远高于后世：它既是艺术，也是伦理与政治的工具。因此，评价希腊音乐，不能只看其旋律遗存，更要看它在城邦生活中承担的教化与治理功能。"
+              ] }
+          ],
+          essay: { q: "论古希腊音乐对后世西方音乐的影响。",
+            ans: {
+              intro: "古希腊音乐实物乐谱极少（现存最完整者为《塞基洛斯墓志铭》），其影响主要不在作品本身，而在<span class='key'>理论、美学观念与体裁传统三条线索</span>上，是西方音乐的<span class='key'>奠基性源头</span>。",
+              parts: [
+                ["第一段 · 理论遗产", "音程数比 → 中世纪音律学与调式理论的基础；字母记谱 → 纽姆记谱的源头；<span class='key'>教会调式承袭希腊调式名称与体系</span>。"],
+                ["第二段 · 美学观念", "音乐伦理、模仿说、数比和谐的观念 → 文艺复兴人文主义音乐观与<span class='key'>巴洛克情感论的思想源头</span>。"],
+                ["第三段 · 体裁传统", "悲剧合唱与酒神颂 → 文艺复兴末期佛罗伦萨卡梅拉塔复兴古希腊悲剧的努力，<span class='key'>直接催生歌剧</span>；独唱与合唱的分野影响后世声乐体裁。"]
+              ],
+              outro: "希腊音乐是西方音乐的源头活水——理论奠基、观念奠基、体裁奠基；后世每一次「复古」（文艺复兴、古典主义）本质上都是一次<span class='key'>向希腊的回归</span>。"
+            } }
+        },
+        {
+          name: "中世纪音乐",
+          nav: "中世纪",
+          years: "约 476 — 1450",
+          navYears: "476—1450",
+          sub: "",
+          desc: "教会中心，格里高利圣咏与复调的诞生",
+          filled: true,
+          badgeText: "名词解释已并入· 简答（论述）已填答案",
+          statusText: "名词解释已并入· 简答（论述）已填答案",
+          keywords: ["教会中心", "格里高利圣咏", "复调诞生", "记谱法演进"],
+          composers: [
+            ["莱奥南", "《奥尔加农曲集》", "圣母院乐派先驱，编订教会全年用奥尔加农"],
+            ["佩罗坦", "四声部奥尔加农《众人皆见》", "把奥尔加农推进到三、四声部，节奏模式成熟"],
+            ["马肖", "《圣母弥撒》、等节奏经文歌", "「新艺术」代表，第一部由单一作曲家完成的完整弥撒"],
+            ["兰迪尼", "抒情歌曲（巴拉塔）", "意大利 Trecento（十四世纪）代表作曲家"],
+            ["希尔德加德·冯·宾根", "礼拜剧《道德剧》", "女作曲家，圣咏与礼拜剧创作，存世作品丰富"]
+          ],
+          defns: [
+            { name: "格里高利圣咏（Gregorian Chant）", ans: "罗马教会圣咏，俗称「格里高利圣咏」或「格里高利素歌」，以教皇格里高利一世（590—604在位）命名（相传由他整理，实为后世附会），实际定型于8—9世纪<span class='key'>加洛林王朝</span>推行礼仪统一的过程中，融合了罗马圣咏与高卢圣咏的因素。它是中世纪天主教会音乐最重要的体裁：<span class='key'>无固定节拍、无伴奏的单声部歌曲</span>，歌词来自《圣经》，由教堂唱诗班以拉丁文演唱，在日课和弥撒仪式中应用。旋律以级进为主、大跳后多反向回收，音域狭窄，建立在<span class='key'>教会调式</span>基础上，风格肃穆节制。词曲结合分音节式（一字一音）、纽姆式（一字数音）、<span class='key'>花唱式</span>（一字多音，如「哈利路亚」尾腔可达数十音）三型；演唱有独唱、齐唱、交替唱、应答唱等形式。附加段、继叙咏和教仪剧是圣咏的衍生物，在9世纪以后得到发展。格里高利圣咏是<span class='key'>中世纪教会音乐的核心</span>，其统一与传播推动了纽姆谱与记谱法的演进，并成为<span class='key'>一切复调音乐的根基</span>。" },
+            { name: "游吟诗人", ans: "中世纪的贵族阶层诗人音乐家，<span class='key'>11—13世纪欧洲世俗歌曲的代表</span>。发源于法国普罗旺斯地区，南部游吟诗人称为<span class='key'>「特罗巴杜尔」</span>（盛期约1130—1210），北部称为「特鲁韦尔」；他们用方言而非拉丁文写作，是<span class='key'>欧洲最早的方言抒情诗人</span>。德国的游吟诗人称为「恋诗歌手」。他们写作单声部世俗歌曲，中心题材是<span class='key'>「宫廷之恋」</span>——对理想化贵妇人的仰慕，内容也包括时事评判和英雄史诗，运用田园恋歌、破晓歌（晨歌）、挽歌、维勒莱、回旋歌、叙事歌等体裁写作。音乐上多为音节式旋律，音域在八度以内，常用教会调式与分节歌形式。特罗巴杜尔存诗约2600首、旋律约300首，代表人物有伯尔纳·德·旺塔多恩；德国代表为<span class='key'>瓦尔特·冯·德尔·福格威德</span>。游吟诗人的歌曲与教会音乐平行发展，确立了欧洲抒情歌曲与爱情诗的传统。" },
+            { name: "奥尔加农（Organum）", ans: "<span class='key'>中世纪最早的复调音乐形式</span>和作曲手法，约见于公元9—10世纪的音乐记载中：在格里高利圣咏（定旋律）之上或之下附加一个声部。最初见于《音乐手册》记载的<span class='key'>「平行奥尔加农」</span>——附加声部在圣咏下方平行四度或五度进行，可由同度始、渐离至四五度、复归同度；11世纪发展为声部移至上方、音对音进行的「自由奥尔加农」，反向与斜向增多；12世纪圣马歇尔乐派发展出<span class='key'>「华丽奥尔加农」</span>——下方定旋律拉长为持续音（tenor一词由此而来），上方声部自由花唱；圣母院乐派又发展出上方声部使用节奏模式的「有量奥尔加农」。声部数也由二声部扩展到三、四声部（佩罗坦《众人皆见》）。奥尔加农标志着西方音乐<span class='key'>由单声部进入复调时代</span>，定旋律技法、节奏模式与<span class='key'>有量记谱</span>均由此生发。" },
+            { name: "经文歌（Motet）", ans: "形成于13世纪的多声部复调音乐体裁，<span class='key'>在克劳苏拉的基础上形成</span>——在克劳苏拉的上方声部填入新歌词（法语mot意为「词」，故名motet）。通常为三声部：低音定旋律声部采用格里高利圣咏曲调，拉丁文、长时值演唱（多由乐器演奏），上方第二和第三声部自由创作，用法语演唱宗教或世俗内容歌词，形成<span class='key'>多文本、多语言叠置</span>的独特织体。13世纪经文歌的代表作曲家有佩罗坦、弗朗科等，弗朗科确立了有量记谱的规则，彼得·德·克鲁斯使上方声部节奏更为细分流动。14世纪「新艺术」时期出现<span class='key'>等节奏经文歌</span>，定旋律的节奏型与旋律型周期错位重复，大师为维特里和马肖。经文歌是<span class='key'>中世纪最重要的复调体裁之一</span>，标志着复调由礼仪功能走向<span class='key'>独立的艺术表达</span>。" },
+            { name: "巴黎圣母院乐派", ans: "巴黎圣母院是<span class='key'>12—13世纪欧洲教堂音乐的中心</span>、发展复调音乐的重要基地，与哥特式建筑的兴盛同步，聚集了大批出色的作曲家，使这一时期的欧洲复调音乐臻于登峰造极的境地，被视为<span class='key'>「古艺术」的核心</span>。乐派成员大多佚名，主要依据13世纪英国学生「佚名四世」的记述得知。<span class='key'>莱奥南</span>和<span class='key'>佩罗坦</span>是仅有的留下名字的两位巨匠：莱奥南被称为「最伟大的奥尔加农作曲家」，编成供全年礼仪使用的二声部奥尔加农全集《奥尔加农大全》；佩罗坦则有「最杰出的第斯康特作曲家」的美誉，他修订《大全》、写作大量替代克劳苏拉，并作三、四声部奥尔加农（《众人皆见》《君王就座》）。奥尔加农、克劳苏拉、孔杜克图斯与早期经文歌四种体裁在此成型，<span class='key'>六种节奏模式</span>得到系统运用。圣母院乐派是<span class='key'>中世纪复调音乐的第一个高峰</span>。" },
+            { name: "克劳苏拉（Clausula）", ans: "<span class='key'>圣母院乐派的一种复调片段</span>：奥尔加农内部对应圣咏花唱段落的部分，改用<span class='key'>第斯康特风格</span>写成——以圣咏片段为定旋律并以节奏型反复组织，上方一至二个声部与之大体音对音地按节奏模式进行，速度明显快于奥尔加农的花唱段落。佩罗坦等人大量写作「替代克劳苏拉」，用以替换旧奥尔加农中的相应段落，克劳苏拉由此逐渐成为可独立流传的曲目集合。13世纪在克劳苏拉的上方声部另加新歌词，遂演变为经文歌——克劳苏拉是<span class='key'>经文歌的直接前身</span>。克劳苏拉是节奏模式运用最集中的场合，是<span class='key'>复调节奏组织化的关键环节</span>。其定旋律取自圣咏中同一音上拖长花腔的段落（多为『哈利路亚』『本尼迪克图斯』等词的尾腔），故克劳苏拉常以圣咏的起始词命名，如《坦图姆》《因塞库卢姆》。它把圣咏最富歌唱性的片段抽出来独立加工，是中世纪作曲家<span class='key'>展示节奏与对位技巧的实验场</span>。" },
+            { name: "第斯康特（Descant）", ans: "中世纪复调形式之一，12世纪兴起，<span class='key'>意为「分开歌唱」</span>：在圣咏定旋律的上方加写一个对位声部，两声部以大体相同的速度、按节奏模式作<span class='key'>音对音</span>（或近音对音）进行，音程以八度、五度等协和音程为骨架，声部进行以反向、斜向为主。它与华丽奥尔加农形成对比：后者定旋律拉成长音、上方自由花唱；第斯康特则定旋律不再拉长，两声部节奏相称。第斯康特主要用于圣咏的花唱段落，即克劳苏拉的写作风格；圣母院乐派将其系统化，<span class='key'>佩罗坦被誉为最杰出的第斯康特作曲家</span>。第斯康特使复调各声部在节奏上获得独立组织，是<span class='key'>有量音乐与后世对位法的起点</span>。理论家以『音对音』称其原则，这一拉丁术语即后来<span class='key'>『对位』（counterpoint）一词的来源</span>。第斯康特与奥尔加农并非两种体裁，而是同一部奥尔加农内部并存的两种写作方式：抒情段落用花唱，庄严段落用第斯康特。" },
+            { name: "孔杜克图斯（Conductus）", ans: "12—13世纪圣母院乐派的<span class='key'>拉丁文复调歌曲</span>（亦有单声部者）。与奥尔加农、克劳苏拉根本不同的是：它的歌词与旋律均为新创作，定旋律不取材于现成圣咏——这是中世纪少数<span class='key'>「全创作型」的复调体裁</span>，显示作曲家<span class='key'>摆脱圣咏束缚的自觉</span>。织体以三声部为主，各声部节奏大体一致、同唱同一歌词，多为一字对一音的音节式，风格规整、近于和弦式进行。题材多为宗教道德训诫、历史事件与时事讽喻，属礼仪之外的歌曲，常用于游行场合。佩罗坦作有二声部与三声部孔杜克图斯。孔杜克图斯与奥尔加农、经文歌并列为<span class='key'>圣母院乐派的主要体裁</span>。其名称或与『陪送读经者就座』的礼仪动作有关（此说未定论）。由于不受圣咏定旋律约束，孔杜克图斯的和声感与均质节奏<span class='key'>更接近后世的歌曲与合唱写作</span>，14世纪以后逐渐为经文歌与歌曲体裁所取代。" }
+          ],
+          shorts: [
+            { q: "简述格里高利圣咏的基本特征。",
+              paras: [
+                "格里高利圣咏是罗马天主教会的单声部礼拜圣咏，以教皇格里高利一世命名，实际定型于8—9世纪加洛林王朝推行礼仪统一的过程中，是<span class='key'>中世纪教会音乐的核心</span>，也是此后一切西方复调音乐的根基。",
+                "从音乐本体看，它有几个鲜明特征。其一，<span class='key'>单声部、无伴奏的纯男声演唱</span>，排除一切乐器，追求超脱世俗的纯净音响。其二，歌词全部为<span class='key'>拉丁文</span>，取自《圣经》与诗篇，服务于弥撒和日课的礼仪程序。其三，无小节、无明显节拍，节奏自由如吟诵般流动，由歌词的自然重音决定旋律的起伏。其四，旋律建立在<span class='key'>教会调式</span>基础上，以级进为主、三度小跳为辅，大跳之后多反向级进回收，音域多在八度以内，风格肃穆节制、排除世俗情感。",
+                "从词曲结合看，圣咏分三种类型：音节式，一字对一音，近于朗诵；纽姆式，一字配数音，旋律性增强；<span class='key'>花唱式</span>，一字配多音，少则十余音、多至五六十音，常见于「哈利路亚」的尾腔，是歌唱者抒发宗教狂喜的段落。演唱方式有独唱、齐唱、交替唱与应答唱，主要形式包括诗篇歌调、交替圣歌、应答圣歌与赞美诗。",
+                "在具体曲目构成上，弥撒圣咏分两类：专用弥撒的歌词随节期而变，包括进台经、升阶经、哈利路亚、奉献经与领圣经；常规弥撒的歌词固定，包括慈悲经、光荣经、信经、圣哉经与羔羊经——常规弥撒的五首圣咏后来成为文艺复兴多声部弥撒曲的标准套曲结构。日课则以诗篇歌调与交替圣歌为主，每日八个时辰循环吟唱全部150篇诗篇。圣咏的记谱也经历了从无谱口传、纽姆记谱到圭多四线谱的演进：9世纪出现的纽姆符号最初只提示旋律走向，11世纪圭多·达莱佐发明<span class='key'>四线谱与唱名法</span>后，圣咏才真正获得精确记录与大规模传播的条件。",
+                "从使用与地位看，圣咏贯穿弥撒（分专用与常规两部分歌词）与每日八个时辰的日课，构成中世纪教士生活的日常声音景观。更重要的是，它在全欧洲的统一与传播，直接催生了纽姆谱的产生与记谱法的演进；而作为现成的神圣旋律宝库，它又成为奥尔加农、经文歌等一切复调体裁的<span class='key'>定旋律来源</span>。可以说，没有格里高利圣咏，就没有西方复调音乐乃至记谱法的发展。"
+              ] },
+            { q: "简述奥尔加农的发展阶段。",
+              paras: [
+                "奥尔加农是<span class='key'>西方最早的复调形式</span>——在格里高利圣咏之上附加声部。它的发展阶段，实际上就是西方复调从即兴附和走向有组织写作的过程，大致可分四个阶段。",
+                "第一阶段是<span class='key'>平行奥尔加农（9—10世纪）</span>。9世纪的理论著述《音乐手册》记载：附加声部在圣咏下方保持平行四度或五度进行，也可由同度开始、渐渐分离至四五度、最后复归同度，平行中兼有斜向。这一阶段的奥尔加农仍属即兴实践，附加声部完全依附于圣咏。",
+                "第二阶段是<span class='key'>自由奥尔加农（11世纪）</span>。附加声部移至圣咏上方，改为音对音进行，反向与斜向进行增多，声部交叉开始出现，附加声部获得了初步的独立性。《温彻斯特附加段集》保存了这一时期的二声部实例。",
+                "第三阶段是<span class='key'>华丽奥尔加农（12世纪）</span>。在法国阿基坦地区的圣马歇尔乐派手中，定旋律被拉成缓慢的长时值音（「定旋律」一词即源于拉丁语「持住」），上方声部则以一音对多音的方式自由花唱，两声部形成速度与性格上的鲜明对比，复调的织体感第一次真正建立起来。",
+                "第四阶段是有量奥尔加农与圣母院高峰（12世纪末—13世纪）。巴黎圣母院乐派确立了<span class='key'>六种节奏模式</span>，上方声部开始有量组织，并在花唱段落中插入第斯康特风格的克劳苏拉段落。莱奥南编成《奥尔加农大全》，佩罗坦将其修订扩展，写作了三声部乃至四声部的奥尔加农（<span class='key'>《众人皆见》</span>），把这一体裁推向顶峰。",
+                "值得注意的是，奥尔加农的发展并不严格按时间接力：平行、自由、华丽与第斯康特诸风格在12—13世纪的手稿中往往并存于同一部作品的不同段落——莱奥南的《奥尔加农大全》即在华丽奥尔加农的主体中穿插克劳苏拉段落，形成『花唱—第斯康特』交替的对比结构。这种段落间的风格对比，成为圣母院复调最鲜明的结构特征。可见，所谓阶段更多是后人梳理出的框架，而非当时作曲家自觉的界限。",
+                "综上，奥尔加农在三百余年间完成了从平行即兴到有量写作的演变，奠定了定旋律技法、节奏模式与复调写作的基本规范，并<span class='key'>直接孕育了克劳苏拉与经文歌</span>，是中世纪音乐史上承前启后的关键环节。"
+              ] }
+          ],
+          essay: { q: "论复调音乐在中世纪的产生与发展。", hint: "立论 — 奥尔加农起源 / 圣母院乐派 / 新艺术三段 — 记谱与节奏的推动 — 评价定位。" }
+        },
+        {
+          name: "文艺复兴时期音乐",
+          nav: "文艺复兴",
+          years: "约 1450 — 1600",
+          navYears: "1450—1600",
+          sub: "",
+          desc: "人文主义与模仿复调，无伴奏合唱的黄金时代",
+          filled: true,
+          badgeText: "名词解释已并入· 简答（论述）已填答案",
+          statusText: "名词解释已并入· 简答（论述）已填答案",
+          keywords: ["人文主义", "模仿复调", "无伴奏合唱黄金时代", "乐谱印刷"],
+          composers: [
+            ["迪费", "《弥撒·武装者》", "勃艮第乐派核心，定旋律弥撒的典范"],
+            ["若斯坎", "经文歌《万福玛利亚》", "模仿复调大师，音乐与歌词关系处理精妙"],
+            ["帕勒斯特里那", "《马采鲁斯教皇弥撒》", "罗马乐派典范，被视为复调合唱的完美风格"],
+            ["拉索", "经文歌与牧歌（逾两千首）", "法兰德斯乐派集大成者，各体裁无所不包"],
+            ["伯德", "三、四、五声部弥撒", "英国文艺复兴代表，天主教与圣公会音乐兼擅"],
+            ["杰苏阿尔多", "牧歌", "以半音化和声著称，风格超前于时代"]
+          ],
+          defns: [
+            { name: "邓斯泰布尔（John Dunstable）", ans: "英国最重要的作曲家，<span class='key'>15世纪早期英国音乐复兴的代表人物</span>，生平不详，长期供职于贝德福德公爵与格洛斯特公爵的宫廷，并随英军驻留法国。存世作品五十余首，包括弥撒曲乐章、等节奏经文歌与圣歌。其写作风格旋律优美抒情、节奏流畅，最突出的是大量运用<span class='key'>三度、六度平行进行</span>与假低音（福布尔东）技法，形成丰满协和、明亮柔和的<span class='key'>「英国式甜美音响」</span>，与大陆音乐偏爱四五度的空洞音响形成鲜明对比。这种音响经勃艮第宫廷传入大陆，深刻影响了迪费一代——理论家坦克托里斯称他是<span class='key'>「新艺术之源」</span>。邓斯泰布尔被视为<span class='key'>15世纪音乐风格转折的关键人物</span>，英国音乐经他第一次在欧洲大陆取得主导影响。他的名字还与天文学、占星学著作相联系，是中世纪少有的<span class='key'>兼通音乐与科学的学者</span>。" },
+            { name: "迪费（Guillaume Dufay）", ans: "法国（佛兰德）作曲家，<span class='key'>佛兰德乐派的奠基人</span>，约1397年生于康布雷一带，被誉为<span class='key'>「新艺术的发明者」</span>；1428—1437年为罗马教皇礼拜堂歌手，此后供职于萨伏依与勃艮第宫廷，1474年卒于康布雷。迪费的写作风格是声部旋律性强，对位手法和节奏都更复杂，善用圣咏旋律作为弥撒曲低声部的基础。他首创以同一首世俗歌曲旋律贯穿整部弥撒各乐章的<span class='key'>「定旋律弥撒曲」</span>手法，如取材于歌曲《武装的人》的<span class='key'>《武装人弥撒曲》</span>、取材于自己尚松的《苍白的脸弥撒曲》，使弥撒由若干独立乐章变为有机统一的套曲。代表作还有尚松《玫瑰花》《满月似的脸庞》，以及为佛罗伦萨大教堂献堂而作的经文歌《近来玫瑰盛开》等宗教小曲。迪费集英国甜美音响与大陆对位技艺于一身，被视为<span class='key'>文艺复兴音乐真正的开端人物</span>。" },
+            { name: "奥克冈（Ockeghem）", ans: "15世纪下半叶法—佛兰德乐派的核心人物，约1410/1425年生于佛兰德，长期供职于法国王室礼拜堂，侍奉三代法国国王。他的音乐作品包括弥撒曲16部、经文歌10首、世俗歌曲20余首。写作风格上，他是<span class='key'>模仿对位的大师</span>：各声部旋律绵长、自由呼吸，彼此追逐模仿形成<span class='key'>无接缝的织体</span>；他尤其擅长低音区，常用极低的男低音，音响深沉。他开创了「模仿弥撒曲」的先声，并发展出全套以卡农写成的<span class='key'>「卡农弥撒曲」</span>，如《任意调式弥撒曲》；其《安魂弥撒曲》是<span class='key'>现存最早的多声部安魂弥撒</span>。代表作还有经文歌《圣母经》、尚松《带走我的心》。奥克冈的学生包括若斯坎等一代大师，他对后世作曲家影响深远，马丁·路德称他为<span class='key'>「最好的作曲家」</span>。他还长期担任<span class='key'>图尔圣马丁教堂的司库</span>，是当时法国最受尊敬的音乐家之一。" },
+            { name: "若斯坎·德·普雷（Josquin Des Prés）", ans: "<span class='key'>文艺复兴时期最杰出的作曲家</span>，约1450/1455年生于法国北部，曾在米兰教皇礼拜堂、费拉拉与法国宫廷任职。作品有弥撒曲18部、经文歌约百首、尚松70余首。他在音乐上的贡献首先是<span class='key'>把模仿对位发展为结构原则</span>：全曲由短小动机在各声部间轮转模仿织成，织体通透。其次是<span class='key'>「音乐与语言的结合」</span>：他按歌词的语义与重音安排旋律走向与和声色彩，使音乐直接表达文本情感，如经文歌《真贞洁》中逐句对应的写法。他还善用成对模仿、卡农与重复结构获得既严谨又自由的效果。代表作有弥撒曲《武装的人》《圣母颂》、经文歌<span class='key'>《万福圣母》</span>《千般悔恨》。若斯坎生前即享有崇高声望，马丁·路德称<span class='key'>「若斯坎是音符的主人」</span>，他标志着文艺复兴复调艺术的成熟。" },
+            { name: "拉索（Lassus）", ans: "<span class='key'>法—佛兰德乐派晚期最重要的代表</span>（1532—1594），出生于蒙斯，少年时即被带往意大利，1556年起任慕尼黑巴伐利亚宫廷乐长直至去世。他的创作数量惊人：<span class='key'>两千余首</span>，包括弥撒曲、经文歌、牧歌、尚松、利德等几乎全部体裁，是文艺复兴作曲家中最为多产的一位。他兼收并蓄意大利、法国、德意志诸风格，音乐与歌词关系极为紧密，善于以<span class='key'>半音进行和突兀的和声转折</span>描绘歌词意象，晚期经文歌集《耶利米哀歌》《大卫忏悔诗篇》情感深沉、技巧登峰造极。代表作还有牧歌集与幽默的世俗歌曲《回声》等。拉索与帕莱斯特里纳并称<span class='key'>文艺复兴复调音乐的双峰</span>，标志着法—佛兰德乐派的终结与集大成。他供职的慕尼黑宫廷乐团是当时<span class='key'>欧洲最著名的乐团之一</span>，各国音乐家云集，他本人也在欧洲各国宫廷间享有极高声望。" },
+            { name: "帕莱斯特里纳（Palestrina）", ans: "意大利作曲家（约1525—1594），<span class='key'>罗马乐派的代表人物</span>，生于罗马附近的帕莱斯特里纳镇，长期任圣玛利亚大教堂、圣彼得大教堂的乐长与歌手。他毕生致力于教会音乐，作品以弥撒曲（104部）、经文歌为大宗。其风格的核心是<span class='key'>「清晰」与「平衡」</span>：旋律以级进为主、大跳必反向回收，不协和音严格按准备—解决规范处理并置于弱拍，织体虽为多声部模仿，但歌词始终清晰可辨，音响纯净超脱。相传他的<span class='key'>《马切卢斯教皇弥撒》</span>说服特伦托会议保留复调音乐（此说后世附会成分大），但其风格确实成为<span class='key'>反宗教改革教会音乐的典范</span>。帕莱斯特里纳风格后被总结为<span class='key'>「严格对位」的教学规范</span>，影响直至今日的对位课堂。他早年曾在<span class='key'>罗马的圣玛利亚大教堂</span>担任儿童合唱指挥，此后终身未离开罗马的教会音乐圈子。" },
+            { name: "意大利牧歌（Madrigale）", ans: "14世纪和16世纪意大利的一种世俗歌曲，16世纪的最为著名：<span class='key'>多声部无伴奏合唱的世俗声乐体裁</span>，通常4—6个声部，歌词取自<span class='key'>彼特拉克</span>、阿里奥斯托等人的抒情诗，题材多为爱情。其最大特点是<span class='key'>「词画法」</span>——音乐逐词描绘歌词意象：写「上升」则旋律上行，写「黑暗」则用半音低音，写「笑」则快速跑动。早期牧歌（维拉尔特、阿尔卡代尔特）织体较简单、主调性强；中期罗勒、马伦齐奥使之精致化；晚期<span class='key'>蒙特威尔第与杰苏阿尔多</span>把半音和声与不协和音推到极端，情感表现空前强烈。牧歌是文艺复兴人文主义在音乐中最生动的体现，它对歌词的敏感处理直接<span class='key'>孕育了1600年前后的歌剧与单声部歌曲</span>。牧歌集是当时意大利<span class='key'>最畅销的印刷乐谱品种之一</span>，作曲家多以出版牧歌集确立声望，贵族沙龙与学院是其主要演出场合。" },
+            { name: "尚松（Chanson）", ans: "<span class='key'>法语世俗歌曲的统称</span>，15—16世纪发展为复调尚松，主要分为三种类型。其一为「勃艮第尚松」：三声部（最高声部旋律加两件乐器伴奏），歌词为爱情诗，形式多为回旋歌与叙事歌，代表作曲家是班舒瓦、迪费。其二是<span class='key'>「巴黎尚松」</span>：16世纪20年代兴起，多为四声部无伴奏合唱，音节式、主调织体，节奏轻快，多描写性与幽默题材，<span class='key'>克莱芒·雅内坎</span>的<span class='key'>《鸟之歌》</span>《战争》以声部摹拟鸟鸣与战场之声最为著名。其三为「抒情尚松」：以龙萨等「七星诗社」诗人的诗谱曲，音乐与诗歌格律紧密结合，若斯坎等大师亦有作品。尚松与意大利牧歌并列为<span class='key'>文艺复兴两大世俗声乐体裁</span>，其轻快的主调织体预示了巴洛克以后主调风格的兴起。巴黎尚松的曲集由阿泰尼昂等人印刷出版，是<span class='key'>音乐印刷商业史上的重要商品</span>。" },
+            { name: "利德（Lied）", ans: "<span class='key'>德语世俗歌曲</span>，15—16世纪发展为多声部（通常四声部）的无伴奏合唱歌曲。它的核心技法是<span class='key'>「定旋律」处理</span>：一首现成的民间或宫廷歌曲旋律置于定旋律声部，其余声部围绕它作对位织体；这种借用现成旋律作结构骨架的做法与弥撒曲、经文歌的定旋律技法同出一源。利德多采用<span class='key'>巴尔形式（AAB）</span>，歌词为爱情与饮酒、时令题材，风格淳朴。代表作曲家有伊萨克、森弗尔、霍夫海默，集大成者是拉索，他的德语歌曲数量众多、雅俗共赏。16世纪下半叶，意大利牧歌风格传入德国，利德逐渐意大利化。利德是<span class='key'>德语艺术歌曲传统的源头</span>，与后来舒伯特的艺术歌曲同名同源。伊萨克的<span class='key'>《因斯布鲁克，我必须离开你》</span>是最著名的利德旋律之一，后来还被改编为众赞歌与弥撒曲的素材。" },
+            { name: "弥撒曲（Messa）", ans: "天主教弥撒仪式的音乐。弥撒分专用与常规两部分：专用弥撒依季节、圣徒纪念日不同而改变歌词；常规弥撒则始终不变。文艺复兴多声部弥撒曲的固定套曲由<span class='key'>常规弥撒的五首圣咏</span>构成：慈悲经、荣耀经、信经、圣哉经、羔羊经。为使五个独立乐章成为统一整体，作曲家采用组织手法：<span class='key'>定旋律弥撒曲</span>——以同一现成旋律（圣咏或世俗歌曲）置于定旋律声部贯穿各乐章，迪费《武装人弥撒曲》为典范；<span class='key'>模仿弥撒曲</span>——全曲取材于一首现成的复调作品（经文歌或尚松）的全部声部素材加以改作，<span class='key'>16世纪最为盛行</span>；释义弥撒曲——以圣咏旋律分布于各声部轮流装饰。弥撒曲是文艺复兴最宏大、最严肃的复调体裁，是<span class='key'>衡量作曲家技巧的首要标尺</span>，若斯坎、帕莱斯特里纳、拉索都以弥撒曲著称于世。" },
+            { name: "众赞歌（Choral）", ans: "宗教改革时期路德派教会中<span class='key'>会众用德语演唱的圣歌</span>，是路德宗教改革在音乐上的直接产物。马丁·路德重视会众参与礼拜，主张用本民族语言唱歌，并亲自参与创作（如<span class='key'>《上主是我坚固堡垒》</span>）。众赞歌的来源有四：格里高利圣咏的德语改编、宗教改革前的德语宗教歌曲、世俗歌曲填宗教词、以及新创作的歌曲。早期众赞歌多为单声部齐唱，旋律简单、节奏规整、采用巴尔形式，易于会众掌握；后由瓦尔特等人编为多声部合唱，旋律置于定旋律声部。众赞歌后来成为<span class='key'>路德派礼拜音乐的核心</span>，由它衍生出康塔塔与众赞歌前奏曲等体裁，<span class='key'>巴赫的音乐正建立在众赞歌的传统之上</span>。1524年，<span class='key'>第一批众赞歌集在维滕贝格出版</span>，众赞歌随宗教改革的推进迅速传遍德语地区，成为新教文化最深入人心的载体之一。" },
+            { name: "罗马乐派", ans: "16世纪下半叶以罗马为中心的一批作曲家群体，<span class='key'>以帕莱斯特里纳为代表</span>，还包括纳尼诺兄弟、阿内里奥、维多利亚（西班牙人，长期在罗马）等人。他们服务于教皇礼拜堂与罗马各大教堂，创作以拉丁文宗教音乐（弥撒曲、经文歌）为中心。其共同风格是<span class='key'>反宗教改革精神的直接体现</span>：<span class='key'>织体清晰、歌词可辨</span>，旋律平稳克制，不协和音处理严格规范，排除世俗旋律与炫技成分，追求纯净超脱的音响以服务礼仪。与威尼斯乐派的辉煌华丽、双合唱音响相比，罗马乐派保守而内省。帕莱斯特里纳风格后来被理论家福克斯总结为<span class='key'>「严格对位」规范</span>，成为<span class='key'>数百年对位教学的范本</span>，罗马乐派因而在音乐教育史上影响极深。该乐派的作品借罗马与威尼斯的出版商流传，成为<span class='key'>欧洲各国大教堂的常备曲目</span>。" },
+            { name: "威尼斯乐派", ans: "16世纪中叶至17世纪初以威尼斯<span class='key'>圣马可大教堂</span>为中心的一批音乐家，以维拉尔特为奠基人，经梅鲁洛、安德烈亚·加布里埃利，至<span class='key'>乔万尼·加布里埃利</span>达到顶峰。威尼斯是当时欧洲的音乐出版与乐器制造中心，圣马可大教堂内相对而设的两座唱诗席与管风琴，催生了<span class='key'>「双合唱」（复合唱）风格</span>：两个合唱队交替、呼应、汇合，配合铜管与弦乐，音响辉煌、空间感强。乔万尼·加布里埃利的<span class='key'>《神圣交响曲》</span>把这种风格推向极致，并<span class='key'>最早在乐谱上标出强弱记号与乐器编制</span>。威尼斯乐派还推动了器乐独立发展，托卡塔、利切卡尔、坎佐纳等器乐体裁在此成熟。它的辉煌音响与乐器意识<span class='key'>直接开启了巴洛克风格的大门</span>。圣马可大教堂乐长的职位薪俸优厚、声望极高，是当时欧洲音乐家<span class='key'>最向往的职位之一</span>。" },
+            { name: "勃艮第乐派（Burgundy）", ans: "15世纪以<span class='key'>勃艮第公国宫廷</span>为中心的作曲家群体。勃艮第公爵「好人菲利普」与「勇敢的查理」治下的宫廷（第戎、布鲁日、里尔）是当时<span class='key'>欧洲最奢华的文化中心</span>，宫廷礼拜堂汇聚了欧洲最好的歌手与作曲家。代表人物为<span class='key'>班舒瓦与迪费</span>（迪费早年与之密切相关）。勃艮第乐派以<span class='key'>世俗尚松成就最高</span>：三声部织体，最高声部歌唱优美抒情的旋律，下方两声部由乐器伴奏，歌词多为宫廷爱情诗，形式以回旋歌、叙事歌为主。音乐上他们吸收英国作曲家邓斯泰布尔的<span class='key'>甜美三六度音响</span>，音响丰满明亮。15世纪后期勃艮第公国衰落（1477年查理战死），其音乐家流散欧洲，风格遂与法—佛兰德乐派合流。勃艮第乐派是<span class='key'>文艺复兴早期世俗音乐繁荣的象征</span>。勃艮第宫廷的婚礼、庆典与外交场合都离不开音乐，其<span class='key'>礼拜堂的规格被欧洲各宫廷竞相仿效</span>。" },
+            { name: "福布尔东（Fauxbourdon）", ans: "15世纪的一种<span class='key'>三声部即兴复调技法</span>，法语意为<span class='key'>「假低音」</span>，盛行于英国与勃艮第、法国宫廷。做法是：以圣咏为最高声部，下方即兴加两个声部——中声部始终与圣咏保持<span class='key'>平行四度</span>，低声部与圣咏构成八度、六度（即以三六度平行进行为主体）。三声部同节奏、音对音地唱同一歌词，形成<span class='key'>连续三和弦式的丰满音响</span>，歌词清晰、风格明朗。福布尔东常用于诗篇、赞美诗等圣咏的演唱，迪费早期的圣歌即大量使用此法。它源于英国的同类技法，是「英国音响」影响大陆的重要证据；其平行三六度的和弦感被视为<span class='key'>西方和声思维的萌芽之一</span>。演唱时通常只写出最高声部与低声部的骨架音，中声部由歌者按规则即兴——这也是它被称为『假低音』的原因之一：它的低音并非独立谱写的和声低音，而是<span class='key'>按规则临时配出的</span>。" },
+            { name: "宗教改革", ans: "16世纪由马丁·路德等人发起、导致基督教分裂为新教与天主教的宗教运动，<span class='key'>1517年路德发表《九十五条论纲》</span>为其开端。改革派的核心主张是<span class='key'>「因信称义」</span>与《圣经》至上，礼拜应使用本民族语言、会众应直接参与。音乐上的后果深远：路德本人热爱音乐，认为「音乐是仅次于神学的艺术」，他改革礼拜仪式、创制<span class='key'>德语众赞歌</span>，使会众齐唱成为新教礼拜的标志，并由众赞歌衍生出康塔塔等体裁。与之相对，加尔文派更为严厉，只许无伴奏齐唱诗篇歌；英国国教会则形成安立甘圣咏与颂歌传统。作为回应，天主教发动反宗教改革，<span class='key'>特伦托会议</span>要求教会音乐清除世俗因素、保证歌词清晰，<span class='key'>帕莱斯特里纳风格成为其典范</span>。宗教改革使欧洲教会音乐<span class='key'>由统一走向分流</span>，是理解16世纪以后音乐版图的前提。" }
+          ],
+          shorts: [
+            { q: "简述帕莱斯特里纳的音乐风格特征。",
+              paras: [
+                "帕莱斯特里纳（约1525—1594）是罗马乐派的代表、<span class='key'>文艺复兴复调音乐的集大成者</span>。他长期供职于罗马各大教堂，创作以弥撒曲（104部）与经文歌为中心。其风格被后世总结为教会复调的最高规范，主要特征可从四个方面把握。",
+                "其一，<span class='key'>旋律的平稳与歌唱性</span>。帕莱斯特里纳的旋律以级进为主，偶有跳进必在跳后反向级进填补，旋律线条呈平缓的拱形；各声部音域适中、避免极端音区，节奏疏密有度，呼吸感强。旋律从不为炫技而存在，一切服从于庄重肃穆的礼仪气质。",
+                "其二，<span class='key'>不协和音的严格规范</span>。他对不协和音的处理遵循严格规则：倚音、经过音、辅助音只能出现在弱拍位置，并必须级进解决；延留音则须经过<span class='key'>「准备—冲突—解决」的完整程序</span>。这种处理使多声部织体中虽有张力却不浑浊，音响始终纯净透明——这正是其风格区别于同时代世俗牧歌（任意使用半音与不协和音描绘情感）的关键。",
+                "其三，织体与歌词的清晰。为了回应特伦托会议「<span class='key'>歌词须可辨认</span>」的要求，帕莱斯特里纳在模仿复调的主体中，时常在重要词句处转用主调式和弦织体，使各声部同时唱出同一歌词；模仿进入的间距安排也避免声部互相遮蔽。相传其<span class='key'>《马切卢斯教皇弥撒》</span>曾以清晰与庄重说服会议保留复调音乐，此说虽属后世传说，却准确概括了其风格的礼仪功能。",
+                "其四，整体的平衡与节制。他的音乐无强烈戏剧性对比，声部数目（多为四至六声部）与音响密度保持稳定，情感表达内敛克制，追求超脱世俗的宗教宁静。这种「中庸」不是平庸，而是把复调技巧完全内化之后达到的自由。",
+                "帕莱斯特里纳风格的影响极为深远：18世纪理论家福克斯在《登上帕纳索斯之路》中将其总结为<span class='key'>「严格对位」的分级规范</span>，此后数百年间，它一直是欧洲对位教学的范本，直至今日仍是学习复调写作的必经门径。",
+                "还应看到，帕莱斯特里纳风格的形成并非一人之力：他身处罗马乐派的群体传统之中，其规范性正是群体实践长期沉淀的结果。后世把这套规范冠以他的名字，既是对他集大成地位的承认，也便于教学传播——今天对位课上所说的『帕莱斯特里纳风格』，实为<span class='key'>16世纪罗马教会复调的共同语言</span>。"
+              ] },
+            { q: "简述文艺复兴时期弥撒的主要类型。",
+              paras: [
+                "弥撒曲是文艺复兴最重要、最宏大的复调体裁。一部多声部弥撒曲由<span class='key'>常规弥撒的五个乐章</span>（慈悲经、荣耀经、信经、圣哉经、羔羊经）组成，五乐章歌词不同、篇幅悬殊，如何使它们成为统一的整体，是作曲家必须解决的结构问题。按统一全曲所借用的素材与手法，文艺复兴弥撒主要分为以下类型。",
+                "第一类是<span class='key'>定旋律弥撒曲</span>。作曲家选定一首现成旋律——可以是格里高利圣咏，也可以是世俗歌曲——置于定旋律声部，以长时值贯穿五个乐章，使全曲获得素材上的统一。世俗歌曲作定旋律在当时毫不避讳：取材于歌曲<span class='key'>《武装的人》</span>的弥撒曲，迪费、若斯坎、帕莱斯特里纳等数十位作曲家都写过，成为跨越百年的传统。定旋律弥撒曲盛行于15世纪至16世纪初，是弥撒套曲化的起点。",
+                "第二类是<span class='key'>释义弥撒曲</span>。它以圣咏旋律为素材，但不把旋律固定在一个声部，而是让圣咏旋律经过装饰、分割，轮流出现在各个声部之中，各声部在圣咏的框架上自由发挥。释义弥撒曲多以所用圣咏命名，如《圣母弥撒曲》。它与教会礼仪的联系最紧，盛行于15世纪。",
+                "第三类是<span class='key'>模仿弥撒曲</span>。它借用的不是单旋律，而是一首现成的多声部作品（通常是经文歌或尚松）的全部素材：原作各声部的动机、织体乃至段落布局，都被拆解、重组、扩展为弥撒的五个乐章。借用名家名作既是致敬也是竞技——作曲家要在原作的框架内显示自己的再创造能力。16世纪模仿弥撒曲取代定旋律弥撒曲成为主流，若斯坎、拉索、帕莱斯特里纳的大量弥撒曲属此类型。",
+                "此外还有不依赖现成素材的自由弥撒曲，以及全曲各声部严格卡农的卡农弥撒曲等少数类型。",
+                "总的来看，从定旋律、释义到模仿，弥撒曲的演变呈现出一条清晰的线索：统一全曲的手段由「固定旋律骨架」逐渐转向<span class='key'>「整体素材的再创造」</span>，这既反映了复调技巧的成熟，也反映了<span class='key'>作曲家主体意识的觉醒</span>。弥撒曲类型的演变，正是文艺复兴音乐由中世纪走向近代的一个缩影。",
+                "在各类弥撒曲之外还有一个共同点：它们几乎都建立在对格里高利圣咏传统的尊重之上——即便借用世俗歌曲，作曲家也以其结构技巧向礼仪传统致意。这种<span class='key'>『借用中创新』</span>，正是文艺复兴音乐最根本的创作方式。"
+              ] }
+          ],
+          essay: { q: "论人文主义思潮对文艺复兴音乐的影响。", hint: "立论 — 世俗体裁兴起 / 歌词与音乐关系 / 印刷与传播三段 — 代表人物例证 — 评价定位。" }
+        },
+        {
+          name: "巴洛克时期音乐",
+          nav: "巴洛克",
+          years: "1600 — 1750",
+          navYears: "1600—1750",
+          sub: "",
+          desc: "通奏低音与情感论，大小调体系确立",
+          filled: true,
+          badgeText: "名词解释已并入 · 简答（论述）已并入",
+          statusText: "名词解释已并入 · 简答（论述）已并入",
+          shortsNote: "以下 3 篇均为完整参考答案，按自然段排版，可直接背诵与默写。",
+          keywords: ["通奏低音", "情感论", "大小调体系确立", "协奏风格"],
+          composers: [
+            ["蒙特威尔第", "歌剧《奥菲欧》", "歌剧的奠基者，「第二实践」主张文字支配音乐"],
+            ["吕利", "法国歌剧（《阿蒂斯》等）", "确立法国歌剧体制与法国序曲形式"],
+            ["科雷利", "三重奏鸣曲、大协奏曲", "确立奏鸣曲与协奏曲的早期规范"],
+            ["维瓦尔第", "小提琴协奏曲《四季》", "独奏协奏曲的定型者，作品逾五百首"],
+            ["亨德尔", "清唱剧《弥赛亚》", "歌剧与清唱剧大师，面向公众的宏大风格"],
+            ["巴赫", "《平均律键盘曲集》《勃兰登堡协奏曲》", "巴洛克复调与和声的集大成者"],
+            ["拉莫", "《和声学》（理论著作）", "以基础低音理论奠定功能和声学"]
+          ],
+          defns: [
+            { name: "通奏低音（Basso Continuo）", ans: "巴洛克时期最具标志性的记谱与演奏实践，约1600—1750年贯穿于歌剧、清唱剧、康塔塔、奏鸣曲、协奏曲等几乎全部体裁，巴洛克时期因此又被称为<span class='key'>「通奏低音时代」</span>。其做法是：作曲家只写出最高声部的旋律线与最低声部的低音线两条外声部，并在低音的上方或下方标以阿拉伯数字，指示应奏出的和弦音程与升降变化，故又称<span class='key'>「数字低音」</span>。内声部的和声填充由通奏低音组<span class='key'>即兴</span>完成：大提琴、低音提琴、大管等乐器奏低音线条，羽管键琴、管风琴、琉特等和弦乐器按数字即兴奏出和弦。通奏低音既承担<span class='key'>和声骨架</span>、又是全曲节奏与速度的稳定器，它给予演奏者很大的即兴创造空间。数字低音的长期实践推动了<span class='key'>和弦概念与功能和声思维</span>的形成；18世纪中叶后记谱趋于完全写实，通奏低音逐渐退出历史舞台。" },
+            { name: "清唱剧（Oratorio）", ans: "大型宗教（或世俗）题材的戏剧性声乐套曲，由宣叙调、咏叹调、重唱与合唱组成，有情节、有角色分工，但<span class='key'>只唱不演</span>——没有布景、服装与舞台动作，通常在教堂或音乐厅演出，这是它与歌剧的根本区别。其名称源于罗马圣菲利波·内里的「祈祷厅」集会；1600年卡瓦里埃利的<span class='key'>《灵魂与肉体的表现》</span>常被视为<span class='key'>第一部清唱剧</span>。早期清唱剧设有<span class='key'>「叙述者」</span>，以叙事性宣叙调串联全剧；17世纪中叶卡里西米以《耶弗他》等作品确立了拉丁语清唱剧的范式，分部结构与宣叙调—咏叹调—合唱的布局趋于定型。巴洛克晚期，<span class='key'>亨德尔</span>把清唱剧发展为英语民族体裁，《弥赛亚》《扫罗》《参孙》将合唱的地位空前突出。清唱剧是巴洛克声乐中与歌剧并立的大型体裁，其合唱写作深刻影响了后世大型声乐创作。" },
+            { name: "康塔塔（Cantata）", ans: "由宣叙调、咏叹调、重唱（及合唱）组成的多乐章声乐套曲。词源为意大利语<span class='key'>「歌唱」</span>，与指器乐演奏的「奏鸣曲」相对，17世纪初泛指声乐作品。它起源于意大利：单声歌曲与牧歌独唱化之后，形成以爱情为题材的室内独唱康塔塔，多为独唱加通奏低音，卡奇尼、蒙泰威尔第、卡里西米、<span class='key'>A.斯卡拉第（作有600余首）</span>是其代表。传入德国后，康塔塔与<span class='key'>路德派礼拜</span>结合，成为教堂音乐的重要形式：歌词包含《圣经》经文、众赞歌与自由诗，结构上宣叙调、咏叹调与众赞歌交替。巴赫任莱比锡托马斯教堂乐长期间按教会年历写作了数个「康塔塔年集」，<span class='key'>现存约200首</span>，其<span class='key'>众赞歌康塔塔</span>以一首众赞歌统贯全曲，是该体裁的成熟形式。康塔塔是巴洛克声乐的核心体裁之一，也是作曲家日常练兵的舞台。" },
+            { name: "受难曲（Passion）", ans: "以四部福音书中耶稣被捕、受审、被钉十字架的记述为歌词的大型宗教声乐体裁，专为圣周尤其<span class='key'>耶稣受难日</span>的礼拜而作，在德国路德派教会中发展最为蓬勃。其源头可上溯至4世纪以素歌朗诵福音书的传统，文艺复兴时期有复调受难曲，17世纪起加入宣叙调、咏叹调、合唱与器乐间奏，演变为<span class='key'>「清唱剧式受难曲」</span>。结构上，福音叙述者以宣叙调贯穿叙事，耶稣的话由男低音演唱，群众合唱短促而激烈地介入剧情，抒情咏叹调与众赞歌则留给会众沉思与代入。巴赫的两部受难曲是体裁的巅峰：<span class='key'>《约翰受难曲》（1724）</span>紧凑而富戏剧性，<span class='key'>《马太受难曲》（1727）</span>以双合唱、双乐队写成，规模宏大、情感深沉。1829年门德尔松复演《马太受难曲》，掀起了<span class='key'>「巴赫复兴」</span>运动。" },
+            { name: "抒情悲剧", ans: "17世纪下半叶由<span class='key'>吕利与台本作家基诺</span>创立的法国严肃歌剧类型，自称「音乐悲剧」，是法国民族歌剧的奠基形式。其结构规范为<span class='key'>序幕加五幕</span>：序幕是寓言式的颂歌，歌颂国王路易十四；正剧多取材于古希腊罗马神话与骑士传奇。音乐上以<span class='key'>法国序曲</span>开场；宣叙调按法语语音的抑扬与重音精心设计，介于朗诵与歌唱之间；咏叹调篇幅短小、抒情克制，叙事功能让位于戏剧整体。<span class='key'>合唱与芭蕾舞场面（嬉游曲）</span>地位突出，每幕必有歌舞，场面豪华，体现宫廷趣味——这是抒情悲剧区别于意大利歌剧的鲜明特色。首作是1673年的《卡德摩斯与埃尔米奥纳》，代表作有<span class='key'>《阿尔米德》（1686）</span>。吕利共作13部抒情悲剧，其规范支配法国歌剧舞台近百年，拉莫是其继承者与革新者。" },
+            { name: "大协奏曲", ans: "巴洛克最具代表性的器乐协奏形式，以独奏组与全奏组的<span class='key'>对比竞奏</span>为结构动力，集中体现了巴洛克的对比美学。其编制分为两部分：主奏部通常由两把小提琴与一把大提琴（即三重奏鸣曲的编制）加通奏低音组成；合奏部为弦乐队加通奏低音。乐章布局多为四乐章（慢—快—慢—快）或三乐章，快乐章以<span class='key'>利都奈罗原则</span>组织全奏段与独奏段的交替——乐队的固定主题段反复回归，独奏组在其间展示技巧。<span class='key'>科雷利</span>是这一体裁的创导者，其作品6号12首大协奏曲（1714年出版）确立了规范，第8首因末乐章的田园曲而被称为<span class='key'>「圣诞协奏曲」</span>；亨德尔作品6号12首、巴赫<span class='key'>《勃兰登堡协奏曲》</span>是其高峰。大协奏曲确立了协奏思维，为独奏协奏曲与古典协奏曲奠定了基础。主奏部与合奏部在音量、音色与织体密度上的梯次对比，正是巴洛克『协奏风格』最直观的体现。" },
+            { name: "乐队协奏曲", ans: "由弦乐队加通奏低音整体演奏、<span class='key'>不设任何独奏组</span>的协奏曲，又称<span class='key'>「全奏协奏曲」</span>。它虽然没有独奏与乐队的对比，却保留了协奏曲的<span class='key'>利都奈罗交替原则</span>与声部间的模仿竞逐，织体以齐奏的主题陈述与序列模进为动力，乐队自身即是主角。托雷利1692年出版的作品5号中的协奏曲开了先河；维瓦尔第作有多首弦乐协奏曲；巴赫<span class='key'>《勃兰登堡协奏曲》第3首</span>（纯弦乐）与第6首（以中提琴群领衔、无小提琴）是这一形式的艺术范例。乐队协奏曲去掉独奏组之后，突出了乐队合奏的整体音响与结构力量，直接通向古典时期的交响曲与弦乐合奏传统，是协奏曲向交响曲演变链条上的重要一环。这一体裁在18世纪初的意大利与德国都很流行，阿尔比诺尼、泰勒曼等人均有作品传世，其齐奏主题的写法直接影响了早期交响曲的乐队语言。" },
+            { name: "独奏协奏曲", ans: "由一件独奏乐器与乐队竞奏的协奏形式，巴洛克晚期由大协奏曲的独奏组「瘦身」为单一独奏者发展而来，独奏与乐队之间的个性对比取代了组与组的对比，小提琴是最常见的独奏乐器。其形式规范为<span class='key'>快—慢—快三乐章</span>：快乐章采用<span class='key'>利都奈罗形式</span>，乐队全奏的固定主题段与独奏炫技的插段交替，主题段在不同调性上回归起统一全曲的作用；慢乐章多为歌唱性的咏叹调式乐章。<span class='key'>托雷利</span>在1698年的作品6号中率先写作小提琴独奏协奏曲并开创三乐章格局；<span class='key'>维瓦尔第作协奏曲约500首</span>，使三乐章与利都奈罗形式成为欧洲标准，并把独奏技巧推向高把位、双音与快速音型的新高度。独奏协奏曲是<span class='key'>现代协奏曲的直接源头</span>，其形式原则被古典协奏曲完整继承。巴赫的羽管键琴协奏曲与小提琴协奏曲、乃至莫扎特以前的几乎所有协奏曲，都建立在这一形式规范之上。" },
+            { name: "三重奏鸣曲", ans: "巴洛克室内乐的主要体裁。「三重」指<span class='key'>三个声部</span>：两个高音旋律声部与一条通奏低音声部；通奏低音通常由大提琴与羽管键琴两件乐器共同演奏，故实际演奏者多为四人。它分两大类型：<span class='key'>教堂奏鸣曲</span>为四乐章（慢—快—慢—快），快乐章多用赋格手法，风格严肃；<span class='key'>室内奏鸣曲</span>由舞曲序列构成，接近组曲。织体上，两把小提琴地位平等，交替模仿、平行三六度进行与悬置音的碰撞是其标志性音响。<span class='key'>科雷利</span>起决定性作用：其作品1至4号共<span class='key'>48首三重奏鸣曲</span>（教堂、室内各24首）确立了体裁规范；亨德尔、巴赫继其后，巴赫还作有管风琴三重奏鸣曲。三重奏鸣曲是巴洛克室内乐的中心，其对位织体与乐章规范深刻影响了奏鸣曲与协奏曲的发展。到18世纪中叶，随着通奏低音的衰落，三重奏鸣曲逐渐让位于低音声部实写化的弦乐三重奏与钢琴三重奏。" },
+            { name: "意大利序曲", ans: "意大利正歌剧开幕前的器乐引子，又称<span class='key'>「辛弗尼亚」</span>，由<span class='key'>A.斯卡拉第</span>在1680年前后创立并定型，与法国序曲相对立，是巴洛克两大序曲范式之一。其结构为<span class='key'>快—慢—快</span>三段对比：第一段快速、主调织体、动机鲜明有力；中段慢速抒情，常带独奏性段落；末段快速而富舞曲性，收束全曲。这种三段格局以那不勒斯乐派为大本营，迅速传遍欧洲歌剧舞台。18世纪初，辛弗尼亚逐渐脱离歌剧单独在音乐会上演奏，成为独立的开场曲；其第一段中主题对比与调性布局的因素，孕育了<span class='key'>奏鸣曲式的萌芽</span>。意大利序曲被公认为<span class='key'>古典交响曲最直接的前身</span>，「辛弗尼亚」一词也由此成为「交响曲」的词源。那不勒斯乐派的温奇、哈塞与在伦敦的亨德尔都大量使用这一序曲形式，其第一段后来还演化为独立的交响曲快板乐章。" },
+            { name: "法国序曲", ans: "<span class='key'>吕利</span>为其抒情悲剧创立的开场器乐曲，以庄严的宫廷气派象征王权，是法国风格的徽记，常置于歌剧、芭蕾、清唱剧与组曲之前。其结构主体为两部分：第一部分慢速、庄严，大量使用<span class='key'>附点节奏</span>，气势宏大；第二部分快速，采用<span class='key'>赋格式的模仿织体</span>，与第一部分形成静与动的对比；有时在第二部分之后附一小段慢速尾声，故也有「慢—快—慢」之说，但两段对比才是其本质。法国序曲影响极广：亨德尔<span class='key'>《弥赛亚》</span>的序曲、巴赫四首《管弦乐组曲》的开场曲、巴赫《法国序曲》（BWV 831）都宗此式。它与意大利序曲并立，构成巴洛克序曲的<span class='key'>两种范式</span>，也成为「法国风格与意大利风格之争」的象征物。其附点节奏的庄严段落源于路易十四入场时的宫廷礼仪音乐，因此法国序曲自诞生起就带有鲜明的王权象征意义。" },
+            { name: "宣叙调", ans: "模仿说话语调与节奏的独唱形式，又称朗诵调，其功能是叙述情节、交代对话，是歌剧、清唱剧、康塔塔等大型声乐体裁的<span class='key'>「叙事引擎」</span>。它起源于16世纪末卡梅拉塔会社倡导的<span class='key'>「朗诵风格」</span>，佩里《犹丽狄茜》（1600）是其早期典范。宣叙调分两类：<span class='key'>清宣叙调</span>仅由通奏低音伴奏，节奏自由、语速较快，用于日常对话与叙事推进；<span class='key'>有伴奏宣叙调</span>由全乐队伴奏，用于情感激烈、戏剧转折的关键时刻。早期宣叙调旋律性弱、重在语言的清晰传达；到A.斯卡拉第、亨德尔时代，宣叙调与咏叹调分工固定，形成<span class='key'>「宣叙调叙事—咏叹调抒情」的二元结构</span>，成为巴洛克声乐戏剧的基本语法。宣叙调是单声歌曲革命的核心成果之一。清宣叙调的演唱要求歌手具备出色的语言节奏感，其即兴的节奏处理是巴洛克声乐表演实践的重要组成部分。" },
+            { name: "咏叹调（Da Capo Aria）", ans: "与宣叙调相对的抒情性独唱段落：宣叙调负责「说事」，咏叹调负责「抒情」——剧情在此停顿，单一情感得到充分展开。17世纪后咏叹调成为声乐戏剧的主导段落，18世纪初发展出程式化的<span class='key'>返始咏叹调</span>：结构为<span class='key'>A—B—A三段体</span>，A段完整再现，谱面标以「返始」字样；歌手须在再现时<span class='key'>即兴加花装饰</span>，以展示技巧与再创造能力。A段内部常由乐队利都奈罗主题与歌唱段交替构成框架，调性由主调往属调再回归。<span class='key'>A.斯卡拉第</span>在其歌剧中把返始咏叹调确立为正歌剧的标准形式，亨德尔、哈塞继之。返始咏叹调是正歌剧的中心体裁，但它的程式化也带来了<span class='key'>「歌手专制」</span>的问题，成为18世纪格鲁克歌剧改革的对象。咏叹调的歌词多为两段体诗节，与A—B—A的音乐结构相对应，情感内容往往由一个核心的情感意象贯穿始终。" },
+            { name: "托卡塔", ans: "炫技性、即兴性的键盘乐曲体裁，词源为意大利语<span class='key'>「触碰、试奏」</span>，适用于管风琴与羽管键琴。它肇始于16世纪的意大利，早期常用于礼拜仪式前后；其风格特征是<span class='key'>自由段落与严格段落的交替</span>：音阶跑动、和弦琶音、装饰音构成的即兴式段落，与赋格段形成对比，管风琴托卡塔还常用踏板独奏段落展示乐器性能。<span class='key'>弗雷斯科巴尔迪</span>的托卡塔集（1615、1627）是早期典范，弗洛贝格尔、布克斯特胡德承其传统；巴赫的<span class='key'>《d小调托卡塔与赋格》（BWV 565）</span>最为著名。托卡塔与幻想曲、前奏曲同属巴洛克<span class='key'>「幻想风格」</span>的代表，集中体现了巴洛克器乐的即兴传统与演奏家个性。在德国，托卡塔常与赋格配对使用，自由段落的炫技与赋格段的严谨，构成巴洛克键盘音乐最典型的对比。" },
+            { name: "卡梅拉塔（Camerata）", ans: "16世纪70—80年代聚集于佛罗伦萨<span class='key'>巴尔迪伯爵</span>府邸的人文主义者会社，又称「巴尔迪卡梅拉塔」，是歌剧诞生的思想策源地。核心成员有主持人巴尔迪伯爵、理论家<span class='key'>温琴佐·伽利略</span>（天文学家伽利略之父）、歌手兼作曲家卡奇尼、贵族音乐家皮耶罗·斯特罗齐等人；古希腊学者梅伊身在罗马，以书信向温琴佐·伽利略阐发「古希腊悲剧是通篇歌唱的」之说，直接催生了会社的音乐主张。会社成员抨击文艺复兴复调对位淹没歌词、妨碍情感表达，主张复兴古希腊的单声歌唱：以通奏低音伴奏的独唱<span class='key'>「单声歌曲」</span>与「朗诵风格」来传达歌词。温琴佐·伽利略的<span class='key'>《古代音乐与现代音乐对话录》（1581）</span>是其理论总结；会社的实验直接导致佩里<span class='key'>《达芙妮》（1598）与《犹丽狄茜》（1600）</span>的诞生，开启了巴洛克时代。" },
+            { name: "幻想曲", ans: "以即兴性与形式自由为本质的器乐体裁，名称本身即宣示<span class='key'>「不受曲式约束」</span>。它起源于16世纪的即兴演奏传统，17世纪上半叶与利切卡尔、坎佐纳、随想曲等体裁彼此接近。其风格特征是和声大胆——<span class='key'>半音进行、远关系转调</span>屡见不鲜，段落对比突兀，节奏自由，与托卡塔同属巴洛克<span class='key'>「幻想风格」</span>。弗雷斯科巴尔迪、弗洛贝格尔的键盘幻想曲，布克斯特胡德、巴赫的管风琴幻想曲是其代表；巴赫<span class='key'>《半音阶幻想曲与赋格》（BWV 903，约1720）</span>以半音和声与宣叙调式段落著称，是巴洛克幻想曲的极致之作。幻想曲是文艺复兴即兴传统在巴洛克的延续，也是后世浪漫主义幻想曲的源头。英国维吉那学派的键盘幻想曲也属这一传统，伯德、吉本斯等人的作品对大陆幻想曲的发展有所影响。" },
+            { name: "前奏曲", ans: "序引性的器乐小曲，原义为「演奏之前」。它产生于15—16世纪的管风琴、琉特琴与维吉那琴领域，最初是演奏者试奏乐器、活动手指、为正式乐曲定音定调的即兴准备；17世纪后逐渐成为完整的独立小曲，固定置于赋格、组曲、奏鸣曲之前。其最重要的定型是<span class='key'>与赋格成对的组合（前奏曲加赋格）</span>：前奏曲风格多样，琶音型、赋格型、咏叹调型、协奏曲型无所不包。法国羽管键琴学派还有<span class='key'>「无节拍前奏曲」</span>，只记音高不记节奏，任演奏者自由处理。巴赫<span class='key'>《平均律钢琴曲集》</span>中每首赋格前都配有前奏曲，使这一小体裁达到前所未有的丰富程度。前奏曲篇幅虽小，却是观察巴洛克键盘风格类型的标本库。在组曲中，前奏曲还承担着确立全套曲调性与情绪基调的作用，其篇幅随组曲的整体规模而伸缩。" },
+            { name: "创意曲", ans: "以一个短小动机的模仿发展构成全曲的复调键盘小品，名称取「构思、创意」之意，强调主题的发明与展开，性质类似小赋格。该体裁的典范是巴赫1723年为长子W.F.巴赫写作的教学曲集：<span class='key'>二声部创意曲15首（BWV 772—786）</span>与<span class='key'>三声部15首（BWV 787—801</span>，三声部者巴赫自称为「交响曲」）。巴赫在序言中自述其目的：教学生以<span class='key'>歌唱性的方式</span>演奏二、三个声部，并学会作曲的构思与展开。形式上，创意曲多为二部曲式规模，主题在各声部间模仿、转调、序列发展，织体精简而对位严密。创意曲篇幅小而结构完备，是复调教学与创作的入门范本，被视为<span class='key'>「小而完备」的对位典范</span>。创意曲对动机的处理方式——模仿、序列、增值减值——后来成为赋格写作与奏鸣曲发展部的技术基础。" },
+            { name: "赋格", ans: "以一个主题在各声部依次模仿进入、并在全曲中持续发展为原则的多声部复调体裁，是<span class='key'>巴洛克复调音乐的最高形式</span>；其词源为拉丁语「追逐、逃逸」。赋格的结构因素包括：<span class='key'>主题</span>——具有鲜明个性的旋律核心；<span class='key'>答题</span>——主题在属调上的应答，分严格答题与守调答题；<span class='key'>对题</span>——与主题形成可动对位的固定陪衬旋律；<span class='key'>间插段</span>——以主题片段作序列模进、连接各次进入的过渡段落。呈示部中主题与答题在各声部依次进入完毕；中段主题在不同调性上再现，调性由近及远；末段回归主调，常用<span class='key'>密接和应</span>把各声部进入的间距压缩，形成高潮。变化手法有增值、减值、倒影、逆行等。赋格起源于16世纪声乐模仿技法与利切卡尔、坎佐纳，17世纪成型为独立器乐体裁，经弗雷斯科巴尔迪、帕赫贝尔、布克斯特胡德而规范化，巴赫《平均律钢琴曲集》与晚年<span class='key'>《赋格的艺术》</span>使之登峰造极。严格说，赋格在巴洛克更多是一种<span class='key'>写作程序而非固定曲式</span>。" },
+            { name: "帕萨卡里亚", ans: "以一条<span class='key'>固定低音</span>旋律不断反复、上方声部持续变奏的器乐体裁，源于西班牙舞曲，17世纪后成为重要的变奏形式。其特征是：三拍子（3/2或3/4）、速度庄重缓慢、多为小调；低音主题通常4或8小节，多为四音下行级进的<span class='key'>固执低音</span>型，周而复始地构成全曲骨架，上方声部在其上作复调变奏。它与夏空的区别在于：帕萨卡里亚基于固定低音旋律作复调变奏，夏空基于<span class='key'>固定和声序进</span>作主调变奏（历史上二词常混用，答题按此口径区分）。帕萨卡里亚在歌剧与键盘、管风琴组曲中广泛运用，布克斯特胡德、帕赫贝尔都有佳作；巴赫<span class='key'>《c小调帕萨卡里亚与赋格》（BWV 582）</span>以20个变奏后接赋格，被视为该体裁的巅峰。固定低音变奏体现了巴洛克<span class='key'>「不变与万变」</span>的结构智慧。" },
+            { name: "夏空", ans: "源于西班牙的三拍子舞曲体裁，16世纪末由民间传入艺术音乐，早期快速而放纵，17世纪后转为庄重缓慢的变奏形式，多为小调，3/4或3/2拍。其结构建立在反复的<span class='key'>固定和声序进</span>之上——如四小节的和声循环周而复始，上方旋律与织体在其上自由变奏。它与帕萨卡里亚相近而有别：夏空重在固定和声序进、作主调式变奏，帕萨卡里亚重在<span class='key'>固定低音旋律</span>、作复调变奏。弗雷斯科巴尔迪、帕赫贝尔、布克斯特胡德都致力于此；最著名的夏空是巴赫<span class='key'>《d小调第二无伴奏小提琴帕蒂塔》（BWV 1004）</span>的末乐章：一个四小节低音型反复64次、共<span class='key'>257小节</span>，被誉为小提琴文献的巅峰。吕利、普塞尔歌剧中的夏空舞曲场面也很有名。夏空是固定低音变奏家族中流传最广的体裁。" },
+            { name: "组曲", ans: "由若干同一调性的舞曲乐章按固定顺序组成的器乐套曲，是<span class='key'>巴洛克最主要的套曲形式</span>，广泛用于键盘、琉特与乐队。它的前身是16世纪琉特、键盘音乐中的成对舞曲。<span class='key'>弗洛贝格尔确立了核心四乐章的规范</span>：阿勒曼德（四拍子、中速）—库朗特（三拍子、流动）—萨拉班德（三拍子、慢速庄重、重第二拍）—基格（复合拍子、快速、赋格式收尾），四者速度与性格对比而<span class='key'>调性统一</span>，各乐章多为二部曲式。组曲常以序曲或前奏曲开场，核心乐章之后还可插入小步舞曲、加沃特、布雷等「风流舞曲」。法国组曲称「序曲集」，F.库泊兰的27套组曲把传统舞曲与带描绘性标题的性格小品并置，风格精致、装饰音繁复。巴赫的<span class='key'>《英国组曲》《法国组曲》《帕蒂塔》</span>、亨德尔的键盘与管弦乐组曲是其高峰；古典时期<span class='key'>组曲被奏鸣曲—交响曲套曲取代</span>。" },
+            { name: "蒙泰威尔第（Monteverdi）", ans: "意大利作曲家（1567—1643），跨越文艺复兴与巴洛克两代的大师，<span class='key'>巴洛克新风格的开创者</span>。他1590年起供职于曼图亚公爵府，1613年起任威尼斯圣马可大教堂乐长达30年。他的牧歌共9卷，完整记录了从复调牧歌到单声歌曲、协奏风格牧歌的风格变迁；其中大胆的不协和音用法引发与理论家阿尔图西的论争，其弟发表宣言提出<span class='key'>「第二实践」——歌词是和声的主人</span>。歌剧方面，<span class='key'>《奥菲欧》（1607）是第一部真正成熟的歌剧</span>，序曲、利都奈罗、宣叙调、咏叹调、合唱、舞曲俱全，并以乐队音色刻画场景；晚年为威尼斯公众歌剧院作《尤利西斯返乡记》与《波佩亚的加冕》（1643，第一部历史题材歌剧），是威尼斯歌剧乐派的奠基人。他创立<span class='key'>「激情风格」</span>，以弦乐震音、拨弦等新手法表现激动情绪，并确定了歌剧中独唱与合唱、主调与复调、声乐与器乐的比例关系。蒙泰威尔第在继承文艺复兴成果的同时，<span class='key'>开创了巴洛克的声乐与器乐新风格</span>。" },
+            { name: "A.斯卡拉第（A. Scarlatti）", ans: "意大利作曲家（1660—1725），<span class='key'>那不勒斯歌剧乐派的领袖，意大利正歌剧规范的最终确立者</span>。他的三大定型贡献是：其一，把<span class='key'>返始咏叹调</span>确立为咏叹调的标准形式；其二，把宣叙调分为<span class='key'>清宣叙调与有伴奏宣叙调</span>，各司叙事与抒情转折之职；其三，定型<span class='key'>快—慢—快三段式的意大利序曲（辛弗尼亚）</span>。他的创作数量惊人：歌剧约115部（现存50余部），清唱剧约150首，室内康塔塔600余首，为该体裁产量之冠。风格上旋律优美流畅、和声清澈，咏叹调中常以乐队利都奈罗与声乐竞奏，晚年作品对位加深。代表作<span class='key'>《米特里达特·尤帕托雷》</span>（1707，威尼斯首演）被视为其歌剧顶峰。他的规范<span class='key'>支配18世纪欧洲正歌剧数十年</span>；他的儿子是键盘作曲家D.斯卡拉第。" },
+            { name: "吕利", ans: "法籍意大利作曲家（1632—1687），<span class='key'>法国歌剧的创始人</span>。原名卢利，生于佛罗伦萨，14岁到法国，1661年入法国籍，深得路易十四宠信，1672年取得巴黎歌剧演出的垄断权。他早年与莫里哀合作喜剧芭蕾（《贵人迷》，1670）；70年代后与台本作家基诺合作，创立<span class='key'>抒情悲剧</span>：序幕颂王加五幕正剧、<span class='key'>法国序曲</span>开场、按法语语音设计的宣叙调、弱化咏叹调而突出合唱与芭蕾，共作13部，第一部是<span class='key'>《卡德摩斯与埃尔米奥纳》（1673）</span>。他还建立了五声部弦乐队的编制与严格的弓法纪律，<span class='key'>「国王的二十四把小提琴」</span>成为欧洲乐队纪律的源头；其大经文歌是法国教堂音乐的范式。吕利确立的规范<span class='key'>支配法国歌剧近百年</span>，成为后世法国音乐正统的参照系。1687年他指挥《感恩赞》时以指挥杖击伤脚部、感染去世。" },
+            { name: "拉莫（Rameau）", ans: "法国作曲家、羽管键琴家与音乐理论家（1683—1764），继吕利之后最重要的法国歌剧作曲家。他的第一身份是理论家：1722年《和声学》提出<span class='key'>「基础低音」</span>概念，确立主、属、下属三大功能与和弦转位理论，被视为<span class='key'>现代和声学之父</span>。他年届五十才以抒情悲剧<span class='key'>《伊波利特与阿里西埃》（1733）</span>进军歌剧，在吕利的框架内注入丰富的和声色彩、绚丽的管弦乐描绘与更富表现力的咏叹调；歌剧—芭蕾<span class='key'>《华丽的印度》（1735）</span>是其舞台代表作。他的和声大胆，善用半音进行与属七和弦的戏剧性效果。他的歌剧引发了<span class='key'>「吕利派与拉莫派之争」</span>，1752年又卷入「喜歌剧之争」，成为法国音乐美学论战的中心人物。键盘方面，三集羽管键琴曲集与《羽管键琴音乐会曲集》（1741）的标题小品，<span class='key'>与库泊兰并称法国羽管键琴双璧</span>。" },
+            { name: "普塞尔", ans: "英国作曲家（1659—1695），<span class='key'>英国巴洛克时期最伟大的作曲家</span>，任威斯敏斯特大教堂管风琴师与皇家礼拜堂作曲家，36岁早逝。他一生只写了一部真正的歌剧：<span class='key'>《迪多与埃涅阿斯》</span>（1689，为切尔西女子学校而作），融合意大利、法国的影响于英国特色之中，是<span class='key'>第一部伟大的英语歌剧</span>；迪多临终的咏叹调<span class='key'>《当我长眠地下》</span>以<span class='key'>四音下行的固定低音</span>写成，是巴洛克名段。他的戏剧音乐大多是为话剧配乐的<span class='key'>「半歌剧」</span>——对白用说、音乐场面独立成篇，代表作有《阿瑟王》（1691）与据莎士比亚《仲夏夜之梦》改编的《仙后》（1692）。此外他还作有宫廷颂歌、教堂赞美歌与器乐幻想曲。普塞尔死后英国本土音乐长期低迷，他被视为<span class='key'>英国音乐的最后一位大师</span>，直至20世纪布里顿才复兴其传统。" },
+            { name: "F.库泊兰", ans: "法国作曲家（1668—1733），库泊兰音乐世家中最著名者，世称「大库泊兰」，世袭巴黎圣热尔韦教堂管风琴师，1693年起任凡尔赛皇家礼拜堂管风琴师。他是<span class='key'>法国羽管键琴学派的最高代表</span>：四卷《羽管键琴曲集》（1713—1730）共含<span class='key'>27套组曲</span>、200多首小曲，传统舞曲与性格小品并置，许多小曲带有描绘性标题（如《恋爱中的夜莺》），以标题作<span class='key'>「音乐肖像画」</span>。其风格旋律装饰音繁复精致、织体纤细、和声微妙，装饰音的记谱与演奏法自成体系。他的<span class='key'>《羽管键琴演奏艺术》（1716）</span>系统论述指法与装饰音，是最早的键盘演奏法论著之一；室内乐集<span class='key'>《风格的汇合》（1724）</span>主张法国与意大利风格的融合。库泊兰的艺术<span class='key'>直接影响了巴赫</span>，巴赫曾亲手抄录其作品。" },
+            { name: "科雷利", ans: "意大利小提琴家、作曲家（1653—1713），<span class='key'>意大利小提琴学派的创始人、近代小提琴演奏艺术的奠基人</span>。他学于博洛尼亚，后半生服务于罗马红衣主教奥托博尼的宫廷。他生前只出版6集作品、每集12首，共72首，却凭此确立了欧洲声望：作品1至4号是<span class='key'>48首三重奏鸣曲</span>（教堂、室内各半），作品5号是12首小提琴独奏奏鸣曲（1700，第12首<span class='key'>《福利亚》</span>最著名），作品6号是12首大协奏曲（1714，身后出版，第8首为<span class='key'>「圣诞协奏曲」</span>）。他确立了小提琴的持弓、运弓与把位规范，发展了双音、和弦与快速音型技法，弟子有杰米尼亚尼、洛卡泰利。他的音乐旋律歌唱、对位清澈、和声序进逻辑严密，形式均衡典雅。其三重奏鸣曲与大协奏曲<span class='key'>成为全欧范本</span>，为亨德尔、巴赫的器乐创作奠定了基础。" },
+            { name: "维瓦尔第", ans: "意大利作曲家、小提琴家（1678—1741），威尼斯人，1703年受任神父，因红发被称为<span class='key'>「红发神父」</span>；同年起长期任教于威尼斯皮耶塔孤儿院的女子音乐学校，其作品多为该院乐团写作。他的创作核心是协奏曲，<span class='key'>约500多首</span>，几乎为每一种乐器都写过协奏曲：他继托雷利之后定型了独奏协奏曲快—慢—快三乐章与<span class='key'>利都奈罗形式</span>，慢乐章咏叹调化，独奏部分炫技化，演奏风格富于戏剧性。出版里程碑<span class='key'>《和谐的灵感》（1711）</span>轰动欧洲，巴赫曾改编其中多首为键盘协奏曲；<span class='key'>《四季》</span>是其作品8号的前四首。他还是<span class='key'>标题音乐的先行者</span>。他另作有歌剧约50部与宗教声乐（如《荣耀经》）；晚年赴维也纳，1741年客死该城，作品湮没近两百年，20世纪才被重新发现。维瓦尔第是<span class='key'>独奏协奏曲的定型者</span>与巴洛克器乐风格的代表人物。" },
+            { name: "布克斯特胡德", ans: "丹麦（北德）作曲家、管风琴家（约1637—1707），<span class='key'>北德管风琴学派的领袖</span>，1668年起终身任吕贝克圣玛利亚教堂管风琴师，该职位是北德音乐的最高象征。他在吕贝克创办将临节期的<span class='key'>「晚间音乐会」</span>，以配乐队的康塔塔免费向公众演出，是<span class='key'>近代公开音乐会制度的先声</span>，名闻全德。他的创作以教堂音乐闻名：声乐有康塔塔与《耶稣，我们的肢体》（1680）等；最重要的是管风琴曲——前奏曲把托卡塔式的自由段落与赋格段交替组合，规模宏大，并善用<span class='key'>众赞歌前奏曲与众赞歌幻想曲</span>。1705年，青年巴赫自阿恩施塔特步行数百公里赴吕贝克聆听他的演奏并滞留数月，成为音乐史上的名段。他对17—18世纪北德管风琴音乐影响巨大，是<span class='key'>巴赫最直接的启示者</span>。" },
+            { name: "《平均律钢琴曲集》", ans: "巴赫为键盘乐器写作的两卷「前奏曲与赋格」套曲，是<span class='key'>巴洛克对位与调性体系的百科全书</span>。第一集于1722年在克滕完成，带有明确的教学目的；第二集约1742年在莱比锡汇编。每集24首，按半音阶上行排列，遍及<span class='key'>24个大小调</span>：每组前奏曲与赋格同调相配而主题互无联系、性格互补。前奏曲风格涵盖琶音、咏叹调、协奏曲、赋格等各种织体；赋格为二至五声部，展示密接和应、倒影、增值减值等全部对位技艺。其律学意义在于：当时新推广的<span class='key'>「良好律制」（平均律）</span>调律法使键盘乐器能在所有调上自由演奏，本曲集以完整的创作实践证实了这一可行性，<span class='key'>确立了24个大小调的体系</span>。此处「钢琴」实为羽管键琴、楔槌键琴等键盘乐器的通称。它被彪罗誉为钢琴文献的<span class='key'>「旧约圣经」</span>，是巴赫键盘作品的最高杰作之一。" },
+            { name: "《哥德堡变奏曲》", ans: "巴赫为双层键盘羽管键琴写作的咏叹调与30首变奏，1741年作为《键盘练习曲集》第四部分出版，是<span class='key'>巴洛克变奏曲的最高峰</span>。相传它应巴赫的学生哥德堡之请、为失眠的凯泽林伯爵解忧而作（伯爵以金杯酬谢的情节出自后世传记，属轶事传说）。其变奏原理独一无二：变奏的不是主题旋律，而是<span class='key'>主题的低音线条与和声框架（32小节）</span>，故各变奏性格迥异而骨架统一。全曲结构秩序严密：每第三首是<span class='key'>卡农变奏</span>，模仿的音程依次由同度递增至九度；居全曲中点的第16首是法国序曲风格；<span class='key'>第30首「集曲」</span>以对位拼合《我离开你已太久》与《卷心菜与萝卜》两首当时流行歌曲，诙谐收束，之后主题咏叹调原样重现。它<span class='key'>与《赋格的艺术》并称巴赫晚年的两大集大成之作</span>。" },
+            { name: "《勃兰登堡协奏曲》", ans: "巴赫于1721年题献给勃兰登堡边境伯爵克里斯蒂安·路德维希的<span class='key'>六首协奏曲总集（BWV 1046—1051）</span>，多作于克滕时期，法文题名意为《为多种乐器而作的六首协奏曲》，是<span class='key'>大协奏曲与独奏协奏曲原则的集大成实验场</span>。六首编制各不相同：第3、6首是无独奏的乐队协奏曲（第6首不用小提琴、以中提琴群领衔）；第1、2、4、5首属大协奏曲类型，其中第2首以小号、竖笛、双簧管、小提琴四件音响悬殊的乐器作独奏组，第5首以长笛、小提琴与羽管键琴竞奏——其第一乐章羽管键琴有长达数十小节的独奏华彩，是<span class='key'>羽管键琴由通奏低音升格为独奏乐器的里程碑</span>。各曲多为快—慢—快三乐章。其乐队色彩与结构想象力空前绝后，是巴赫管弦乐登峰造极之作，也是<span class='key'>巴洛克协奏曲艺术的最高总结</span>。" },
+            { name: "《四季》", ans: "维瓦尔第的小提琴独奏协奏曲集，收入作品8号《和声与创意的较量》（1725，阿姆斯特丹出版）12首协奏曲中的前四首：《春》E大调、《夏》g小调、《秋》F大调、《冬》f小调，每首均为快—慢—快三乐章，共12个乐章。其最大特色是<span class='key'>标题性</span>：每首之前附有一首<span class='key'>十四行诗</span>，诗句逐行标注在乐谱的相应位置，音乐以音响摹写鸟鸣、溪流、雷雨、牧羊人的笛声、猎号、寒风与冰上跺脚等具体意象。高明之处在于，摹写段落全部安放在<span class='key'>利都奈罗形式</span>的独奏插段中，乐队全奏段保持结构统一，描写性与形式感兼备。《四季》是<span class='key'>最早的标题音乐之一</span>，也是<span class='key'>巴洛克流传最广的器乐作品</span>，几乎成为维瓦尔第的代名词。其中《春》的鸟鸣段落与《冬》的寒风场景尤为著名，至今仍是音乐会中最常演奏的巴洛克曲目之一。" },
+            { name: "《弥赛亚》", ans: "<span class='key'>亨德尔最著名的英语清唱剧（HWV 56）</span>，脚本由詹宁斯辑《圣经》经文而成，1741年仅用24天写成，<span class='key'>1742年4月13日首演于爱尔兰都柏林</span>。它与一般清唱剧不同：没有连贯剧情与角色扮演，而是以预言、受难、救赎的经文作沉思式展开。全曲分三部、50余首分曲：第一部述预言与基督降生；第二部述受难、复活与福音传播，以著名的<span class='key'>《哈利路亚》</span>合唱收束；第三部述复活与永生，以<span class='key'>《阿门》赋格合唱</span>终曲。合唱在剧中既是叙事者又是评论者，主调与复调织体交替，《哈利路亚》《因有一婴孩为我们而生》是巴洛克合唱的巅峰段落。《弥赛亚》确立了亨德尔在英国音乐中的民族地位，至今仍是英语世界圣诞与复活节季的保留曲目，是<span class='key'>英语清唱剧的象征</span>。" },
+            { name: "《水上音乐》", ans: "亨德尔为英王乔治一世的泰晤士河皇室巡游写作的<span class='key'>大型管弦乐组曲</span>，<span class='key'>1717年7月17日首演</span>：国王乘船往返于白厅与切尔西之间，乐队另乘一船随行演奏，相传国王喜爱至极、命乐队反复演奏了三遍。后世将其整理为三套组曲（F大调、D大调、G大调），共20余个舞曲性乐章，包括小步舞曲、布雷、号管舞曲与咏叹调式的慢乐章等。为适应户外演奏，其编制宏大、铜管辉煌、节奏鲜明，融合了法国组曲传统与英国宫廷趣味。它与<span class='key'>《皇家焰火音乐》（1749）</span>同为亨德尔的<span class='key'>「户外音乐」双璧</span>。现代常见的演出版本是哈蒂1922年改编的6首组曲版。《水上音乐》是<span class='key'>巴洛克管弦乐组曲的代表作</span>，也标志着亨德尔在英国宫廷地位的确立。其宏大的户外音响与连绵的舞曲序列，也使它成为巴洛克管弦乐组曲中最常被现代乐团演奏的作品之一。" },
+            { name: "两种实践", ans: "17世纪初围绕蒙泰威尔第牧歌引发的风格论争中提出的一对概念。<span class='key'>「第一实践」</span>指文艺复兴复调传统（古风格）：以<span class='key'>帕莱斯特里纳式对位</span>为规范，和声服从对位规则，不协和音必须严格准备与解决，音乐本身居于主导地位。<span class='key'>「第二实践」</span>指新风格：<span class='key'>歌词是「和声的主人」</span>，为表达歌词的情感，作曲家可以突破对位规则，自由使用未经准备的不协和音，并采用单声歌曲与通奏低音织体。论争经过是：理论家阿尔图西在1600、1603年著文攻击蒙泰威尔第牧歌中的违规不协和音；蒙泰威尔第在1605年第五卷牧歌序言中初作答复，其弟朱利奥·切萨雷于1607年在<span class='key'>《宣言书》</span>中系统阐明第二实践。这场论争是<span class='key'>巴洛克风格诞生的宣言书</span>，标志着作曲美学<span class='key'>由「规则至上」转向「表达至上」</span>。这一对概念后来也被借用为文艺复兴与巴洛克两种风格的代称。" },
+            { name: "D.斯卡拉第", ans: "意大利键盘作曲家（1685—1757），A.斯卡拉第之子，与巴赫、亨德尔同生于1685年。他早年在意大利任职，1719年后赴里斯本任葡萄牙公主玛丽亚·芭芭拉的音乐教师，1729年随公主（后为西班牙王后）迁居马德里，终老西班牙。他的核心创作是为羽管键琴写作的<span class='key'>555首奏鸣曲</span>（柯克帕特里克目录K.1—555；隆戈旧版编为545首），绝大多数生前未出版，仅1738年出版过《练习曲集》30首。其奏鸣曲是<span class='key'>单乐章二部曲式</span>：前后两半各反复，后半回到主调收束，篇幅短小而构思精绝，是<span class='key'>古典奏鸣曲式的重要前源</span>。风格上他大量使用双手交叉、远距离大跳、重复音与倚音等炫技手法，并吸收<span class='key'>西班牙民间音乐</span>的吉他音响与节奏、调式色彩。D.斯卡拉第是<span class='key'>键盘奏鸣曲体裁的开拓者</span>，巴洛克键盘音乐中最具个性与前瞻性的作曲家。" },
+            { name: "管风琴", ans: "以气流吹响音管发声的键盘乐器，形制为一切乐器之最，号称<span class='key'>「乐器之王」</span>：一台管风琴含多层手键盘、脚键盘与成百上千根音管，由音管、音栓、键盘、风箱等构成。它发明于<span class='key'>公元前3世纪希腊化时期的亚历山大城（水压风琴）</span>，中世纪传入教堂，逐渐成为教会音乐的中心乐器，并分化出大型固定式与小型便携式。巴洛克时期德国的制琴工艺达到高峰，<span class='key'>施尼特格尔、席尔伯曼</span>的管风琴以多键盘分工与丰富的音栓组合为典范，其音色对比正是巴洛克<span class='key'>「梯次力度」</span>美学的体现。管风琴在教堂中兼任独奏乐器与通奏低音的和声乐器；托卡塔、赋格、众赞歌前奏曲构成的管风琴文学，是<span class='key'>巴洛克宗教器乐的主干</span>，巴赫、布克斯特胡德的艺术以它为家园。巴赫的管风琴作品数量庞大、体裁齐全，被视为这一传统集大成的总结。" },
+            { name: "古钢琴", ans: "现代人对巴洛克两种主要弦鸣键盘乐器的合称：击弦的<span class='key'>楔槌键琴</span>与拨弦的<span class='key'>羽管键琴</span>。二者发声原理不同：楔槌键琴以黄铜楔槌击弦，楔槌兼作弦的分音点，形制小、音量极弱，但可凭触键控制强弱、并能作揉音效果，宜于室内练习与抒情小品，为北德传统所重，C.P.E.巴赫尤为推崇；羽管键琴以羽管（鸟羽或皮革拨片）拨弦，形制大，常有双层键盘，音量洪亮、音色清脆，但强弱不随触键变化，靠更换键盘与音栓改变音色，它既是独奏乐器，又是<span class='key'>通奏低音组的核心</span>，法国库泊兰学派与D.斯卡拉第的音乐都为它而作。羽管键琴家族还有维吉那琴、斯皮内琴等形制。18世纪晚期，二者渐被能渐强渐弱的近代钢琴取代。它们构成<span class='key'>巴洛克键盘音乐的物质基础</span>；《平均律钢琴曲集》题名中的「钢琴」即泛指此类乐器。" }
+          ],
+          shorts: [
+            { q: "简述巴洛克时期意大利歌剧的发展。",
+              paras: [
+                "歌剧肇始于16世纪70年代的意大利佛罗伦萨。在当时的佛罗伦萨有一群关注文艺创作的诗人、哲学家和音乐家，组成文艺会社<span class='key'>「卡梅拉塔」</span>，讨论文学和音乐问题，其中的重要人物有作曲家佩里、卡奇尼、诗人里努奇尼和理论家伽利略，他们崇尚伟大的古希腊悲剧，认为当时的复调音乐不能将诗歌歌词的表情清晰表达出来，应抛弃繁复的对位手法，采用古希腊式的简朴风格，用单旋律的演唱方式来表现戏剧。1597年，西方音乐史上第一部歌剧诞生，是由诗人里努奇尼撰写台本、作曲家佩里谱写音乐的<span class='key'>田园歌剧《达芙妮》</span>，内容来源于古希腊罗马神话，描绘了阿波罗追求仙女达芙妮的故事，可惜这部歌剧的音乐已大部分遗失。1600年，佛罗伦萨的统治者、世袭贵族梅第奇公爵的妹妹和法国国王亨利四世结婚，在豪华的皮蒂宫演出了歌剧《犹丽狄西》来庆祝这场盛世婚礼，歌剧的乐谱完整留存至今。《犹丽狄西》的演唱采用朗诵风格，强调歌词的清晰表达和抑扬顿挫，伴奏只有四件乐器，还是放在屏风后面，目的是为了减弱音量，不超越人声的演唱。同一年，罗马上演了作曲家卡瓦里埃利谱写的道德剧《灵魂与肉体的表现》，这部剧是在教堂的祈祷室里演出的，由人扮演抽象的「灵魂」与「肉体」，寓言式地宣传宗教道德观。这部以歌剧方式演出的作品在音乐史常被作为第一部清唱剧。",
+                "歌剧于17世纪20年代在罗马扎根，得到过两任教皇的扶持。一位教皇是乌尔班八世，他修建了可供3000人就座的大型歌剧院，开幕典礼上，成功上演了由罗斯皮利奥西撰写台本、作曲家兰迪谱曲的歌剧《圣阿莱西奥》，台本作家罗斯皮利奥西于1667年荣任教皇，世称克雷芒九世，他就是扶持罗马歌剧的第二位教皇。得到教皇本人的支持，罗马歌剧在17世纪中叶达到鼎盛时期，教会和贵族阶层的审美趣味主宰了歌剧舞台，歌剧的内容主要来自神话和史诗，也有宗教道德说教式的，舞台设计豪华壮观，引人注目；演唱风格已有现代歌剧中宣叙调和咏叹调的区分，宣叙调朗诵化倾向更强，咏叹调则注重旋律性和抒情性；为调剂歌剧整体的严肃气氛，罗马歌剧常在幕间休息时演出短小的滑稽喜剧，被称为「幕间剧」，是后来喜歌剧的前身。1637年，欧洲<span class='key'>第一座购票入内的公开歌剧院</span>在威尼斯建立，使得歌剧成为17世纪欧洲的大众艺术，威尼斯也由此成为17世纪中下叶欧洲歌剧的中心，威尼斯形成了最早的歌剧乐派，代表人物是天才作曲家蒙泰威尔第。1607年，蒙泰威尔第创作了<span class='key'>歌剧《奥菲欧》</span>，剧中大量使用抒情咏唱形式，早期歌剧中的朗诵性宣叙调也被高度艺术化而减弱了呆板性，歌剧乐队创造性地运用了超过40件的乐器，作曲家通过各种乐器的不同组合来渲染戏剧气氛，表达人物情绪，为了表现他歌剧中的<span class='key'>「激情风格」</span>，他首创了弦乐的震音和拨弦手法，这些在现代管弦乐队中已是常用手法。1608年写作的歌剧《阿里安娜》全剧遗失，仅存一首哀歌，但已具有咏叹调的雏形，极具感染力，被奉为同类单声歌曲的范例。1642年上演的《波佩亚的加冕》以真实的历史故事为题材，讲述了古罗马皇帝尼禄的情妇波佩亚如何费尽心机铲除皇后奥塔维亚，自己取而代之的故事，是西方音乐史中第一部历史题材的歌剧，也是蒙泰威尔第最后的杰作。歌剧中宣叙调和咏叹调已被明确区分开，宣叙调的类型极为多样化，从最简单的说白式到精致旋律化的，应有尽有，重唱大量使用，被用来塑造人物性格和展开戏剧冲突，「激情风格」在最广阔的范围里运用。蒙泰威尔第在歌剧领域显示出的高度创造力令同时代作曲家黯然失色。",
+                "18世纪意大利歌剧的中心转移到那不勒斯。在那不勒斯歌剧称雄欧洲的一百多年里，意大利歌剧基本定型为<span class='key'>正歌剧</span>。正歌剧剧情严肃，内容来自于神话，或是取材于历史，剧中人物的戏剧表演和演唱都力求端庄文雅。主要的声乐演唱形式是宣叙调和咏叹调，宣叙调往往用来叙述剧情或人物自我表白，咏叹调抒情优美，用来抒发人物内心情感，合唱等形式很少出现在正歌剧中。那不勒斯歌剧乐派最伟大的作曲家是亚历山德罗·斯卡拉蒂（A.斯卡拉蒂）。A.斯卡拉蒂是当时正歌剧领域最杰出的作曲家，现存歌剧50多部。他为正歌剧形式的定型作出了重要的贡献，在他的歌剧中，重唱、合唱用得很少，咏叹调占主导地位，他创用ABA结构的<span class='key'>返始咏叹调</span>，返始咏叹调成为正歌剧标志性的形式之一；A.斯卡拉蒂还进一步将宣叙调细分为「清宣叙调」和「带伴奏宣叙调」，用于不同的场景和段落中；他还创用了快—慢—快三段落的意大利歌剧序曲，是古典交响曲最重要的前身。",
+                "紧随着歌剧的发祥地——意大利，法国、英国、德国也发展了各自的歌剧事业。法国是除意大利外，歌剧发展最为成功的17世纪欧洲国家。在不可避免地受到意大利风格影响的同时，法国也有本国独具特色的东西，一是极受欢迎的宫廷芭蕾，二是在17世纪的欧洲首屈一指的法国古典戏剧，以悲剧大师高乃依、拉辛和喜剧大师莫里哀为代表。要想创造出法国人喜爱的歌剧形式，必须成功调和各种需求，创建法国歌剧的任务最终在一个意裔法籍人的手中完成。<span class='key'>吕利</span>，原籍意大利，18岁时入法国籍，逐渐成长为17世纪法国歌剧最重要的人物。1664年开始与伟大的喜剧大师莫里哀合作，创作一系列「芭蕾喜剧」，《贵人迷》是其代表作，70年代以后与台本作家基诺合作，开始创作「抒情悲剧」，这是一种融合了法国古典戏剧、宣叙调、咏叹调、合唱以及舞蹈的严肃歌剧，吕利努力按照法国人的喜好来创作音乐，他改变意式宣叙调使之适应法语语音的特点，突出法语唱词的抑扬顿挫，咏叹调的作用大大减弱，而合唱和舞蹈的地位则举足轻重，歌剧中最引人注目的往往是豪华壮观的布景和富丽奢华的人物服装，很有皇家气派，这种样式的法国歌剧获得极大成功，受到法皇路易十四的喜爱。吕利创立了法国歌剧序曲，结构正与意大利序曲相反，由「慢—快—慢」三段落构成；他还尝试在歌剧、舞剧中加入各种舞曲，如小步舞曲、加沃特、布雷、帕斯比叶、卢尔等。吕利之后最重要的法国歌剧作曲家是拉莫。他生于第戎，是纯粹的法国人，他的歌剧风格与意大利人吕利有所不同，具有轻松典雅的田园气息，咏叹调富于表现力，配器丰富多彩，然而最具特色的仍是舞蹈音乐。他写有严肃歌剧、歌剧—芭蕾体裁，后者更受欢迎，但他所有的戏剧作品都未超越《希波吕托斯和阿里奇埃》的成就，这部以古典神话为基础，又吸取了拉辛戏剧成分的作品，属于「音乐悲剧」类型，法国人喜爱的内容，如游艺表演和舞蹈，都被巧妙地融入情节。拉莫是延续了吕利开创的法国歌剧传统的重要人物。",
+                "英国在17世纪初盛行假面剧，它融诗歌、舞蹈、声乐和器乐于一身，包括绚丽的布景、舞台装置和服装，是流行于宫廷的娱乐形式。最初它是戏剧加上配乐，当配乐增多，尤其是越来越多地以朗诵调来代替对白时，它便越来越接近歌剧，有时叫「半歌剧」。《围攻罗德岛》被视作第一部英国歌剧，它自始至终都是由人声演唱的，主要是宣叙调，五位作曲家参与了作曲，但音乐已遗失。完整保存至今的17世纪英国歌剧只有两部，一是约翰·布洛创作的《维纳斯与阿多尼斯》，二是亨利·普塞尔创作的《迪多与埃涅阿斯》。亨利·普塞尔是英国巴洛克时期最伟大的作曲家，他写过大量话剧配乐，少量「半歌剧」，如至今仍在上演的《亚瑟王》、《仙后》和《印度女王》，真正属于歌剧的只有一部《迪多与埃涅阿斯》，但却是巴洛克欧洲最杰出的音乐戏剧之一。《迪多与埃涅阿斯》叙述了一个古老的爱情悲剧：迦太基女王迪多与特洛伊王子埃涅阿斯相爱，但埃涅阿斯很快被诸神召回去建立新特洛伊，被抛弃并蒙羞的迪多在绝望中期待死亡。歌剧简短，只有三四个角色，乐队主要使用弦乐和通奏低音，音乐由宣叙调、合唱及各类歌曲组成，还有很多舞蹈场面，一些咏叹调式的歌曲受到意大利悲歌咏叹调的影响，极富感染力，其中例证之一——迪多的《当我长眠于地下》将整个歌剧的悲剧气氛推向高峰。",
+                "德奥歌剧起步很晚，并且长期受到意大利歌剧的强烈影响，大量涌入德奥地区的意大利作曲家、演奏家、台本作家等，基本控制了德奥的歌剧舞台，使得德国本土歌剧的发展举步维艰。根据意大利佛罗伦萨歌剧《达芙妮》重新填词和配曲的同名歌剧是德国最早的歌剧作品。巴洛克时期德国的歌剧中心是汉堡，1678年建立的公众歌剧院是许多德国作曲家一试身手的园地。当时活跃于此的德国歌剧作曲家有库塞尔、凯泽尔，他们二人都曾任汉堡歌剧院的首席作曲家，亨德尔曾在青年时代投奔凯泽尔门下，开始他的歌剧创作生涯。"
+              ] },
+            { q: "简述巴洛克时期意大利的小提琴音乐发展。",
+              paras: [
+                "意大利是巴洛克器乐音乐的主要发祥地，而巴洛克器乐音乐的繁荣又大大得益于小提琴的崛起。17—18世纪，意大利北部城市克雷莫纳被称为<span class='key'>「小提琴的故乡」</span>，主要是因为那里有三个制造小提琴的著名家族，精湛的技艺在当时的世界上首屈一指，阿玛蒂是最早的制造家族，他们将制琴技术传授给安·斯特拉迪瓦里和朱·瓜内里，他们二人带来了小提琴制作的黄金时代。三大家族制造的小提琴音色绝美、声响宏亮、经世不衰，现存的不到一千把已成稀世珍品，价值连城。顶级的小提琴制造业造就出一流的小提琴乐派，17世纪后半叶，意大利北部古城博洛尼亚形成了历史上最早，也是最优秀的小提琴乐派。卡扎蒂是<span class='key'>博洛尼亚乐派</span>的奠基人，自担任博洛尼亚公众音乐中心——圣彼得罗尼奥大教堂乐正后，努力使这个城市成为器乐音乐的中心，他创作的不同乐器组合的奏鸣曲，在奏鸣曲的早期历史中占有重要地位，他还是位杰出的教育家，门下弟子众多，在他就任期间，吸引了不少优秀的器乐演奏家和作曲家前来博洛尼亚，使该乐派人才济济。继卡扎蒂之后，维塔利担任乐正，他最负盛名的创作是器乐作品，尤其是生前出版的四卷合奏的奏鸣曲和五卷合奏的舞曲，是较早的教堂奏鸣曲和室内奏鸣曲的典范。博洛尼亚乐派重要的作曲家还有以创作独奏奏鸣曲为主的安托尼，技艺超群的大提琴家加布里埃利，创办了较早的小提琴学校、并以《魔鬼的颤音》出名的塔尔蒂尼，以及开创了独奏协奏曲形式的<span class='key'>托雷利</span>等人，这些音乐家接受了该乐派的影响后又去别的国家或城市进行音乐活动，将乐派的风格与演奏技艺传播开来，影响到更多音乐家的创作。博洛尼亚乐派最重要的三位作曲家是<span class='key'>柯雷利</span>、托雷利和<span class='key'>维瓦尔第</span>，维瓦尔第虽身在威尼斯，但他的创作手法和演奏风格明显具有博洛尼亚乐派的特征，他在柯雷利和托雷利所建立的基础上，最终确立了独奏协奏曲的形成，使之成为巴洛克晚期及后世最引人注目的体裁之一。",
+                "博洛尼亚乐派对于巴洛克器乐的贡献，主要体现在奏鸣曲和协奏曲体裁的发展上。最初的「奏鸣曲」一词，泛指一切器乐曲，与泛指一切人声歌曲的「康塔塔」相对。但到了17世纪初，奏鸣曲逐渐成为一种专门的器乐体裁，一般为3至4个乐章，由小型的乐器组合演奏，例如当时的一个小提琴奏鸣曲可以由两把小提琴、一把大提琴和一架古钢琴演奏。因为当时的很多奏鸣曲是为配合教堂仪式而作的，于是有了「教堂奏鸣曲」和「室内奏鸣曲」之分，教堂奏鸣曲相对较庄重严肃，由「慢—快—慢—快」速度的四乐章构成，室内奏鸣曲则由一系列世俗舞曲组成，如小步舞曲、加沃特、萨拉班德等，气氛较为活跃轻松。巴洛克时期最盛行的奏鸣曲形式为「<span class='key'>三重奏鸣曲</span>」，「三重」指的是四件乐器构成的三个声部，常用两把小提琴构成旋律的两个不同声部，还有两件乐器是通奏低音乐器，常用的是大提琴、大管或古钢琴、管风琴，它们演奏同一声部，形成「三重」声部。柯雷利对三重奏鸣曲形式的确立和发展起了决定性作用，并创作了巴洛克<span class='key'>大协奏曲</span>体裁的最早范例。「大协奏曲」是巴洛克最主要的协奏曲形式，流行时间也较长，它由小组「主奏部」和大组「合奏组」对比竞奏，「主奏部」采用三重奏鸣曲的四件乐器，「合奏组」包含当时的所有弦乐器，有时也加入一些管乐器，共10—12件乐器。柯雷利一生创作12首大协奏曲，编录为作品6（Op.6），它们应用独奏—全奏对比的原则，第一小提琴声部较为突出，暗示了以后独奏协奏曲的织体。他的大协奏曲影响了同时代不少作曲家的创作。「乐队协奏曲」的出现略迟于大协奏曲，它是乐队单独演奏的协奏曲，没有独奏部分，在某种程度上接近于后来的交响曲。托雷利1692年写作的6首乐队协奏曲开此体裁先河，但1720年以后它就与早期交响曲的发展合流了。「独奏协奏曲」是巴洛克时期最晚出现的协奏曲，但影响深远，这种由一件独奏乐器与管弦乐队相互竞奏的协奏曲，是现代协奏曲的主要形式，我们在音乐会上常见的钢琴协奏曲、小提琴协奏曲就是将钢琴、小提琴作为独奏乐器与乐队进行交流，属于独奏协奏曲的类型。巴洛克时期独奏协奏曲最常用的乐器是小提琴，最早写作独奏协奏曲的作曲家也多为技艺出众的小提琴家，1698年托雷利写作了最早的独奏协奏曲，他的创意并非来自突现的灵感，而是出于多年演奏生涯的经验积累，他发现小提琴音色明亮华丽，音域宽广，可塑性极大，遂尝试将大协奏曲中「主奏部」的乐器编配简化为两把小提琴，使当时的大协奏曲已有独奏协奏曲的影子。托雷利开创了「快—慢—快」三乐章的协奏曲套曲模式，第一乐章和第三乐章采用<span class='key'>「利都奈罗」</span>形式。「利都奈罗」是意大利文，原意为「回复」，在巴洛克协奏曲中，指的是每一次独奏段落之后，乐队全奏段落的「回复」，独奏段落各各不同，而「利都奈罗」（乐队全奏）则完全一样，只是调性变化，这样就形成了乐队全奏和独奏的交替形式：乐队全奏—独奏1—利都奈罗1—独奏2—利都奈罗2—独奏3—利都奈罗3（全奏1）（全奏2）（全奏3）（全奏4）。这种结构是独奏协奏曲中极其重要的形式，听众一方面可以沉醉于变化多端的独奏段落，另一方面每一次相同的乐队全奏又对全曲进行了有效的统一。而真正使三乐章形式和「利都奈罗」结构在协奏曲体裁完全扎根和推广，则得益于维瓦尔第，他凭借惊为天人的巨大协奏曲产量（近500首），稳固了「快—慢—快」的三乐章套曲形式，加大各乐章篇幅，并赋予更多个性，如使慢乐章成为具有咏叹调气质的抒情乐章，他还提高了独奏段落的演奏技艺，尤其是快板乐章令人眼花缭乱的炫技性，使之成为小提琴家演奏技术的「试金石」，独奏协奏曲正是由于维瓦尔第的作品才在音乐史中获取无上殊荣的。博洛尼亚乐派对巴洛克小提琴音乐的历史贡献是显而易见的，尤其是柯雷利、托雷利和维瓦尔第三位大师，可以说他们的作品体现了整个巴洛克时期小提琴音乐的发展轨道，他们是小提琴协奏曲的奠基人，是小提琴演奏艺术伟大的开拓者，他们的同时代及后世音乐家从他们的创作中受益匪浅。"
+              ] },
+            { q: "简述巴洛克时期法国古钢琴音乐的发展。",
+              paras: [
+                "古钢琴诞生于中世纪晚期、文艺复兴早期，有楔槌键琴和<span class='key'>羽管键琴</span>两种。楔槌键琴用铜楔击弦发音，又叫「击弦古钢琴」，它形制较小，音量有限，音色柔美，适宜在小型场合演奏。羽管键琴用羽管拨弦发音，又叫「拨弦古钢琴」，它形制较大，与现代的三角钢琴相似，机械装置较为复杂，通常有两层键盘，以获得音色对比，它发音洪亮清晰，音色坚硬，具有穿透力，在没有扩音设备的巴洛克时期，更适宜在音乐厅、剧院等大型场合演奏。羽管键琴因形制的略有不同又有「维吉那琴」的别称。西方音乐史中古钢琴音乐的第一个发展高峰是16世纪的英国维吉那琴乐派的音乐，巴洛克的法国古钢琴音乐创造了第二个高峰，而且影响更为广泛。法国于17世纪建立中央集权的君主专制制度，热爱艺术的<span class='key'>路易十四</span>和路易十五两代君王使宫廷成为音乐艺术活动的中心，全国最好的演奏家和音乐家都被召集到王宫中，参与宫廷的日常音乐活动，如为舞会写作小步舞曲、为各种仪式庆典撰写音乐，写作供国王贵族欣赏的芭蕾歌剧，教授王室子弟弹奏古钢琴等，音乐是法国宫廷艺术娱乐活动不可或缺的重要组成部分。由于面对的听众是国王和贵族，法国古钢琴音乐发展所依据的审美取向是世俗的情感，法国民族向来崇尚精致优雅，注重装饰和娱乐性，宫廷更将这一特点发挥到淋漓尽致，因此巴洛克时期的法国古钢琴音乐大量运用<span class='key'>装饰音</span>来加强音乐的表现力，突出法国音乐的华丽典雅。法国宫廷古钢琴乐派的第一代重要人物是<span class='key'>尚博尼埃</span>，路易十三、路易十四当政时在法国宫廷任职，所作古钢琴曲对后辈影响甚大，第二代和第三代的古钢琴大师都是他的弟子。第二代以当格勒贝为代表，他于1689年出版的《羽管键琴曲集》收录了自己创作的乐曲及吕利作品的改编曲，是记录当时古钢琴装饰音用法的珍贵文献。第三代的杰出代表，也是标志着法国巴洛克古钢琴音乐达到顶峰的伟大人物是<span class='key'>弗朗索瓦·库泊兰</span>。和德国的巴赫家族一样，库泊兰家族在法国是久负盛名的音乐世家，从17世纪初起连续五代人都极具音乐才华，著名的巴黎圣热尔维大教堂近200年内不间断地聘请库泊兰家族成员担任管风琴师。在弗朗索瓦·库泊兰的上一辈中，已有著名的库泊兰三兄弟：路易、弗朗索瓦和夏尔，他们都是造诣很深的演奏家和作曲家。在17世纪法国古钢琴领域贡献最大的弗朗索瓦·库泊兰是夏尔之子，历史上一般称他为「大库泊兰」。大库泊兰在古钢琴领域最重要的作品是225首羽管键琴曲，他把它们分成四卷出版，每卷包括若干「组曲」，四卷曲集共<span class='key'>27套组曲</span>，每套由8—15首小曲构成。这些组曲与我们已接触到的「套曲」有所不同，它们不像套曲那样具有一个统一集中的构思，也未必在速度、情绪上形成对比，各小曲相对独立，而且「组曲」所包含小曲数目更多，各个小曲的规模也不大，不构成「乐章」，将一系列毫无关系的小曲组合在一起的唯一线索是调性，一个组曲中的小曲都在一个调性系统内（包括平行大小调），仅此而已。有些小曲标有一些舞蹈体裁的名称，如阿勒曼德，但更多的小曲则标以<span class='key'>描绘性的标题</span>，如「恋爱中的夜莺」、「莫尼卡姐妹」、「摘葡萄者」等，这是标题性钢琴小品的最早出现。但库泊兰的标题钢琴小品主要以描绘景色、景物、肖像等客观事物为主，描绘的对象具体、精巧，仅仅是对外形的表达，没有深切的主观情绪反映和深层的思考，这与他身处的宫廷环境有关，显示了法国宫廷贵族化的审美情趣。库泊兰于1716年出版了<span class='key'>《羽管键琴演奏艺术》</span>一书，这是最早系统论述键盘乐器演奏手法的理论著作，其中尤其详尽归纳了装饰音在实际演奏中的运用，并特意附上自己创作的几首前奏曲，用以具体说明，这些精美的颤音、波音和回音形成他钢琴音乐中不可或缺的组成部分，具有极好的效果，显示出这一时期法国音乐特有的韵效。"
+              ] }
+          ],
+          essay: { q: "论巴赫与亨德尔音乐创作的异同。", hint: "立论 — 体裁重心 / 风格来源 / 后世评价三段对照 — 作品例证 — 评价定位。" }
+        },
+        {
+          name: "古典主义时期音乐",
+          nav: "古典主义",
+          years: "约 1750 — 1820",
+          navYears: "1750—1820",
+          sub: "",
+          desc: "启蒙精神与清晰均衡，奏鸣曲式成熟",
+          filled: true,
+          badgeText: "名词解释已并入 · 简答（论述）已并入",
+          statusText: "名词解释已并入 · 简答（论述）已并入",
+          keywords: ["启蒙精神", "清晰与均衡", "奏鸣曲式成熟", "主调风格"],
+          composers: [
+            ["C.P.E. 巴赫", "键盘奏鸣曲、试作随笔", "「情感风格」代表，前古典期向古典期的桥梁"],
+            ["斯塔米茨", "交响曲", "曼海姆乐派奠基人，确立四乐章交响曲与乐队强弱手法"],
+            ["格鲁克", "歌剧《奥菲欧与尤丽狄茜》", "歌剧改革：让音乐服从诗歌与剧情"],
+            ["海顿", "交响曲《惊愕》、弦乐四重奏", "「交响曲之父」，定型四乐章结构与主题工作"],
+            ["莫扎特", "歌剧《费加罗的婚礼》、g 小调第 40 交响曲", "各体裁全面登峰，歌剧与协奏曲尤为突出"],
+            ["贝多芬", "《英雄》《命运》交响曲", "把古典形式推向顶峰并开启浪漫主义"]
+          ],
+          defns: [
+            { name: "正歌剧", ans: "严肃庄重的歌剧类型，产生于17世纪的意大利，盛行于巴洛克时期至古典主义中期，是<span class='key'>巴洛克与古典早期歌剧的主流形态</span>。题材高尚，多采用神话、历史与古代英雄故事，演出于贵族府邸或公开歌剧院。其结构规范是：宣叙调（多为清宣叙调）推进剧情，<span class='key'>返始咏叹调</span>抒情并展示歌唱技巧，咏叹调与宣叙调严格交替；角色多为神祇、国王与英雄，阉人歌手与明星歌手的炫技演唱是其显著特征。台本方面，<span class='key'>梅塔斯塔西奥</span>是正歌剧最重要的剧本作家，一生写作27部台本，被各国作曲家反复谱曲百余次，成为<span class='key'>全欧正歌剧的脚本范式</span>。重要作曲家有A.斯卡拉第、亨德尔与莫扎特（《伊多梅纽斯》《皇帝的仁慈》）。正歌剧的程式化与炫技倾向最终招致<span class='key'>格鲁克的歌剧改革</span>，但它确立的严肃歌剧传统影响深远。" },
+            { name: "意大利喜歌剧", ans: "诙谐幽默的歌剧类型，产生于18世纪的意大利。它源于正歌剧幕间演出的幕间插剧：1733年佩尔戈莱西的<span class='key'>《女仆作夫人》</span>本是正歌剧的插剧，因大受欢迎而独立，被视为<span class='key'>第一部意大利喜歌剧</span>。与正歌剧相反，喜歌剧题材轻松活泼，取材于日常生活，主角是平民百姓，常描写主仆关系与爱情纠葛，情节幽默滑稽；音乐简短质朴、旋律流畅易记，以清宣叙调和对白推进剧情，重唱（尤其<span class='key'>终曲重唱</span>）生动活泼。喜歌剧打破了正歌剧的贵族垄断，把市民生活搬上歌剧舞台，具有鲜明的<span class='key'>启蒙色彩</span>。它迅速传遍欧洲，法国、英国、德国相继发展出各自的喜歌剧与歌唱剧；1752年《女仆作夫人》在巴黎上演引发<span class='key'>「喜歌剧之争」</span>。莫扎特的《费加罗的婚礼》《唐璜》使喜歌剧达到艺术高峰。" },
+            { name: "奏鸣曲式", ans: "古典时期最重要的曲式结构，定型于18世纪中叶，是交响曲、协奏曲、奏鸣曲、弦乐四重奏等器乐体裁第一乐章（有时也用于慢乐章与终曲）的基本结构。它由<span class='key'>呈示部、展开部、再现部</span>三大部分组成。呈示部包含在调性与性格上形成鲜明对比的<span class='key'>主部主题</span>（主调）与<span class='key'>副部主题</span>（属调或关系大调），中间以连接部过渡、末尾以结束部收束，两组主题的对立是全曲戏剧矛盾的根源。展开部把呈示部的主题加以分裂、模进、转调发展，调性频繁转移、极不稳定，极大地造成<span class='key'>戏剧紧张度</span>。再现部重现呈示部的全部主题，但副部回到主调，所有主题统一在主调上，形成音乐戏剧的完满解决；其后常有尾声加以总结。奏鸣曲式以<span class='key'>「对比—发展—统一」</span>的逻辑，成为古典音乐戏剧性思维的集中体现，至今仍是器乐创作的核心结构。" },
+            { name: "古典奏鸣曲", ans: "由一件或两件独奏乐器演奏的多乐章器乐套曲，定型于18世纪中叶，常见组合为钢琴独奏、小提琴与钢琴、钢琴三重奏等，其中<span class='key'>钢琴独奏奏鸣曲是古典时期的典型形式</span>。其套曲结构通常为三至四乐章：第一乐章是<span class='key'>奏鸣曲式快板</span>，第二乐章是抒情的慢速乐章，其后是小步舞曲（后期被<span class='key'>谐谑曲</span>取代），终曲为快板或急板（常用回旋曲式或奏鸣曲式）。C.P.E.巴赫与D.斯卡拉第是古典键盘奏鸣曲的重要奠基者；海顿、莫扎特、克莱门蒂使之成熟，海顿确立了主题发展的动力性写法，莫扎特使歌唱性与戏剧性兼备。贝多芬以<span class='key'>32首钢琴奏鸣曲</span>革新了这一体裁：扩大展开部与尾声的比重、增强乐章间的内在联系、把奏鸣曲推向深刻的哲理与戏剧高度。古典奏鸣曲是观察古典风格演变的<span class='key'>中心体裁</span>。" },
+            { name: "古典交响曲", ans: "由交响乐队演奏的大型奏鸣套曲，定型于18世纪中叶，是<span class='key'>古典时期最重要的器乐体裁</span>。它的前身是「快—慢—快」的<span class='key'>意大利歌剧序曲</span>，萨马尔蒂尼、佩尔戈莱西、约梅利、加卢皮等意大利歌剧作曲家都是早期交响曲作者；德奥地区则以柏林乐派、曼海姆乐派与维也纳乐派为发展中心。古典交响曲由<span class='key'>四个乐章</span>构成：第一乐章通常是奏鸣曲式快板，第二乐章是慢速抒情乐章，第三乐章是小步舞曲（贝多芬后改用谐谑曲），第四乐章是快板或急板的终曲。其乐队编制也逐步确立：以弦乐组为基础，<span class='key'>木管成对使用</span>，辅以圆号、小号与定音鼓。海顿以100余首交响曲被誉为<span class='key'>「交响曲之父」</span>，莫扎特使之典雅完满，贝多芬的九首交响曲把这一体裁推向思想与戏剧的高峰。古典交响曲的成熟，标志着器乐音乐第一次取得了与歌剧、宗教音乐并立的中心地位。" },
+            { name: "弦乐四重奏", ans: "由两把小提琴、一把中提琴与一把大提琴演奏的室内乐体裁，采用奏鸣曲式套曲结构（多为四乐章）写作，被公认为<span class='key'>室内乐的最高形式</span>。它脱胎于18世纪初的小夜曲与嬉游曲。<span class='key'>海顿是这一体裁的奠基者</span>：他一生作有弦乐四重奏80余首，自作品33起确立了近代弦乐四重奏的写作风格——四件乐器地位平等，以<span class='key'>「谈话原则」</span>相互对话、轮流担任主角，主题在各声部间模仿发展，织体精致而富于机智。莫扎特题献给海顿的六首四重奏与之呼应。贝多芬的17首弦乐四重奏把体裁推向新的高度：中期<span class='key'>「拉祖莫夫斯基」</span>三首规模交响化，<span class='key'>晚期五首</span>则深刻内敛、形式探索大胆，成为室内乐的高峰范本。浪漫主义时期的舒伯特、门德尔松、勃拉姆斯、德沃夏克等人倾向于抒情性表达；20世纪巴托克、肖斯塔科维奇等又赋予它新的语言。弦乐四重奏因编制精简而最能考验作曲家的写作功力。" },
+            { name: "古典协奏曲", ans: "盛行于18世纪的协奏曲类型，主要指由一件独奏乐器与管弦乐队协同演奏的作品，独奏乐器多为钢琴与小提琴，也有为长笛、单簧管、圆号等写作的协奏曲及双协奏曲。它在承袭巴洛克协奏曲<span class='key'>利都奈罗原则</span>的基础上，形成沿用至今的结构规范：奏鸣曲式三乐章套曲——第一乐章为带<span class='key'>双呈示部</span>的奏鸣曲式（乐队先呈示主题，独奏再呈示并展开），乐章结尾处设有供演奏家即兴炫技的<span class='key'>「华彩段」</span>；第二乐章为抒情慢速乐章；终曲多为回旋曲式，轻快明朗。莫扎特为各类乐器写作了50多部协奏曲，其中<span class='key'>27首钢琴协奏曲是体裁的巅峰</span>：在他的笔下，独奏与乐队始终保持<span class='key'>平等对话</span>的关系，协奏曲臻于成熟。贝多芬的五首钢琴协奏曲与小提琴协奏曲进一步增强了独奏与乐队之间的戏剧性对抗与交响性。" },
+            { name: "曼海姆乐派", ans: "18世纪中叶以德国曼海姆宫廷乐队闻名欧洲的作曲家群体。创始人为<span class='key'>约翰·斯塔米茨</span>，成员还有其子卡尔·斯塔米茨、霍尔茨鲍尔、里赫特与指挥家卡纳比希等。曼海姆宫廷乐队规模宏大、纪律严明、演奏水平冠绝欧洲，被时人誉为<span class='key'>「一支由将军组成的军队」</span>。乐派的历史贡献集中在交响曲领域：确立了交响曲的主调音乐风格与<span class='key'>四乐章套曲规范</span>，加强主部与副部的主题对比，废除通奏低音，挖掘新的乐器音色，尤其以全乐队整齐划一的渐强、渐弱（<span class='key'>「曼海姆渐强」</span>）与上行琶音式的<span class='key'>「火箭主题」</span>著称，大幅拓展了乐队音响的力度幅度。其创作技法娴熟、演奏风格生动，直接为海顿、莫扎特的交响曲创作铺平了道路；莫扎特1777年到访曼海姆，深受其乐队艺术影响。其严格的乐队训练与统一的弓法纪律，也成为后世职业交响乐团的雏形。" },
+            { name: "维也纳古典乐派", ans: "18世纪下半叶至19世纪初活跃于维也纳的一批德奥作曲家的总称，核心人物是<span class='key'>海顿、莫扎特、贝多芬</span>，通常也包括歌剧改革家格鲁克与早期浪漫派的舒伯特。他们都在维也纳度过创作的成熟时期，思想与艺术风格一脉相承：受<span class='key'>启蒙思想</span>影响，追求理性、平衡、清晰与普遍的人性表达。在音乐上，他们使<span class='key'>主调风格与奏鸣曲式完全成熟</span>，确立了交响曲、弦乐四重奏、钢琴奏鸣曲、协奏曲等核心体裁的<span class='key'>古典规范</span>，作品结构严谨、比例匀称、情感含蓄而深刻。他们在继承欧洲专业音乐传统的基础上，对音乐的内容与形式作出了划时代的革新，作品堪称后世音乐的楷模。维也纳古典乐派的创作标志着<span class='key'>18、19世纪之交西方音乐的高峰</span>，其规范至今仍是音乐教育的基础。后世以「古典」名之，正取其典范、楷模之意。" },
+            { name: "格鲁克", ans: "德国作曲家（1714—1787），<span class='key'>18世纪歌剧改革的旗手</span>，一生创作歌剧100余部。早年他按意大利正歌剧的成规写作；1762年与台本作家卡尔扎比吉合作的<span class='key'>《奥菲欧与犹丽狄茜》</span>创立了新的歌剧风格，成为改革的起点。改革的核心主张集中体现在《阿尔切斯特》（1767）的序言中：<span class='key'>音乐应服务于诗歌与剧情</span>，摒弃歌手的无节制炫技与返始咏叹调的滥用；序曲应与剧情内容相关联；宣叙调改用乐队伴奏以消除宣叙调与咏叹调之间的割裂；合唱与芭蕾应融入剧情而非点缀。改革在《帕里斯与海伦》《伊菲姬尼在陶利德》等歌剧中得到贯彻。1770年代他在巴黎的演出引发<span class='key'>「格鲁克派与皮钦尼派」之争</span>，最终以其风格的胜利告终。格鲁克追求质朴、真实与感人的戏剧表达，对莫扎特及后世歌剧作曲家影响深远，被视为<span class='key'>近代歌剧的先驱</span>。" },
+            { name: "C.P.E.巴赫", ans: "德国作曲家、羽管键琴家（1714—1788），J.S.巴赫的次子，古典主义时期<span class='key'>「情感风格」</span>的代表人物。他先后供职于柏林腓特烈大帝的宫廷与汉堡教堂，创作以交响曲与键盘作品为中心：键盘奏鸣曲200余首，代表作有<span class='key'>《普鲁士奏鸣曲》</span>（1742）与《符腾堡奏鸣曲》（1744）；其<span class='key'>《键盘乐器的正确演奏法》（1753）</span>是18世纪最重要的演奏法论著。他的作品精致洗练、趣味高雅，脱离了纯对位写作的旧有风格，发展了<span class='key'>主调音乐的新风格</span>：旋律富于歌唱性与表情性，常用突然的停顿、转调与力度对比制造戏剧效果，乐章间的调性与形象对比日趋成熟，并发展了奏鸣曲式中的戏剧性因素。他是<span class='key'>古典钢琴奏鸣曲的重要奠基者</span>，海顿、莫扎特的键盘写作都直接受益于他的探索。" },
+            { name: "D.斯卡拉第", ans: "意大利作曲家、羽管键琴家（1685—1757），A.斯卡拉第之子，<span class='key'>古典奏鸣曲的先驱</span>（其生平与创作详见巴洛克期条目）。他长期供职于葡萄牙与西班牙宫廷，为公主（后为西班牙王后）玛丽亚·芭芭拉教授键盘，其奏鸣曲多为她而作。他是当时最重要的羽管键琴作曲家，作有单乐章键盘奏鸣曲<span class='key'>555首</span>，大多采用<span class='key'>二段式（单乐章二部曲式）</span>结构：前后两半各反复，后半在主调收束。其主题风格多样，织体处理灵活，并独创了大量炫技性演奏手法——大幅度跳跃、<span class='key'>双手交叉</span>、快速平行三六度、刮奏、长颤音与重复音等，极大地拓展了键盘演奏的表现力。他的奏鸣曲还大量吸收西班牙民间音乐的节奏与音响。在体裁史上，他的单乐章二部曲式奏鸣曲是<span class='key'>古典奏鸣曲式的重要前源</span>，其创作直接影响了维也纳古典奏鸣曲与克莱门蒂等人的钢琴写作。" },
+            { name: "《创世纪》", ans: "海顿晚年的清唱剧代表作，1798年首演于维也纳。海顿在伦敦听到亨德尔的清唱剧后深受震动，回国后由<span class='key'>范·斯维滕男爵</span>据《圣经·创世纪》与弥尔顿的长诗《失乐园》改编成台本。全剧分三个部分：第一、二部分叙述上帝七日创造天地日月、山川河流、花草鸟兽的过程，第三部分描写伊甸园中的亚当与夏娃。音乐以栩栩如生的描绘手法著称：序曲<span class='key'>「混沌的描绘」</span>以游移的和声表现鸿蒙状态，合唱与乐队全奏在<span class='key'>「要有光」</span>一句上骤然爆发，成为名段；第二部分对夜莺、云雀、巨鲸等动物的音响摹写惟妙惟肖。全剧洋溢着欢乐与光明，<span class='key'>讴歌了自然与生命</span>，是<span class='key'>海顿晚年两大清唱剧</span>（另一部为《四季》）之一，被视为清唱剧历史上的不朽杰作。1799年在维也纳公开首演同样大获成功，此后成为欧洲各国音乐会常演的清唱剧目。" },
+            { name: "《费加罗的婚礼》", ans: "莫扎特的四幕喜歌剧，1786年首演于维也纳，台本由<span class='key'>达·蓬特</span>据博马舍的同名喜剧改编。剧情讲述伯爵侍仆费加罗与未婚妻苏珊娜，联合伯爵夫人，机智地挫败好色的阿尔马维瓦伯爵的阴谋，是一部<span class='key'>讽世之作</span>：它抨击贵族阶级的特权，歌颂平民的智慧与尊严，在当时的维也纳上演本身即有政治勇气。音乐上最突出的是<span class='key'>重唱的地位</span>：二重唱、三重唱乃至七重唱层层推进，刻画人物的心理与性格，描绘爱情的细腻差异，对推动戏剧发展与加强喜剧效果起到关键作用；<span class='key'>第二幕终曲</span>由多个重唱环节链式衔接、长达八百余小节，是歌剧终曲写作的典范。序曲轻快机智，与全剧气氛浑然一体。《费加罗的婚礼》与《唐璜》《女人心》并称莫扎特与达·蓬特合作的三大歌剧，是<span class='key'>喜歌剧的巅峰之作</span>。" },
+            { name: "《魔笛》", ans: "莫扎特的两幕歌唱剧，1791年9月30日首演于维也纳近郊的维登剧院，台本由剧院经理席卡内德编写，是<span class='key'>莫扎特生前完成的最后一部歌剧</span>。剧情讲述王子塔米诺奉夜后之命营救其女帕米娜，历经火与水的考验，二人终成眷属；捕鸟人帕帕盖诺也找到了伴侣帕帕盖娜。剧中多处影射<span class='key'>共济会</span>的仪式与精神（莫扎特与席卡内德均为共济会成员），序曲中反复出现的三个和弦即象征共济会的敲门仪式。音乐上，它成功融合了意大利正歌剧（<span class='key'>夜后的高音花腔</span>）、意大利喜歌剧与德奥歌唱剧（<span class='key'>德语对白、民谣式歌曲</span>）的因素：夜后的高音花腔、萨拉斯特罗的庄严低沉、帕帕盖诺的质朴歌谣各具性格。《魔笛》是古典歌剧的综合性杰作，也是<span class='key'>德语歌剧传统的奠基之作</span>。它与《安魂曲》《皇帝的仁慈》同属莫扎特生命最后一年（1791）的作品。" },
+            { name: "《英雄交响曲》", ans: "贝多芬的第三交响曲（降E大调，作品55），作于1803年，是交响曲历史上<span class='key'>里程碑式的作品</span>。1805年4月在维也纳首演，由作曲家亲自指挥。它原题献给拿破仑，寄托了作曲家对革命英雄的崇敬；相传拿破仑称帝的消息传来，贝多芬愤而撕毁题献页，改题为<span class='key'>「为纪念一位伟人而作」</span>。全曲四乐章统一构思、篇幅空前：第一乐章以两个全奏和弦开篇，规模宏大，描写英雄在战斗中成长；第二乐章是贝多芬独创的<span class='key'>葬礼进行曲</span>，沉痛而崇高；第三乐章谐谑曲充满活力与圆号的狩猎音响；第四乐章以取自其舞剧《普罗米修斯的创造物》的主题作变奏，作凯旋式的收束。《英雄》确立了交响曲中史无前例的<span class='key'>英雄性构思</span>，交响曲自此由娱乐性体裁变为表达重大思想的艺术形式，标志着<span class='key'>贝多芬中期创作的开始</span>。" },
+            { name: "《命运交响曲》", ans: "贝多芬的第五交响曲（c小调，作品67），1808年与《田园交响曲》在维也纳同场首演。全曲构建在著名的四音<span class='key'>「命运动机」</span>之上——短短短长的节奏型，相传贝多芬称之为<span class='key'>「命运在敲门」</span>（此说源于其学生辛德勒的记载）。这一动机作为整个交响曲的核心，在各乐章中反复出现并加以变形：第一乐章几乎全部由它衍生，一系列惊心动魄的战斗场面在动机的伸展中展开；第二乐章抒情沉思；第三乐章阴森的谐谑曲不间断地涌入第四乐章——终曲在C大调的辉煌音响中迎来胜利，并<span class='key'>首次在交响曲中加入长号、短笛与低音大管</span>。全曲表达了作曲家战胜耳聋与人生苦难的决心——<span class='key'>「我要同命运抗争，决不被它征服」</span>。《命运》延续了《英雄》的英雄形象与革命战斗精神，<span class='key'>将交响曲的戏剧性推向最高峰</span>。" },
+            { name: "《田园交响曲》", ans: "贝多芬的第六交响曲（F大调，作品68），1808年12月22日与《命运交响曲》在维也纳同场首演。贝多芬热爱乡间生活，意欲表达大自然在人心里唤起的感受，并亲自为<span class='key'>五个乐章</span>一一加上文字说明：1、到达乡村时唤起的愉快感受；2、溪边景色；3、乡民欢乐的集会；4、雷电，暴风雨；5、牧歌，暴风雨后愉快和感激的心情。五个乐章的格局突破了交响曲四乐章的常规，<span class='key'>第三、四、五乐章连续演奏</span>。音乐中有对溪水、鸟鸣（夜莺、鹌鹑与杜鹃的叫声由不同乐器摹写）与暴风雨的生动描绘，但贝多芬特别注明：这部作品是<span class='key'>「情感的表现，而不是绘画」</span>。它是古典交响曲中<span class='key'>最早的标题交响曲</span>，为浪漫主义标题音乐开辟了道路，与同场的《命运》一刚一柔，<span class='key'>构成贝多芬交响曲创作的双璧</span>。" },
+            { name: "《合唱交响曲》", ans: "贝多芬的第九交响曲（d小调，作品125），1824年首演于维也纳，是他晚年唯一的交响曲，也是他交响曲创作的总结。构思宏大、手法新颖：前三乐章为纯器乐，末乐章独创性地<span class='key'>在交响曲中加入人声</span>——四位独唱家与混声合唱，以席勒的诗作<span class='key'>《欢乐颂》</span>为歌词。终曲开始处，乐队逐一回顾并「否决」前三乐章的主题，随后大提琴与低音提琴奏出《欢乐颂》旋律，男中音唱出<span class='key'>「哦，朋友们，不是这些声音」</span>，人声正式进入。全曲表达了作曲家对人类和平、友爱、欢乐境界的追求，体现了<span class='key'>启蒙主义的博爱理想</span>。《合唱》打破了交响曲的纯器乐传统，其末乐章的构思深刻影响了19世纪的交响曲创作，是<span class='key'>古典交响曲的终点，也是浪漫交响曲的起点</span>。首演时已近全聋的贝多芬亲自参与指挥，终曲奏毕，他在歌手的搀扶下转身，才看到全场起立欢呼的场面。" },
+            { name: "《费德里奥》", ans: "贝多芬创作的<span class='key'>唯一一部歌剧</span>，两幕，采用法国大革命时期盛行的<span class='key'>「拯救歌剧」</span>题材。剧情讲述青年女子莱奥诺拉为解救被冤屈囚禁的丈夫弗洛列斯坦，<span class='key'>女扮男装、化名费德里奥</span>潜入监狱，在狱吏之女与典狱长的帮助下与监狱长皮扎罗斗智斗勇，最终在大臣到来的时刻夫妻团聚。莱奥诺拉体现了具有高尚情操与自我牺牲精神的理想形象，反映了法国大革命所倡导的自由与人性信念。此剧创作历经磨难：1805年首演时维也纳正值法军占领、反响不佳，贝多芬两度修订，1814年才以定稿形式获得成功。贝多芬先后为它写作了<span class='key'>四首序曲</span>——三首《莱奥诺拉》序曲与一首《费德里奥序曲》。剧中莱奥诺拉的咏叹调与第二幕的<span class='key'>「小号召唤」</span>（舞台外的小号声宣告大臣到来）是最著名的段落。" },
+            { name: "音乐会序曲", ans: "19世纪兴起的一种独立管弦乐形式：类似歌剧或戏剧的序曲，<span class='key'>单乐章、多用奏鸣曲式</span>，但不依附于任何舞台作品，专供音乐会演出，内容多与文学、戏剧或自然景象相关。它的创立受贝多芬一系列戏剧配乐序曲（如<span class='key'>《科里奥兰》《埃格蒙特》</span>）的重要影响——这些序曲以高度浓缩的戏剧性与交响性超越了单纯的开场功能。门德尔松为莎士比亚戏剧写的《仲夏夜之梦》序曲（1826，作曲家年仅17岁）通常被认为是<span class='key'>第一部真正的音乐会序曲</span>。19世纪的典型作品还有门德尔松的<span class='key'>《赫布里底群岛》（《芬格尔山洞》）</span>、勃拉姆斯的《悲剧序曲》与《学院节日序曲》、柴可夫斯基的《罗密欧与朱丽叶》等。音乐会序曲篇幅适中、标题性强，是后来李斯特创立的<span class='key'>交响诗的直接前身</span>。" }
+          ],
+          terms: ["奏鸣曲式", "交响曲", "弦乐四重奏", "曼海姆乐派", "狂飙突进运动", "歌剧改革", "阿尔贝蒂低音", "双呈示部", "奏鸣曲式原则"],
+          shorts: [
+            { q: "简述格鲁克的歌剧改革主张。", hint: "音乐服从诗歌、克服炫技、序曲与剧情关联——对照巴洛克歌剧弊病来写。" },
+            { q: "简述海顿交响曲的贡献。", hint: "四乐章结构定型、主题工作、弦乐四重奏——结构与技法两条线。" },
+            { q: "论贝多芬的历史地位。",
+              paras: [
+                "贝多芬（1770—1827）是西方音乐史上<span class='key'>承古典、启浪漫的划时代巨匠</span>，被称为<span class='key'>「乐圣」</span>。他立足古典主义音乐范式，从思想内涵、音乐形式、创作语言到音乐精神，全方位革新音乐，深刻影响了整个19世纪浪漫主义音乐发展，其影响力跨越时代。",
+                "首先，思想内涵层面：赋予音乐强大的精神力量，改变音乐的社会定位。古典时期音乐多服务于宫廷、贵族，侧重典雅均衡的娱乐审美。贝多芬把个人苦难、抗争、理想融入作品，音乐不再是单纯悦耳的音响，而是表达人性、斗争、欢乐与信念的载体。耳聋的人生经历投射到创作中，作品充满<span class='key'>「通过苦难走向欢乐」</span>的人文精神。他将音乐提升到哲学高度，使音乐具备独立的精神价值，启发后世作曲家以音乐抒发主观情感，这正是浪漫主义音乐的核心精神源头。",
+                "其次，体裁与结构的革新，重塑古典音乐范式。他继承海顿、莫扎特确立的奏鸣曲式、交响曲、弦乐四重奏、钢琴奏鸣曲等古典核心体裁，但对其进行革命性改造。交响曲规模扩大，乐章之间内在逻辑更强，戏剧冲突加剧。例如<span class='key'>《第三「英雄」交响曲》</span>打破传统交响曲的功能定位，以宏大篇幅歌颂人的英雄精神；<span class='key'>《第九交响曲》</span>更是开创性地在末乐章加入合唱，把交响曲从纯器乐体裁拓展为器乐与人声结合的宏大艺术形式。奏鸣曲式内部冲突增强，展开部比重加大，矛盾对抗性更强。他拓展钢琴奏鸣曲表现力，《月光》《热情》等作品极大挖掘钢琴戏剧表现力，为浪漫主义钢琴音乐开辟道路。弦乐四重奏在他晚期作品中走向深刻内敛，成为室内乐的高峰范本。",
+                "第三，音乐语言的突破。贝多芬扩大乐队编制，增加铜管、打击乐的地位，增强乐队音响的对比与戏剧张力；调性布局更具动力性，和声的色彩与冲突增强，使用不协和和弦制造紧张感；节奏富有推动力，大量切分、重音移位，强化音乐向前的动力。这些手法不再只是形式技巧，而是服务于情感与戏剧表达，直接启发舒曼、肖邦、李斯特、勃拉姆斯等浪漫主义作曲家。",
+                "第四，审美观念与后世传承。贝多芬确立了<span class='key'>作曲家作为独立艺术家的身份</span>，不再依附贵族赞助人，开启艺术家独立创作的时代。他的作品成为后世作曲家、演奏家学习的范本，19世纪交响创作基本都在回应贝多芬留下的道路。勃拉姆斯甚至长期畏惧写作交响曲，就是因为贝多芬交响曲树立的高峰难以逾越。同时，贝多芬的音乐承载自由、平等、博爱的思想，超越音乐本身，成为大众文化符号。",
+                "总而言之，贝多芬完成了<span class='key'>古典主义音乐的集大成</span>，同时开启浪漫主义时代。他在体裁结构、音响语言、人文精神上的革新深刻影响西方音乐发展轨迹，其作品至今仍是音乐会、音乐研究的核心经典，在西方音乐史上拥有无可替代的地位。"
+              ] }
+          ],
+          essay: { q: "论奏鸣曲式的形成及其在古典主义音乐中的意义。", hint: "立论 — 形成过程 / 结构原则 / 与启蒙精神的关系三段 — 海顿、莫扎特、贝多芬例证 — 评价定位。" }
+        },
+        {
+          name: "浪漫主义音乐",
+          nav: "浪漫主义",
+          years: "约 1820 — 19世纪70年代（19世纪上半叶至中期）",
+          navYears: "1820—1870s",
+          sub: "",
+          desc: "个性与情感，文学与音乐交融",
+          filled: true,
+          badgeText: "名词解释已并入 · 简答（论述）框架版",
+          statusText: "名词解释已并入",
+          keywords: ["个性与情感", "标题性", "文学与音乐交融", "体裁两极（小型抒情曲与大型交响化）"],
+          composers: [
+            ["韦伯", "歌剧《魔弹射手》", "德国浪漫主义歌剧的奠基之作"],
+            ["舒伯特", "艺术歌曲《魔王》、声乐套曲《冬之旅》", "艺术歌曲的奠基者，一生六百余首歌曲"],
+            ["门德尔松", "《无词歌》", "性格小品的代表体裁，钢琴小品的典范"],
+            ["舒曼", "钢琴套曲《狂欢节》", "文学性钢琴套曲，弗洛列斯坦与奥伊泽比乌斯的双重人格"],
+            ["肖邦", "夜曲、叙事曲", "「钢琴诗人」，把钢琴小品提升到交响性深度"],
+            ["柏辽兹", "《幻想交响曲》", "标题交响曲与固定乐思，配器法革新"],
+            ["李斯特", "交响诗、b 小调钢琴奏鸣曲", "创立交响诗体裁，主题变形技法"]
+          ],
+          terms: ["艺术歌曲", "声乐套曲", "性格小品", "无词歌", "标题音乐", "固定乐思", "交响诗", "主导动机", "半音和声扩张"],
+          defnGroups: [
+            { title: "（一）浪漫主义早期", items: [
+              { name: "舒伯特", ans: "奥地利作曲家（1797—1829），<span class='key'>浪漫主义早期的代表人物</span>，31岁早逝，一生在贫困与默默无闻中创作。他的最大贡献在艺术歌曲领域，被誉为<span class='key'>「艺术歌曲之王」</span>：一生作有艺术歌曲600余首，声乐套曲《美丽的磨坊姑娘》《冬之旅》是体裁的奠基之作；《魔王》《鳟鱼》《野玫瑰》《菩提树》《小夜曲》等名作<span class='key'>把钢琴伴奏从附庸提升为与歌唱平等的形象塑造者</span>，确立了德奥艺术歌曲的范式。器乐方面，他作有9部交响曲（《未完成》与《C大调「伟大」》最著名）、大量钢琴奏鸣曲与室内乐（弦乐四重奏《死与少女》、《鳟鱼五重奏》），并<span class='key'>首创「音乐的瞬间」</span>等浪漫主义抒情钢琴小品。舒伯特的音乐以旋律的歌唱性与抒情性见长，是<span class='key'>连接古典与浪漫的桥梁式人物</span>。" },
+              { name: "舒曼", ans: "德国作曲家、音乐评论家（1810—1856），<span class='key'>浪漫主义中期最具文学气质的作曲家</span>。早年以钢琴小品套曲著称：《蝴蝶》《狂欢节》《童年情景》《克莱斯勒偶记》等，带有强烈的标题性与主观幻想因素，常以<span class='key'>「弗洛雷斯坦」与「奥泽比乌斯」两个化身人格</span>展开内心对话。<span class='key'>1840年「歌曲之年」</span>他作有大量艺术歌曲，套曲《桃金娘》《诗人之恋》《妇女的爱情与生活》与他的生活感受（与克拉拉的爱情）息息相关。此外他还作有4部交响曲、a小调钢琴协奏曲与大量室内乐。作为评论家，他<span class='key'>创办《新音乐杂志》</span>，推介了肖邦与勃拉姆斯。晚年他饱受精神疾病折磨，1856年逝于疗养院。舒曼的音乐细腻、内省、富于诗意，是<span class='key'>浪漫主义「诗化音乐」的典范</span>。他的创作与评论活动共同塑造了19世纪德国浪漫主义音乐的面貌。" },
+              { name: "门德尔松", ans: "德国作曲家、指挥家、音乐教育家（1809—1847），浪漫主义早期的重要代表。他是早熟的天才：<span class='key'>17岁即写出《仲夏夜之梦》序曲</span>。主要作品有交响曲《苏格兰》《意大利》、序曲《赫布里底群岛》、e小调小提琴协奏曲等，并<span class='key'>首创浪漫主义钢琴小品体裁「无词歌」</span>。作为指挥家，他于1829年在柏林指挥复演巴赫《马太受难曲》，掀起了19世纪的<span class='key'>「巴赫复兴」运动</span>。作为教育家，他于<span class='key'>1843年创办莱比锡音乐学院</span>——德国第一所专业音乐学院。门德尔松的音乐清澈典雅、结构均衡，在浪漫主义的抒情中保留了古典的秩序与克制，被称为<span class='key'>浪漫主义阵营中的古典主义者</span>，其影响贯穿19世纪的德国音乐生活。他的作品常被视为连接巴洛克复兴传统与浪漫主义抒情风格的重要纽带。" },
+              { name: "肖邦", ans: "波兰钢琴家、作曲家（1810—1849），被誉为<span class='key'>「钢琴诗人」</span>，浪漫主义钢琴音乐的最高代表。他的<span class='key'>创作几乎全部集中在钢琴领域</span>，约200首：夜曲、玛祖卡、波罗乃兹、圆舞曲、谐谑曲、叙事曲、前奏曲、练习曲、奏鸣曲与协奏曲等，几乎每一种钢琴体裁都在他手中被深化与革新。他革新了钢琴语汇：如歌的旋律线条、<span class='key'>自由的弹性节奏（rubato）</span>、半音化的和声色彩与踏板的音色运用，使装饰音与即兴性成为结构要素。他的玛祖卡与波罗乃兹根植于波兰民间舞曲，寄托着深沉的民族情感，<span class='key'>《英雄》波罗乃兹</span>是其爱国情怀的象征。肖邦1830年后旅居巴黎，<span class='key'>以沙龙为主要活动场所</span>。他的音乐内涵深邃、情感细腻，深刻影响了李斯特及后世的钢琴创作。其钢琴作品至今仍是音乐会与教学中不可或缺的核心曲目。" },
+              { name: "音乐的瞬间", ans: "短小的抒情钢琴小品体裁，法语意为「音乐的瞬间」，强调捕捉转瞬即逝的情绪与意境。<span class='key'>由舒伯特首次运用</span>：他作有<span class='key'>6首《音乐的瞬间》（D.780）</span>，性格各异、篇幅短小，多为三段体结构，旋律歌唱、即兴感强，是<span class='key'>浪漫主义钢琴性格小品的早期范例</span>。这一体裁与即兴曲、无词歌、夜曲同属浪漫主义钢琴小品家族，体现了浪漫主义美学中<span class='key'>「瞬间即永恒」</span>、以小见大的趣味。19世纪末，<span class='key'>拉赫玛尼诺夫作有6首《音乐的瞬间》（作品16）</span>，在保留抒情本质的同时大幅扩展了规模、织体与戏剧性，使这一小体裁承载起接近练习曲与狂想曲的重量，成为该体裁的又一高峰。它标志着钢琴音乐由宏大叙事转向个人情感瞬间的抒发，是浪漫主义「小品化」倾向的开端，在钢琴小品发展史上具有奠基意义。" },
+              { name: "无词歌", ans: "按歌曲的抒情风格写作的小型钢琴曲，<span class='key'>由门德尔松创立并命名</span>。其织体特征鲜明：<span class='key'>上方是歌唱性的旋律线条，下方是音型化的分解和弦伴奏</span>，如同一首没有歌词的歌曲。门德尔松一生作有<span class='key'>无词歌8集共48首</span>（部分在他身后出版），有些带有标题，如《春之歌》《威尼斯船歌》《纺织歌》《猎歌》等。结构多为三段体，篇幅短小，情感含蓄清澈。无词歌把艺术歌曲的抒情方式移植到钢琴上，它的<span class='key'>「旋律加伴奏」织体</span>成为19世纪沙龙钢琴音乐的范式，深刻影响了后世的抒情钢琴小品创作，是<span class='key'>浪漫主义钢琴小品中最具代表性的体裁之一</span>。无词歌以家庭音乐会与沙龙为主要传播场合，适应了19世纪中产阶级家庭音乐生活的需要；福雷、柴可夫斯基等后世作曲家都曾写作同名体裁的作品，其影响延续至19世纪末。" },
+              { name: "夜曲", ans: "具有抒情气质的钢琴曲体裁，源于对夜晚宁静、梦幻氛围的描绘与沉思。<span class='key'>创始人为爱尔兰作曲家约翰·菲尔德</span>，他作有近20首夜曲，确立了夜曲的基本织体：<span class='key'>右手歌唱性旋律配以左手宽广的琶音伴奏</span>，深受意大利歌剧咏叹调的影响。<span class='key'>夜曲在肖邦手中发展到顶峰</span>：他作有<span class='key'>21首夜曲</span>，扩大了体裁的规模与表现幅度，使情感表现从单一的「夜间抒情」发展到戏剧性与思想性兼备——有的如梦呓般私密，有的（如c小调夜曲）带有悲剧性的冲突段落。肖邦还把<span class='key'>美声歌唱式的装饰花腔</span>、弹性节奏与大胆的半音和声带入夜曲。夜曲是浪漫主义钢琴文学中抒情性最强的体裁之一，后世福雷、德彪西等人都续有佳作。夜曲的抒情性与歌唱性深刻影响了19世纪的钢琴小品创作，是理解肖邦钢琴风格不可或缺的体裁。" },
+              { name: "《鳟鱼》", ans: "舒伯特的艺术歌曲（D.550，1817年），歌词为舒巴尔特的诗。它采用<span class='key'>变化分节歌</span>的形式：前两段旋律基本相同、第三段有所变化，叙述清澈的溪水中鳟鱼悠然游动、渔夫搅浑溪水用计将其捉去的故事，表达了作者对鳟鱼命运的同情与对狡诈的谴责。<span class='key'>钢琴伴奏以连续的六连音音型惟妙惟肖地摹写水波与鳟鱼的游动</span>，成为全曲的标志性音响；<span class='key'>伴奏不再是附庸，而是与歌唱共同塑造形象</span>，这是舒伯特艺术歌曲的典范手法。1819年，舒伯特把这首歌曲的主题用作钢琴五重奏第四乐章的变奏主题，该五重奏（钢琴、小提琴、中提琴、大提琴、低音提琴的罕见编制）因此得名<span class='key'>《鳟鱼五重奏》</span>。《鳟鱼》以清新明快的形象成为舒伯特最广为人知的歌曲之一，充分体现了他的旋律天赋与伴奏描绘的功力。" },
+              { name: "《魔王》", ans: "舒伯特的艺术歌曲（D.328，1815年，作曲家时年18岁），根据歌德的同名叙事诗谱曲，是<span class='key'>德奥艺术歌曲诞生的标志性作品</span>。诗歌描写一位父亲怀抱病儿策马夜驰、魔王不断诱惑病儿、孩子最终惊恐而死的故事。歌曲用<span class='key'>通谱结构</span>写作：不采用分节重复，而是随情节连续发展。<span class='key'>钢琴右手持续的三连音成功模仿了马蹄的疾驰声与夜风</span>，为全曲渲染了神秘紧张的气氛。叙述者、父亲、孩子、魔王<span class='key'>四个人物由同一位歌手以音区、调性与音色区分</span>：父亲低沉安抚，孩子的高声呼喊逐次升高，魔王则以柔美的大调旋律诱惑。结尾疾驰骤停，一句宣叙式的低语道出孩子已死。《魔王》<span class='key'>把钢琴伴奏提升为戏剧的参与者</span>，是艺术歌曲史上的里程碑。它确立了艺术歌曲作为严肃音乐体裁的地位，对后世歌曲创作影响深远。" },
+              { name: "《未完成交响曲》", ans: "舒伯特《b小调交响曲》（D.759，1822年）的别称，即他的第八交响曲。它<span class='key'>只有两个完整的乐章</span>，第三乐章仅留下草稿（配器仅开头数小节），为何没有完成至今众说纷纭。此曲原是舒伯特为感谢格拉兹音乐协会选他为荣誉会员而题赠的作品，却始终未曾交出；<span class='key'>1865年手稿被发现</span>，在维也纳首演。第一乐章由大提琴与低音提琴奏出的阴郁主题开篇，戏剧性与抒情性交织；第二乐章如歌般宁静深远。尽管只有两乐章，它却被公认为结构完整的杰作：它<span class='key'>以主观抒情性与歌唱性旋律取代了古典交响曲的客观结构逻辑</span>，是<span class='key'>浪漫主义交响曲的先声</span>，其「未完成」之美也成为音乐史上独特的美学话题。两个乐章的抒情气质与未完成的形式，使它成为舒伯特最具代表性、也最常被演出的交响作品。" },
+              { name: "《新音乐杂志》", ans: "<span class='key'>1834年由舒曼与维克、克诺尔等人在莱比锡共同创办</span>的音乐评论杂志，舒曼担任主编约十年，是<span class='key'>浪漫主义音乐批评的中心阵地</span>。杂志以<span class='key'>「大卫同盟」对抗平庸乐风</span>为旗帜，对当时德国音乐生活中的人物与事件进行评论：它热情赞扬被忽视的舒伯特等作曲家的才华，大力推荐新人——1831年舒曼以<span class='key'>「帽子脱下来，先生们，一位天才！」</span>推介肖邦，1853年发表《新的道路》推介勃拉姆斯。舒曼在文章中常用两个笔名：<span class='key'>「弗洛雷斯坦」代表热情冲动，「奥泽比乌斯」代表沉思内省</span>，以两种性格的对话展开不同观点的评论，这一写法本身就是浪漫主义的文学手法。《新音乐杂志》深刻影响了19世纪的音乐舆论，至今仍在出版。它体现了浪漫主义时期音乐与文学、批评与创作紧密结合的时代特征。" }
+            ] },
+            { title: "（二）浪漫主义中期", items: [
+              { name: "柏辽兹", ans: "法国作曲家（1803—1869），<span class='key'>浪漫主义标题交响曲的创立者</span>，19世纪最具独创性的音乐家之一。1830年，他的《幻想交响曲》以<span class='key'>「固定乐思」贯穿五个乐章</span>、用自传性的文字标题讲述艺术家梦境中的爱情与死亡，<span class='key'>开创了标题交响曲的范式</span>。他在配器上是革命者：<span class='key'>1844年出版的《配器法》是近代配器学的奠基著作</span>，他追求庞大的乐队规模与前所未有的音色组合（如《安魂曲》动用四支铜管乐队分置四方）。其他重要作品有：为中提琴与乐队而作的交响协奏曲《哈罗尔德在意大利》、戏剧交响曲《罗密欧与朱丽叶》、歌剧《特洛伊人》、序曲《海盗》《罗马狂欢节》等。柏辽兹的旋律线条漫长、节奏不规则，不受钢琴思维束缚，这正是他音乐个性的来源；他还是<span class='key'>杰出的指挥家与乐评人</span>。" },
+              { name: "李斯特", ans: "匈牙利作曲家、钢琴家（1811—1886），19世纪最著名的炫技钢琴演奏家，被誉为<span class='key'>「钢琴之王」</span>。他改革了钢琴演奏技术，以乐队化的音响、交错八度与远距离跳跃把钢琴表现力推向极限，并<span class='key'>首创了钢琴独奏音乐会的形式</span>。钢琴作品有《超级练习曲》12首、《匈牙利狂想曲》19首、《旅行岁月》、b小调奏鸣曲及大量改编曲。他的另一大创举是<span class='key'>首创单乐章标题体裁「交响诗」</span>：共13首，代表作有《前奏曲》《塔索》《普罗米修斯》等，以<span class='key'>「主题变形」手法</span>由一个动机派生全曲。1850年代他在魏玛大力推介瓦格纳等新音乐，形成<span class='key'>「魏玛乐派」</span>。李斯特晚期的钢琴小品和声探索大胆，<span class='key'>预示了20世纪的无调性</span>，是浪漫主义钢琴与交响音乐的双重巨匠。他的钢琴与交响诗创作共同构成了浪漫主义音乐的重要高峰。" },
+              { name: "勃拉姆斯", ans: "德国作曲家（1833—1897），浪漫主义时期坚守古典传统的代表，<span class='key'>与巴赫、贝多芬并称「三B」</span>。他坚持写作<span class='key'>无标题的纯器乐音乐</span>，主要成就是4部交响曲、2首钢琴协奏曲、d小调小提琴协奏曲与24首室内乐作品（钢琴三重奏、四重奏、五重奏、弦乐四重奏等），风格含蓄内省、结构严谨；此外还有大量艺术歌曲（300余首）、合唱作品（《德意志安魂曲》）与钢琴小品（晚年的间奏曲、随想曲）。他的主题发展手法以<span class='key'>「发展变奏」</span>著称——主题在连续的变化中不断生长，勋伯格因此称他为<span class='key'>「进步的勃拉姆斯」</span>。在19世纪下半叶的「乐派之争」中，他与瓦格纳、李斯特的<span class='key'>「新德意志乐派」</span>相对峙。勃拉姆斯的音乐把古典的形式逻辑与浪漫的深沉情感融为一体。" },
+              { name: "弗朗克", ans: "法国作曲家、管风琴家（1822—1890），生于比利时列日，后入法国籍。他长期任巴黎音乐学院管风琴教授，培养了丹第、肖松等一代法国作曲家，形成<span class='key'>「弗朗克学派」</span>；<span class='key'>曾任法国民族音乐协会主席</span>。创作有清唱剧《至福》《赎罪》、交响诗《风神》《被诅咒的猎人》、钢琴五重奏、a小调小提琴奏鸣曲等宗教音乐与室内乐作品。他唯一的交响曲<span class='key'>《d小调交响曲》（1888）运用「循环形式」写作</span>：三个相互联系的动机贯穿各乐章，使交响曲获得内在的统一，是其成就最高的作品。弗朗克的音乐以<span class='key'>半音和声与频繁转调</span>著称，富于神秘与虔诚的色彩，他的努力使法国交响音乐在瓦格纳的影响之外走出独立道路。弗朗克由此被视为19世纪下半叶法国交响音乐复兴的奠基人，其影响及于整个法国乐派。" },
+              { name: "圣桑", ans: "法国作曲家（1835—1921），神童出身的音乐全才。他是<span class='key'>1871年法国民族音乐协会的共同创办人之一</span>，致力于复兴法国器乐音乐。他的音乐风格精致典雅、工于技巧、形式清晰，在浪漫主义时代独守一份古典的均衡，被称为<span class='key'>法国音乐中的古典主义者</span>。代表作有歌剧《参孙与达丽拉》、交响诗《骷髅之舞》、第三交响曲《管风琴》、5首钢琴协奏曲、小提琴与乐队的《引子与回旋随想曲》，以及双钢琴与乐队的组曲<span class='key'>《动物狂欢节》</span>（其中<span class='key'>《天鹅》</span>最为著名，此曲在他生前因担心有损声誉而未许出版全曲）。圣桑创作体裁广泛、数量浩繁，还通晓天文、数学与文学。他的音乐以明澈的配器与均衡的形式感，在19世纪法国乐坛独树一帜。其作品在浪漫主义的抒情与古典主义的理性之间取得了独特的平衡。" },
+              { name: "福雷", ans: "法国作曲家（1845—1924），法国艺术歌曲与室内乐的大师，<span class='key'>连接浪漫主义与20世纪法国音乐的桥梁人物</span>。他的创作以抒情小品见长：艺术歌曲100余首（《梦后》《月光》《曼陀林》等）、钢琴曲（13首夜曲、9首前奏曲、船歌多首），风格含蓄精致，和声上喜用<span class='key'>调式旋律与九和弦</span>，色彩微妙而克制。大型作品中较著名的有<span class='key'>《安魂曲》（1888）</span>——与威尔第式戏剧化安魂曲相反，它宁静安详、抚慰人心；戏剧配乐《佩利亚斯与梅丽桑德》、歌剧《佩内洛普》、两首钢琴四重奏等。他长期执教并<span class='key'>出任巴黎音乐学院院长</span>，推行教学改革，拉威尔等人都出自他的门下。福雷晚年在耳聋中写下的室内乐深刻内敛，标志着法国音乐审美由浪漫向现代的转折。他的音乐以含蓄内敛的气质开创了法国音乐的现代品格。" },
+              { name: "固定乐思", ans: "<span class='key'>柏辽兹创用的贯穿性主题手法</span>，法语作 <span class='key'>idée fixe</span>，意为「固定观念」。指一个代表特定人物或观念的旋律主题，在多乐章作品中反复出现，并随内容发展而变形——改变其节奏、调性、速度与性格，成为统一全曲的轴心。<span class='key'>《幻想交响曲》是应用固定乐思最著名的例子</span>：代表「心爱的姑娘」的主题在五个乐章中先后以原形、圆舞曲、进行曲与怪诞变形出现，追踪着主人公的情感轨迹。固定乐思源于歌剧中「回忆动机」的扩展，它使标题性的情节内容获得纯音乐的结构统一手段。这一手法是<span class='key'>瓦格纳歌剧「主导动机」的先声</span>，也为李斯特的主题变形与弗朗克的循环形式提供了范式，是浪漫主义交响音乐的核心技法之一。固定乐思的运用，标志着标题音乐开始获得内在的结构统一手段。" },
+              { name: "主题变形", ans: "<span class='key'>李斯特在交响诗中系统运用的主题发展手法</span>。指全曲的各个主题都由<span class='key'>同一个动机源头派生</span>：通过节奏的伸缩、调性的转换、织体与性格的改变，一个动机可以变形为抒情的、英雄的、悲剧的等不同形象的主题，从而在单乐章内实现多性格段落之间的统一与对比。它与古典的主题发展不同：变形可以彻底改变主题的性格面貌，而不只是把主题拆碎重组。如交响诗《前奏曲》中，由三个音构成的<span class='key'>「疑问动机」</span>派生出战斗、暴风雨、田园与爱情的全部主题。主题变形使单乐章的交响诗获得类似奏鸣曲式的戏剧逻辑，又直接服务于标题内容，是<span class='key'>李斯特对曲式学的重要贡献</span>，后被理查·施特劳斯等人广泛采用。主题变形与主导动机、固定乐思、循环形式共同构成浪漫主义大型作品的贯穿发展手法体系。" },
+              { name: "循环形式", ans: "在多乐章作品中，让<span class='key'>同一主题或动机群在不同乐章中反复出现</span>，从而统一全曲的结构手法。<span class='key'>弗朗克的《d小调交响曲》是其范例</span>：三个相互联系的动机——<span class='key'>「疑问动机」「渴望动机」「信念动机」</span>——以循环方式贯穿三个乐章，终曲还集中回顾前面乐章的主题，象征着由疑问、渴望走向信念的精神历程。循环形式的渊源可上溯到贝多芬第九交响曲终曲对前乐章主题的回顾、舒伯特《流浪者幻想曲》的主题贯穿与柏辽兹的固定乐思。它解决了浪漫主义多乐章作品内容丰富而结构容易松散的问题。此后循环形式在柴可夫斯基第四、第五交响曲、马勒的交响曲以及弗朗克的学生丹第、肖松等人的作品中被广泛运用，成为<span class='key'>19世纪下半叶交响曲的重要结构原则</span>。它体现了浪漫主义作曲家对多乐章作品整体统一性的自觉追求。" },
+              { name: "标题交响曲", ans: "带有文字说明、或与文学、绘画作品相联系的交响曲，是浪漫主义标题音乐在交响曲领域的集中体现。<span class='key'>柏辽兹的《幻想交响曲》（1830）是其范例</span>：五个乐章都有作曲家亲自写作的文字说明，讲述一位艺术家在鸦片梦境中经历的爱情、舞会、田野、断头台与妖魔夜宴，听众凭说明书理解作品的情节内容。它<span class='key'>打破了古典交响曲四乐章的规范与纯音乐的自律性</span>，确立了<span class='key'>「标题统领内容、固定乐思贯穿结构」的新范式</span>。标题交响曲与交响诗同为<span class='key'>标题音乐的两大支柱</span>：前者保留多乐章套曲的外壳，后者采用单乐章。此后李斯特的《浮士德》《但丁》交响曲、柴可夫斯基的《曼弗雷德》、马勒的早期交响曲等，都是标题交响曲传统中的名作。标题交响曲的出现，反映了浪漫主义时期音乐与文学日益紧密的结合。" },
+              { name: "交响诗", ans: "<span class='key'>单乐章的标题交响音乐体裁</span>，产生于19世纪中叶，是浪漫主义标题音乐最具代表性的形式。<span class='key'>创始人是李斯特</span>，他在魏玛时期共作有13首交响诗，代表作有《塔索》《前奏曲》《普罗米修斯》《奥菲欧》等，多取材于文学、神话与历史题材。结构上，交响诗把奏鸣曲式的呈示、展开与再现压缩进一个乐章，以<span class='key'>主题变形手法</span>由单一动机派生出多性格的主题，段落对比鲜明而又内在统一，从而摆脱了交响曲四乐章套曲的束缚，使音乐直接服务于诗意内容的展开。<span class='key'>理查·施特劳斯将交响诗发展到19世纪的又一高峰</span>，代表作有《查拉图斯特拉如是说》《英雄的生涯》《死与变形》等，规模与配器臻于极致。斯美塔那、西贝柳斯等民族乐派作曲家也以交响诗描绘祖国的山河与传说。" },
+              { name: "《幻想交响曲》", ans: "法国作曲家柏辽兹的交响曲（作品14，1830年），<span class='key'>标题交响曲历史上里程碑式的作品</span>。构思来自作曲家的亲身恋爱经历（对莎士比亚剧女演员史密森的单恋），柏辽兹亲自撰写了详细的文字说明，引导听众理解乐曲内容。全曲共<span class='key'>5个乐章</span>：梦与热情、舞会、田野景色、断头台进行曲、妖魔夜宴之梦，乐章的形式根据表现内容确定。曲中有一个贯穿各乐章的主题<span class='key'>「固定乐思」</span>，代表作曲家心爱的姑娘，根据音乐表现的需要不断变形——在舞会中化作圆舞曲、在断头台前最后闪现、在夜宴上被丑化为粗俗的舞曲。配器上它<span class='key'>革新了交响乐队的音响</span>，末乐章还引用了《愤怒之日》的旋律。《幻想交响曲》<span class='key'>确立了标题交响曲的范式</span>，是浪漫主义交响音乐的开端之作。它以自传性的情节与大胆的配器震动了当时的巴黎乐坛。" },
+              { name: "《哈罗尔德在意大利》", ans: "法国作曲家柏辽兹的交响曲（作品16，1834年），受小提琴大师帕格尼尼之托写作。作品取材于<span class='key'>拜伦的长诗《恰尔德·哈罗尔德游记》</span>，描写贵族青年哈罗尔德在意大利游历的经历与感受，也融入了作曲家本人漫游阿布鲁奇山区的回忆。全曲<span class='key'>四个乐章</span>：哈罗尔德在山中、朝圣者的行列、山民的小夜曲、强盗的狂欢。由中提琴独奏演奏的反复主题代表哈罗尔德的<span class='key'>「固定乐思」</span>，在各乐章中保持沉思、游离的旁观者姿态——这正是独奏不够炫技、帕格尼尼最初拒演的原因，但他听后大为赞赏。作品介于交响曲与协奏曲之间，可称为<span class='key'>「交响协奏曲」</span>，是柏辽兹继《幻想交响曲》之后<span class='key'>运用固定乐思手法的又一范例</span>。1838年首演后，帕格尼尼当众向柏辽兹下跪致敬，并赠金资助其创作。" },
+              { name: "《前奏曲》", ans: "匈牙利作曲家李斯特创作的交响诗（第3号，1854年首演），是<span class='key'>李斯特交响诗中最著名的一首</span>。作品构思受法国诗人拉马丁的《诗的冥想》启发，音乐素材源自李斯特早年的合唱《四元素》的序曲。乐曲表达了「人生是死亡的前奏曲」这一主旨：引子中的<span class='key'>「疑问动机」</span>由三个音构成，经<span class='key'>「主题变形」</span>派生出全曲的各个主题，依次描绘爱情的幸福、暴风雨的考验、田园的慰藉与战斗的凯旋，象征人生的四个阶段。全曲采用<span class='key'>单乐章的奏鸣曲式</span>写作，结构紧凑而富有戏剧性。《前奏曲》集中体现了<span class='key'>交响诗这一新体裁的美学原则</span>——哲学性标题、单乐章形式、主题变形统一全曲，是理解李斯特交响诗创作的最佳入口。李斯特共作有13首交响诗，《前奏曲》是其中流传最广、上演频率最高的一首。" },
+              { name: "《动物狂欢节》", ans: "法国作曲家圣桑创作的组曲（1886年），为双钢琴与室内管弦乐队而作，是圣桑最幽默机智的作品。全曲包含<span class='key'>14首小曲</span>，如「狮王进行曲」「母鸡与公鸡」「野驴」「袋鼠」「长耳朵的角色」「林中杜鹃」「天鹅」等。其中部分乐曲借用名家主题加以夸张变形，有明显的<span class='key'>戏谑讽刺性</span>：如「乌龟」把奥芬巴赫的康康舞曲放慢成爬行、「大象」让低音提琴笨拙地跳圆舞曲、「化石」拼贴了《骷髅之舞》与民谣、「钢琴家」则讽刺了枯燥的音阶练习。由大提琴独奏的<span class='key'>「天鹅」</span>旋律优美高贵，是最受欢迎的一曲，后被改编为芭蕾独舞<span class='key'>《天鹅之死》</span>。圣桑<span class='key'>生前只允许此曲私下演奏、仅出版了《天鹅》</span>，全曲在他身后才得以问世。1922年全曲首次公开演出后大获成功，迅速成为圣桑最受欢迎的作品之一。" }
+            ] },
+            { title: "（三）浪漫主义晚期", items: [
+              { name: "马勒", ans: "奥地利作曲家、指挥家（1860—1911），<span class='key'>浪漫主义晚期最重要的交响曲作曲家</span>，是19世纪德奥交响乐传统的最后一位大师。他曾任维也纳歌剧院艺术总监十年，使其成为欧洲第一流的歌剧舞台，晚年执棒纽约大都会歌剧院与纽约爱乐乐团。创作以交响曲为核心：共作有10部交响曲（第十交响曲未完成），其中第八交响曲因编制庞大被称为<span class='key'>「千人交响曲」</span>；另有采用中国唐代诗人诗歌为词的交响声乐套曲<span class='key'>《大地之歌》</span>，以及艺术歌曲套曲《旅人之歌》《亡儿之歌》等。马勒的交响曲把歌曲旋律、民间音调、军乐与葬礼进行曲等材料熔于一炉，包罗人生的欢乐与苦难——他自言<span class='key'>「交响曲必须像世界一样包罗万象」</span>。其音乐深刻的反讽与幻灭感预示了现代主义，是<span class='key'>连接浪漫主义与20世纪音乐的桥梁</span>。" },
+              { name: "理查·斯特劳斯", ans: "德国作曲家、指挥家（1864—1949），浪漫主义晚期<span class='key'>交响诗与歌剧的巨匠</span>。19世纪末他是重要的交响诗作曲家：20多岁写出《唐璜》《死与变形》，此后有《蒂尔的恶作剧》《查拉图斯特拉如是说》《堂吉诃德》《英雄的生涯》等，把<span class='key'>交响诗的规模、配器与标题描写能力推向极致</span>。1900年后他转向歌剧：《莎乐美》（1905）与《埃莱克特拉》（1909）以大胆的不协和音响震动乐坛，<span class='key'>《玫瑰骑士》（1911）</span>则以圆舞曲与抒情风格风靡世界；晚年作有<span class='key'>《最后四首歌》</span>。他还是世界级的指挥家，长期执棒柏林与维也纳的乐团。理查·斯特劳斯的音乐风格衔接了19世纪与20世纪：由晚期浪漫主义的繁盛华丽，一直走到<span class='key'>现代主义的门槛</span>。他的创作生涯长达六十余年，横跨两个世纪。" },
+              { name: "斯克里亚宾", ans: "俄国作曲家、钢琴家（1872—1915），浪漫主义晚期风格最独特的作曲家之一，被称为<span class='key'>「神秘主义者」</span>。他早期的钢琴作品（前奏曲、夜曲、玛祖卡）深受肖邦影响，后来发展出独树一帜的语言：创用以四度音程叠置而成的新型和弦（<span class='key'>「神秘和弦」</span>，又称「普罗米修斯和弦」），使功能和声逐渐瓦解、<span class='key'>趋向无调性</span>。主要作品有交响曲《神圣之诗》《狂喜之诗》、交响诗《普罗米修斯：火之诗》（首创在交响曲中加入<span class='key'>「色彩键盘」</span>投射光色）、10首钢琴奏鸣曲与大量钢琴小品。受神智学思想影响，他把音乐视为通向宇宙狂喜的神秘仪式，晚年构想在喜马拉雅演奏多感官的<span class='key'>《神秘剧》</span>以迎接世界的新生。斯克里亚宾对20世纪的音乐先锋派产生了深远影响。其晚期作品已站在无调性音乐的门槛之上。" },
+              { name: "拉赫玛尼诺夫", ans: "俄国作曲家、钢琴家（1873—1943），浪漫主义晚期俄罗斯音乐的代表，也是<span class='key'>20世纪最伟大的钢琴演奏家之一</span>。他的创作核心是3部交响曲与4部钢琴协奏曲（其中<span class='key'>第二、第三钢琴协奏曲</span>最著名），此外还有音诗《死亡岛》、为钢琴与乐队作的<span class='key'>《帕格尼尼主题狂想曲》</span>、24首钢琴前奏曲、《音画练习曲》、合唱交响曲《钟声》与大量艺术歌曲。他的音乐风格抒情忧郁、旋律宽广如歌，钟声的意象与俄罗斯东正教圣咏的音调渗透在作品之中，体现出典型的俄罗斯传统与世纪末的乡愁。1917年后他侨居欧美，以钢琴演奏为主要事业。拉赫玛尼诺夫在现代主义兴起的时代<span class='key'>坚守晚期浪漫主义语言</span>，其作品以真挚的情感与精湛的钢琴技法至今广受听众喜爱。他的作品是20世纪钢琴文献中最常被演奏的曲目之一。" },
+              { name: "《大地之歌》", ans: "马勒创作的<span class='key'>交响声乐套曲</span>（1908—1909年），共6个乐章，为男高音、女低音（或男中音）与大型乐队而作。它采用<span class='key'>中国唐代诗人</span>李白、孟浩然、王维、钱起等人的诗歌为歌词（经德国诗人贝特格的《中国之笛》转译），如《悲歌行》意境的饮酒歌、《春日醉起言志》《秋日》《送别》等。1907年马勒接连遭受女儿夭折、查出心脏病、被迫辞去维也纳歌剧院职务的三重打击，此曲正作于其后；出于对<span class='key'>「第九交响曲诅咒」</span>的忌讳，他没有给它交响曲的编号。音乐表达了作曲家对自然景象的描绘和人生意义的探求：五声音阶的东方色彩与室内乐般透明的配器相交织，末乐章<span class='key'>《告别》</span>长达半小时，在「永恒……永恒……」的低语中结束全曲。《大地之歌》是<span class='key'>交响曲与艺术歌曲融合的巅峰之作</span>。" },
+              { name: "《埃莱克特拉》", ans: "德国作曲家理查·斯特劳斯的<span class='key'>单幕歌剧</span>（1909年首演于德累斯顿），由剧作家霍夫曼斯塔尔根据古希腊悲剧作家索福克勒斯的同名剧作改编剧本。剧情为：迈锡尼王阿伽门农的女儿埃莱克特拉长年蛰伏宫中等待复仇，其弟奥列斯特归来后，杀死了弑夫的母亲克吕泰涅斯特拉与奸夫埃吉斯托斯，为父报仇；事成之后，埃莱克特拉在狂喜中起舞而死。歌剧动用百余人的庞大乐队，大量使用<span class='key'>不协和音与近于无调性的和声语言</span>，以尖锐的音响刻画人物的<span class='key'>心理恐怖与复仇执念</span>，开场处「阿伽门农」动机的咆哮与姐妹相认的场面都是名段。《埃莱克特拉》与《莎乐美》并称斯特劳斯的<span class='key'>现代主义双璧</span>，预示了20世纪表现主义歌剧的某些技法，是<span class='key'>浪漫主义歌剧走向现代的界碑</span>。此后斯特劳斯的歌剧风格由《玫瑰骑士》转向抒情与古典的回归。" },
+              { name: "《查拉图斯特拉如是说》", ans: "德国作曲家理查·斯特劳斯创作的交响诗（作品30，1896年），以哲学家<span class='key'>尼采</span>的同名著作为依据，结合作曲家的理解，对人类与宗教、科学的关系直至尼采的<span class='key'>「超人」学说</span>进行音乐的解说。全曲连续演奏，分为九个段落，各以尼采原著的章节为题：日出、论后世之人、论巨大的渴望、论欢乐与激情、葬歌、论科学、康复者、夜之舞歌、夜游者之歌。开篇<span class='key'>「日出」</span>以铜管奏出由低至高的自然音调、定音鼓敲出命运般的节奏，是全曲的标志性段落（后因电影<span class='key'>《2001太空漫游》</span>而广为人知）。全曲在象征人类的<span class='key'>C大调与象征自然的B大调的对置</span>中悬而未决地结束。此作展示了斯特劳斯把哲学文本转化为交响结构与极致配器的惊人能力。它与《唐璜》《英雄的生涯》并列为斯特劳斯最著名的交响诗。" },
+              { name: "《帕格尼尼主题狂想曲》", ans: "俄国作曲家拉赫玛尼诺夫为钢琴独奏与交响乐队写作的<span class='key'>大型变奏曲</span>（作品43，1934年），是他晚年最重要的作品。主题来自意大利小提琴家帕格尼尼的小提琴独奏<span class='key'>《随想曲》第24首</span>——这一主题曾被李斯特、勃拉姆斯等许多作曲家用作变奏素材。拉赫玛尼诺夫将它发展为主题与24个变奏，并结合中世纪继叙咏<span class='key'>《愤怒之日》</span>的音调进行炫技性的装饰与发展，两个主题的交织构成生与死的戏剧对话。24个变奏可分为三组，具有奏鸣曲式的结构原则（快—慢—快的布局）；其中<span class='key'>第18变奏</span>把主题倒影、转为降D大调的宽广抒情旋律，是全曲最著名的段落。此曲钢琴技巧艰深、乐队色彩丰富，与第二、第三钢琴协奏曲并列为<span class='key'>拉赫玛尼诺夫最受欢迎的作品</span>。全曲1934年在伦敦由作曲家亲自担任钢琴独奏首演。" }
+            ] }
+          ],
+          shorts: [
+            { q: "简述舒伯特艺术歌曲的创作特征。", hint: "诗歌选择、钢琴伴奏的描绘性、声乐套曲——人声与钢琴平等对话。" },
+            { q: "简述标题音乐在浪漫主义时期的发展。", hint: "柏辽兹固定乐思、李斯特交响诗——从文学标题到结构原则。" }
+          ],
+          essay: { q: "论德奥艺术歌曲在浪漫主义时期的产生与发展。", hint: "立论 — 产生背景 / 舒伯特奠基 / 舒曼与后世三段 — 作品例证 — 评价定位。", real: "杭师大 2009 真题 · 论述原题（18 分）" }
+        },
+        {
+          name: "19世纪下半叶至世纪之交",
+          nav: "19世纪下半叶",
+          years: "约 1860 — 1910 前后",
+          navYears: "1860—1910",
+          sub: "晚期浪漫 · 民族乐派 · 印象派",
+          desc: "民族主义兴起，晚期浪漫扩张，调性开始松动",
+          keywords: ["民族主义", "晚期浪漫的扩张与半音化", "调性松动", "印象主义萌芽"],
+          composers: [
+            ["瓦格纳", "乐剧《特里斯坦与伊索尔德》", "乐剧改革者，主导动机与无终旋律，《特里斯坦》和弦开启调性松动"],
+            ["勃拉姆斯", "《第一交响曲》", "在浪漫时代坚守古典形式，被称「贝多芬第十交响曲」"],
+            ["马勒", "九部交响曲（《大地之歌》等）", "把交响曲扩张到包罗万象的「世界」规模"],
+            ["格林卡", "歌剧《伊凡·苏萨宁》", "俄国民族歌剧奠基人"],
+            ["穆索尔斯基", "《图画展览会》", "「强力集团」中最具独创性的一位，现实主义风格"],
+            ["柴科夫斯基", "《第六交响曲「悲怆」》", "旋律大师，交响曲、芭蕾与协奏曲兼擅"],
+            ["斯美塔那", "交响诗套曲《我的祖国》", "捷克民族乐派奠基人"],
+            ["德沃夏克", "《新世界交响曲》", "把民族素材与古典形式结合得最圆满的作曲家之一"],
+            ["格里格", "《培尔·金特》", "挪威民族乐派代表，抒情小品见长"],
+            ["德彪西", "管弦乐《牧神午后前奏曲》", "印象主义音乐的开创者，全音阶与平行和弦"]
+          ],
+          terms: ["民族乐派", "强力集团", "乐剧", "主导动机", "特里斯坦和弦", "无终旋律", "全音阶", "印象主义", "交响音诗", "标题交响曲"],
+          shorts: [
+            { q: "简述俄国「强力集团」的创作主张。", hint: "民族性、现实主义、成员与代表作——先点五人，再落到创作原则。" },
+            { q: "简述瓦格纳的乐剧改革。", hint: "整体艺术、主导动机、无终旋律、乐队地位——四点对应歌剧旧制的四处变革。" }
+          ],
+          essay: { q: "论 19 世纪民族乐派的形成背景、特征与历史意义。", hint: "立论 — 民族意识背景 / 各国乐派例证 / 与主流浪漫派关系三段 — 评价定位。" }
+        },
+        {
+          name: "20世纪与现代音乐",
+          nav: "20世纪与现代",
+          years: "约 1900 — 2000",
+          navYears: "1900—2000",
+          sub: "",
+          desc: "调性瓦解与流派多元，观念先行",
+          keywords: ["调性瓦解", "流派多元", "新音色与新技术", "观念先行"],
+          composers: [
+            ["拉威尔", "《波莱罗》", "精致配器的代表，新古典与印象派之间的个人风格"],
+            ["斯特拉文斯基", "芭蕾《春之祭》", "原始主义节奏革命，一生风格三变"],
+            ["勋伯格", "《月迷皮埃罗》、十二音作品", "无调性到十二音技法的开创者，第二维也纳乐派领袖"],
+            ["贝尔格", "歌剧《沃采克》", "以十二音技法写出富于人性深度的歌剧"],
+            ["韦伯恩", "点描式小品", "极致凝练，影响战后序列主义"],
+            ["巴托克", "《乐队协奏曲》", "民间音乐研究与现代技法结合的典范"],
+            ["梅西安", "《时间终结四重奏》", "有限移位调式与附加节奏，独特的宗教—自然世界"],
+            ["凯奇", "《4 分 33 秒》", "偶然音乐代表，把「无声」变成作品本身"]
+          ],
+          terms: ["无调性", "表现主义", "十二音技法", "序列音乐", "新古典主义", "原始主义", "偶然音乐", "具体音乐", "电子音乐", "简约派（极简主义）"],
+          shorts: [
+            { q: "何谓偶然音乐？", hint: "作曲家放弃部分控制、演奏者或机遇决定结果——定义加凯奇一例即可。", real: "杭师大 2009 真题 · 简答原题" },
+            { q: "简述勋伯格十二音技法的基本原则。", hint: "十二音序列、原形与变形、避免调性中心——从「为什么需要新秩序」写起。" }
+          ],
+          essay: { q: "论 20 世纪音乐中传统调性体系的瓦解与新体系的探索。", hint: "立论 — 瓦解过程 / 新体系诸探索（十二音、序列、新调性）/ 观念转变三段 — 作品例证 — 评价定位。" }
+        }
+      ];
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      // like esc(), but lets the .key highlight spans in answer text through
+      function fmt(s) {
+        return esc(s)
+          .replace(/&lt;span class='key'&gt;/g, "<span class='key'>")
+          .replace(/&lt;\/span&gt;/g, "</span>");
+      }
+
+      function pagerHTML(i) {
+        var prev = i > 0 ? PERIODS[i - 1] : null;
+        var next = i < PERIODS.length - 1 ? PERIODS[i + 1] : null;
+        var left = prev
+          ? '<a href="#/p' + i + '"><span>←</span><span>上一时期<span class="small">' + esc(prev.name) + " · " + esc(prev.navYears) + "</span></span></a>"
+          : '<a class="disabled" href="#/"><span>←</span><span>回首页<span class="small">备考总览</span></span></a>';
+        var right = next
+          ? '<a class="next" href="#/p' + (i + 2) + '"><span>下一时期<span class="small">' + esc(next.name) + " · " + esc(next.navYears) + '</span></span><span>→</span></a>'
+          : '<a class="next" href="#/"><span>回到首页<span class="small">备考总览 · 时间线</span></span><span>→</span></a>';
+        return left + right;
+      }
+
+      function periodHTML(p, i) {
+        var rows = p.composers.map(function (c) {
+          return '<div class="crow"><div class="who">' + esc(c[0]) + '</div><div class="work">' + esc(c[1]) + '</div><div class="note">' + esc(c[2]) + "</div></div>";
+        }).join("");
+        var terms = p.terms ? p.terms.map(function (t) { return '<span class="term">' + esc(t) + "</span>"; }).join("") : "";
+        var defnTotal = 0;
+        var defns = "";
+        if (p.defnGroups) {
+          defns = p.defnGroups.map(function (g) {
+            var items = g.items.map(function (d) {
+              defnTotal++;
+              return '<div class="q-card termq"><span class="q-type">名词解释 ' + defnTotal + "</span><h3>" + esc(d.name) + '</h3><p class="ans-text">' + fmt(d.ans) + "</p></div>";
+            }).join("");
+            return '<h3 class="defn-group-title">' + esc(g.title) + "</h3>" + items;
+          }).join("");
+        } else if (p.defns) {
+          defnTotal = p.defns.length;
+          defns = p.defns.map(function (d, j) {
+            return '<div class="q-card termq"><span class="q-type">名词解释 ' + (j + 1) + "</span><h3>" + esc(d.name) + '</h3><p class="ans-text">' + fmt(d.ans) + "</p></div>";
+          }).join("");
+        }
+        var hasDefns = !!(p.defns || p.defnGroups);
+        var shorts = p.shorts.map(function (s, j) {
+          var body;
+          if (s.paras) {
+            body = '<span class="ans-label">参考答案</span>' +
+              s.paras.map(function (t) { return '<p class="ans-para">' + fmt(t) + "</p>"; }).join("");
+          } else if (s.ans) {
+            body = '<span class="ans-label">参考答案</span><ol class="ans-points">' +
+              s.ans.map(function (pt) { return "<li><b>" + fmt(pt[0]) + "：</b>" + fmt(pt[1]) + "</li>"; }).join("") + "</ol>";
+          } else {
+            body = '<p class="hint"><b>答题提示：</b>' + esc(s.hint) + "</p>";
+          }
+          return '<div class="q-card shortq"><span class="q-type">简答（论述）' + (j + 1) + "</span><h3>" + esc(s.q) + "</h3>" + body +
+            (s.real ? '<span class="real">' + esc(s.real) + "</span>" : "") + "</div>";
+        }).join("");
+        var e = p.essay;
+        var essayBody;
+        if (e.ans) {
+          essayBody = '<span class="ans-label">答题框架 · 含示范文字</span>' +
+            '<div class="demo-label">开头示范（立论）</div><p class="demo-text">' + fmt(e.ans.intro) + "</p>" +
+            e.ans.parts.map(function (pt) {
+              return '<div class="essay-part"><span class="ep-title">' + esc(pt[0]) + "</span>" + fmt(pt[1]) + "</div>";
+            }).join("") +
+            '<div class="demo-label">结尾示范（评价定位）</div><p class="demo-text">' + fmt(e.ans.outro) + "</p>";
+        } else {
+          essayBody = '<p class="hint"><b>答题骨架：</b>' + esc(e.hint) + "</p>";
+        }
+        var essay = '<div class="q-card shortq"><span class="q-type">简答（论述）' + (p.shorts.length + 1) + "</span><h3>" + esc(e.q) + "</h3>" + essayBody +
+          (e.real ? '<span class="real">' + esc(e.real) + "</span>" : "") + "</div>";
+
+        return '' +
+          '<div class="p-head">' +
+            (p.filled ? '<span class="filled-badge">' + esc(p.badgeText || "已填答案 · 示范期") + "</span>" : "") +
+            '<div class="p-no">第 ' + (i + 1) + " 期 / 共 8 期</div>" +
+            "<h1>" + esc(p.name) + "</h1>" +
+            '<p class="p-years">' + esc(p.years) + "</p>" +
+            (p.sub ? '<p class="p-sub">' + esc(p.sub) + "</p>" : "") +
+            '<div class="kw-row">' + p.keywords.map(function (k) { return '<span class="kw">' + esc(k) + "</span>"; }).join("") + "</div>" +
+          "</div>" +
+          '<div class="pager">' + pagerHTML(i) + "</div>" +
+
+          '<div class="sec-head know"><h2>知识点框架</h2><span class="sec-tag">先搭骨架</span></div>' +
+          '<div class="ctable"><div class="crow head"><div>人物</div><div>代表作</div><div>一句话要点</div></div>' + rows + "</div>" +
+          (hasDefns
+            ? '<div class="sec-head termq"><h2>名词解释</h2><span class="sec-tag">考「点」· 每题 4–6 分</span></div>' +
+              '<p class="sec-note">一句话定性＋核心特征＋代表人物或作品，求准、求全。本期 ' + defnTotal + ' 条已并入完整答案，可直接背诵。</p>' +
+              defns
+            : '<p class="terms-label">核心术语清单 <span>名词解释高频点，逐条过：一句话定性＋特征＋一例</span></p>' +
+              '<div class="terms">' + terms + "</div>") +
+
+          '<div class="sec-head shortq"><h2>简答（论述）</h2><span class="sec-tag">考「线」与「面」· 每篇 800–1000 字</span></div>' +
+          '<p class="sec-note">简答与论述是同一种论述式作答——史论结合、结构完整，篇幅要求 800–1000 字。</p>' +
+          shorts +
+          essay +
+
+          '<div class="pager bottom">' + pagerHTML(i) + "</div>";
+      }
+
+      // build nav
+      var nav = document.getElementById("topnav");
+      var navHTML = '<a href="#/" data-route="home">首页 · 总览</a>';
+      PERIODS.forEach(function (p, i) {
+        navHTML += '<a href="#/p' + (i + 1) + '" data-route="p' + (i + 1) + '">' + esc(p.nav) + '<span class="yr">' + esc(p.navYears) + "</span></a>";
+      });
+      nav.innerHTML = navHTML;
+
+      // build home timeline
+      var tl = document.getElementById("timeline");
+      tl.innerHTML = PERIODS.map(function (p, i) {
+        var status = p.filled
+          ? '<span class="tl-status done">' + esc(p.statusText || "已填答案 · 示范期") + "</span>"
+          : '<span class="tl-status todo">框架版 · 答案逐期填充中</span>';
+        return '<a class="tl-item" href="#/p' + (i + 1) + '"><span class="tl-num">' + (i + 1) + '</span><span class="tl-body"><span class="t">' + esc(p.name) + '</span><span class="y">' + esc(p.navYears) + '</span>' + status + '<span class="d" style="display:block">' + esc(p.desc) + '</span></span><span class="tl-arrow">→</span></a>';
+      }).join("");
+
+      // build period pages
+      var holder = document.getElementById("period-pages");
+      holder.innerHTML = PERIODS.map(function (p, i) {
+        return '<div class="page" id="page-p' + (i + 1) + '">' + periodHTML(p, i) + "</div>";
+      }).join("");
+
+      // routing
+      function route() {
+        var h = location.hash || "#/";
+        var m = h.match(/^#\/p([1-8])$/);
+        var current = m ? "p" + m[1] : "home";
+        var pages = document.querySelectorAll(".page");
+        for (var i = 0; i < pages.length; i++) pages[i].classList.remove("on");
+        var el = document.getElementById("page-" + current);
+        if (el) el.classList.add("on");
+        var links = nav.querySelectorAll("a");
+        for (var j = 0; j < links.length; j++) {
+          links[j].classList.toggle("active", links[j].getAttribute("data-route") === current);
+        }
+        document.title = current === "home"
+          ? "西方音乐史 · 考研备考"
+          : PERIODS[parseInt(m[1], 10) - 1].name + " · 西方音乐史考研备考";
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", route);
+      route();
+    </script>
+
+    <script>
+      // ---------- in-page text editing (static, export-to-save) ----------
+      (function () {
+        var EDITABLE = [
+          ".wrap h1", ".wrap h2", ".wrap h3", ".wrap p", ".wrap li",
+          ".crow > div", ".terms .term", ".kw-row .kw",
+          ".tl-body .t", ".tl-body .d",
+          ".exam-card .pct", ".q-card .q-type", ".ans-label", ".ep-title",
+          ".book-card .role", ".topbar-title .name", ".topbar-title .tag",
+          ".p-head .p-no", ".sec-head .sec-tag", ".division", "footer.site"
+        ].join(",");
+        var editing = false;
+        var savedRange = null;
+        var toolbar = document.getElementById("fmt-toolbar");
+        var toggleBtn = document.getElementById("edit-toggle");
+
+        function editableEls() {
+          return document.querySelectorAll(EDITABLE);
+        }
+
+        function setEditing(on) {
+          editing = on;
+          document.body.classList.toggle("editing", on);
+          var els = editableEls();
+          for (var i = 0; i < els.length; i++) {
+            if (on) {
+              els[i].setAttribute("contenteditable", "true");
+              els[i].setAttribute("spellcheck", "false");
+            } else {
+              els[i].removeAttribute("contenteditable");
+              els[i].removeAttribute("spellcheck");
+            }
+          }
+          toggleBtn.textContent = on ? "✎ 正在编辑…" : "✎ 编辑文字";
+          if (!on) hideToolbar();
+        }
+
+        toggleBtn.addEventListener("click", function () { setEditing(!editing); });
+        document.getElementById("exit-edit").addEventListener("click", function () { setEditing(false); });
+
+        // keep links from navigating while editing
+        document.addEventListener("click", function (e) {
+          if (!editing) return;
+          var a = e.target.closest ? e.target.closest("a") : null;
+          if (a && !a.closest(".edit-bar")) e.preventDefault();
+        }, true);
+
+        // ---------- selection toolbar ----------
+        function rememberSelection() {
+          var sel = window.getSelection();
+          if (sel && sel.rangeCount && !sel.isCollapsed) {
+            var r = sel.getRangeAt(0);
+            var node = r.commonAncestorContainer;
+            var el = node.nodeType === 1 ? node : node.parentElement;
+            if (el && el.closest && el.closest('[contenteditable="true"]')) {
+              savedRange = r.cloneRange();
+              return true;
+            }
+          }
+          return false;
+        }
+
+        function showToolbar() {
+          var sel = window.getSelection();
+          if (!sel || !sel.rangeCount) return;
+          var rect = sel.getRangeAt(0).getBoundingClientRect();
+          toolbar.classList.add("show");
+          var tw = toolbar.offsetWidth, th = toolbar.offsetHeight;
+          var x = Math.min(Math.max(8, rect.left + rect.width / 2 - tw / 2), window.innerWidth - tw - 8);
+          var y = rect.top - th - 10;
+          if (y < 8) y = rect.bottom + 10;
+          toolbar.style.left = x + "px";
+          toolbar.style.top = y + "px";
+        }
+
+        function hideToolbar() { toolbar.classList.remove("show"); }
+
+        document.addEventListener("selectionchange", function () {
+          if (!editing) return;
+          if (rememberSelection()) showToolbar(); else hideToolbar();
+        });
+        document.addEventListener("mouseup", function () {
+          if (editing && rememberSelection()) showToolbar();
+        });
+        document.addEventListener("scroll", function () { if (editing) hideToolbar(); }, true);
+
+        function restoreSelection() {
+          if (!savedRange) return false;
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(savedRange);
+          return true;
+        }
+
+        function closestKey(node) {
+          var el = node.nodeType === 1 ? node : node.parentElement;
+          while (el && el !== document.body) {
+            if (el.classList && el.classList.contains("key")) return el;
+            el = el.parentElement;
+          }
+          return null;
+        }
+
+        function unwrap(el) {
+          var parent = el.parentNode;
+          while (el.firstChild) parent.insertBefore(el.firstChild, el);
+          parent.removeChild(el);
+          parent.normalize();
+        }
+
+        function applyFormat(kind) {
+          if (!restoreSelection()) return;
+          var sel = window.getSelection();
+          if (!sel.rangeCount) return;
+          var range = sel.getRangeAt(0);
+          if (range.collapsed) return;
+
+          if (kind === "key") {
+            if (closestKey(range.commonAncestorContainer)) return; // already red
+            var span = document.createElement("span");
+            span.className = "key";
+            try {
+              span.appendChild(range.extractContents());
+              range.insertNode(span);
+              sel.removeAllRanges();
+              var r2 = document.createRange();
+              r2.selectNodeContents(span);
+              sel.addRange(r2);
+              savedRange = r2.cloneRange();
+            } catch (err) { /* partial-node selection: leave as-is */ }
+            return;
+          }
+          if (kind === "unkey") {
+            // unwrap every .key span intersecting the selection
+            var root = range.commonAncestorContainer;
+            var host = root.nodeType === 1 ? root : root.parentElement;
+            var hostEdit = host.closest ? host.closest('[contenteditable="true"]') : null;
+            if (hostEdit) {
+              var keys = hostEdit.querySelectorAll("span.key");
+              for (var i = keys.length - 1; i >= 0; i--) {
+                if (range.intersectsNode(keys[i])) unwrap(keys[i]);
+              }
+            }
+            return;
+          }
+          if (kind === "clear") {
+            document.execCommand("removeFormat", false, null);
+            var root2 = range.commonAncestorContainer;
+            var host2 = root2.nodeType === 1 ? root2 : root2.parentElement;
+            var hostEdit2 = host2 && host2.closest ? host2.closest('[contenteditable="true"]') : null;
+            if (hostEdit2) {
+              var keys2 = hostEdit2.querySelectorAll("span.key");
+              for (var j = keys2.length - 1; j >= 0; j--) {
+                if (savedRange && savedRange.intersectsNode(keys2[j])) unwrap(keys2[j]);
+              }
+            }
+            return;
+          }
+          if (kind === "underline") document.execCommand("underline", false, null);
+          else if (kind === "strike") document.execCommand("strikeThrough", false, null);
+          else if (kind === "bold") document.execCommand("bold", false, null);
+          rememberSelection();
+        }
+
+        var fmtBtns = toolbar.querySelectorAll("button[data-fmt]");
+        for (var b = 0; b < fmtBtns.length; b++) {
+          fmtBtns[b].addEventListener("mousedown", function (e) {
+            e.preventDefault(); // keep the text selection alive
+            applyFormat(this.getAttribute("data-fmt"));
+          });
+        }
+
+        // ---------- export: bake current DOM into a standalone file ----------
+        document.getElementById("export-btn").addEventListener("click", function () {
+          hideToolbar();
+          var clone = document.documentElement.cloneNode(true);
+          clone.querySelector("body").classList.remove("editing");
+          var tb = clone.querySelector("#fmt-toolbar");
+          if (tb) { tb.classList.remove("show"); tb.removeAttribute("style"); }
+          var tg = clone.querySelector("#edit-toggle");
+          if (tg) tg.textContent = "✎ 编辑文字";
+          var eds = clone.querySelectorAll("[contenteditable]");
+          for (var i = 0; i < eds.length; i++) {
+            eds[i].removeAttribute("contenteditable");
+            eds[i].removeAttribute("spellcheck");
+          }
+          var html = "<!doctype html>\n" + clone.outerHTML;
+          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "西方音乐史考研-修改版.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        });
+      })();
+    </script>
+  </body>
+</html>
