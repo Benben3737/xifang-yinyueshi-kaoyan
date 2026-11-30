@@ -581,14 +581,70 @@
       .year-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       @media (max-width: 720px) { .year-grid { grid-template-columns: 1fr; } }
       .year-card {
-        background: var(--teal-bg); border: 1px dashed var(--teal); border-radius: 12px;
-        padding: 16px 20px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 20px; box-shadow: var(--shadow);
       }
-      .year-card h3 { margin: 0 0 4px; font-size: 19px; color: var(--teal); }
-      .year-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+      .year-card h3 { margin: 0 0 2px; font-size: 19px; color: var(--teal); }
+      .year-card .year-src { margin: 0 0 8px; font-size: 13px; color: var(--ink-soft); }
+      .year-card h4 { margin: 12px 0 4px; font-size: 14.5px; color: var(--ink); }
+      .year-card ol { margin: 0; padding-left: 22px; font-size: 14.5px; }
+      .year-card ol li { margin: 0 0 3px; }
+      .e711-src { margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); }
     </style>
-  </head>
+  <style>
+/* ===== 化山湖风格统一覆盖层（与化山湖主页同一套设计语言） ===== */
+:root {
+  --bg: #0b0d10;
+  --surface: #14181d;
+  --surface-2: #1b2026;
+  --ink: #f3f1ea;
+  --ink-soft: #c8c4ba;
+  --line: #2c333b;
+  --accent: #8ecfc8;
+  --accent-ink: #0b0d10;
+  --teal: #8ecfc8;
+  --teal-bg: #12211f;
+  --plum: #c4a3bd;
+  --plum-bg: #241423;
+  --gold: #d3af6e;
+  --gold-bg: #2a1f08;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+}
+h1, h2, h3, .serif, .topbar-title .name {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+a { color: #d5f3ef; }
+a:hover { color: #8ecfc8; }
+.key { color: #f0968e; }
+.topbar { border-bottom: 2px solid #8ecfc8; }
+nav.periods a { border-radius: 999px; }
+nav.periods a.active { background: #8ecfc8; border-color: #8ecfc8; color: #0b0d10; }
+nav.periods a.active .yr { color: #33524e; }
+/* 化山湖归属栏 */
+.hsh-bar {
+  background: #0b0d10;
+  border-bottom: 1px solid #2c333b;
+  color: #f3f1ea;
+}
+.hsh-bar-inner {
+  max-width: 1080px; margin: 0 auto; padding: 12px 16px;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+}
+.hsh-brand {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 20px; font-weight: 650; letter-spacing: 0.12em; color: #f3f1ea; text-decoration: none;
+}
+.hsh-crumb { font-size: 12.5px; color: #9b978e; letter-spacing: 0.08em; }
+.hsh-back { margin-left: auto; font-size: 13.5px; color: #d5f3ef; text-decoration: none; }
+.hsh-back:hover { color: #8ecfc8; }
+</style>
+</head>
   <body>
+<div class="hsh-bar"><div class="hsh-bar-inner"><a class="hsh-brand" href="../index.html">化山湖</a><span class="hsh-crumb">社区作品 · 音乐</span><a class="hsh-back" href="../community.html">← 返回社区作品</a></div></div>
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-title">
@@ -602,7 +658,9 @@
 
     <div class="edit-bar" id="edit-bar">
       <div class="edit-bar-inner">
-        <p class="rule"><b>正在编辑文字。</b>点任意虚线框内的文字即可直接改字；选中文字会浮出工具条，可标红、画线、加粗。<br />注意：页面内改动只在当前页面生效，点「导出修改版网页」下载保存后才算存住；把导出文件发回助手即可同步更新公开版。</p>
+        <p class="rule"><b>正在编辑文字。</b>点任意虚线框内的文字即可直接改字；选中文字会浮出工具条，可标红、画线、加粗。<br />改完点「保存到服务器」即存住，刷新或换设备打开都是新内容；「导出修改版网页」仍可作离线备份。</p>
+        <button type="button" class="export-btn" id="cloud-save">💾 保存到服务器</button>
+        <span id="cloud-save-status" style="font-size:13px;color:var(--ink-soft)"></span>
         <button type="button" class="export-btn" id="export-btn">⬇ 导出修改版网页</button>
         <button type="button" class="exit-edit-btn" id="exit-edit">退出编辑</button>
       </div>
@@ -679,7 +737,7 @@
         </section>
 
         <section class="block">
-          <a class="tl-item" href="#/e711"><span class="tl-num e711-num">711</span><span class="tl-body"><span class="t">上音 711 · 历年真题</span><span class="d" style="display:block">711 结构、官方考纲 18 条、近五年回忆版待补。</span></span><span class="tl-arrow">→</span></a>
+          <a class="tl-item" href="#/e711"><span class="tl-num e711-num">711</span><span class="tl-body"><span class="t">上音 711 · 历年真题</span><span class="d" style="display:block">711 结构、官方考纲 18 条、2020—2025 六年回忆版真题已录入。</span></span><span class="tl-arrow">→</span></a>
         </section>
       </div>
 
@@ -695,11 +753,14 @@
 
         <div class="sec-head know"><h2>一、考试结构</h2><span class="sec-tag">711 音乐学综合理论</span></div>
         <ul class="struct-list">
-          <li>总分 150 分，考试时间 3 小时。</li>
-          <li>试卷分六个板块：中国音乐史、西方音乐史、中国传统音乐理论、音乐美学、世界音乐、音乐心理学；考生从中选答三个板块，且不得选自己主修方向所在的板块。</li>
-          <li>西方音乐史板块题型：以名词解释、简答为主。</li>
-          <li>字数经验（过来人）：名词解释约 500 字，简答 800–1000 字——与本站标准一致。</li>
-          <li>参考书目：沈旋《西方音乐史简编》、于润洋主编《西方音乐通史》、《西方音乐史导学》、王丹丹《西方音乐史习题集（修订版）》。</li>
+          <li><b>考试科目：</b>711 音乐学综合理论（上海音乐学院硕士研究生入学考试）</li>
+          <li><b>全卷总分：</b>150 分</li>
+          <li><b>考试时间：</b>3 小时</li>
+          <li><b>卷面构成：</b>中国音乐史、西方音乐史、中国传统音乐理论、音乐美学、世界音乐、音乐心理学共六个板块，任选三个板块作答，不得选本专业对应板块；每板块折合 50 分</li>
+          <li><b>西方音乐史板块题型</b>（据 2020—2025 六年回忆版，年年一致）：名词解释 6 题、论述题 2 题</li>
+          <li><b>作答字数参考</b>（考生经验）：名词解释约 500 字一条，论述题 800—1000 字一篇</li>
+          <li><b>说明：</b>回忆版未标注每题具体分值</li>
+          <li><b>参考书目：</b>沈旋《西方音乐史简编》、于润洋主编《西方音乐通史》、《西方音乐史导学》、王丹丹《西方音乐史习题集（修订版）》。</li>
         </ul>
 
         <div class="sec-head termq"><h2>二、官方考纲范围</h2><span class="sec-tag">18 条 · 点条目跳到对应时期页</span></div>
@@ -725,14 +786,118 @@
         </div>
         <p class="sec-note e711-footnote">注：第 17、18 条见于旧版考纲，最新版考纲以第 1–16 条为准。</p>
 
-        <div class="sec-head shortq"><h2>三、近五年真题</h2><span class="sec-tag">2025 → 2021 · 由新到旧</span></div>
+        <div class="sec-head shortq"><h2>三、历年真题</h2><span class="sec-tag">2025 → 2020 · 由新到旧</span></div>
         <div class="year-grid">
-          <div class="year-card"><h3>2025 年</h3><p>回忆版待补 —— 官方不公布试卷；如有该年考生回忆版资料（照片、文档、截图均可），发来即可逐字录入此卡。</p></div>
-          <div class="year-card"><h3>2024 年</h3><p>回忆版待补 —— 官方不公布试卷；如有该年考生回忆版资料（照片、文档、截图均可），发来即可逐字录入此卡。</p></div>
-          <div class="year-card"><h3>2023 年</h3><p>回忆版待补 —— 官方不公布试卷；如有该年考生回忆版资料（照片、文档、截图均可），发来即可逐字录入此卡。</p></div>
-          <div class="year-card"><h3>2022 年</h3><p>回忆版待补 —— 官方不公布试卷；如有该年考生回忆版资料（照片、文档、截图均可），发来即可逐字录入此卡。</p></div>
-          <div class="year-card"><h3>2021 年</h3><p>回忆版待补 —— 官方不公布试卷；如有该年考生回忆版资料（照片、文档、截图均可），发来即可逐字录入此卡。</p></div>
+          <div class="year-card">
+            <h3>2025 年</h3>
+            <p class="year-src">考生回忆版 · 西方音乐史板块</p>
+            <h4>名词解释</h4>
+            <ol>
+              <li>抒情歌剧</li>
+              <li>瓦格纳</li>
+              <li>帕莱斯特里纳</li>
+              <li>清唱剧</li>
+              <li>六人团</li>
+              <li>幻想交响曲</li>
+            </ol>
+            <h4>论述题</h4>
+            <ol>
+              <li>贝多芬交响曲领域的艺术成就</li>
+              <li>肖邦的音乐创作</li>
+            </ol>
+          </div>
+          <div class="year-card">
+            <h3>2024 年</h3>
+            <p class="year-src">考生回忆版 · 西方音乐史板块</p>
+            <h4>名词解释</h4>
+            <ol>
+              <li>古希腊悲剧</li>
+              <li>肖邦</li>
+              <li>勋伯格</li>
+              <li>《罗密欧与朱丽叶》</li>
+              <li>交响诗</li>
+              <li>D·斯卡拉蒂</li>
+            </ol>
+            <h4>论述题</h4>
+            <ol>
+              <li>请简述德奥艺术歌曲的发展</li>
+              <li>请简述巴洛克协奏曲的发展与艺术特点</li>
+            </ol>
+          </div>
+          <div class="year-card">
+            <h3>2023 年</h3>
+            <p class="year-src">考生回忆版 · 西方音乐史板块</p>
+            <h4>名词解释</h4>
+            <ol>
+              <li>茶花女</li>
+              <li>理查-施特劳斯</li>
+              <li>康塔塔</li>
+              <li>牧歌</li>
+              <li>表现主义音乐</li>
+              <li>正歌剧</li>
+            </ol>
+            <h4>论述题</h4>
+            <ol>
+              <li>请简述莫扎特的歌剧创作</li>
+              <li>请简述马勒的交响曲创作</li>
+            </ol>
+          </div>
+          <div class="year-card">
+            <h3>2022 年</h3>
+            <p class="year-src">考生回忆版 · 西方音乐史板块</p>
+            <h4>名词解释</h4>
+            <ol>
+              <li>众赞歌</li>
+              <li>喜歌剧</li>
+              <li>维瓦尔第</li>
+              <li>《田园交响曲》</li>
+              <li>巴托克</li>
+              <li>固定乐思</li>
+            </ol>
+            <h4>论述题</h4>
+            <ol>
+              <li>请简述19世纪德奥艺术歌曲的发展</li>
+              <li>请简述海顿的交响曲创作</li>
+            </ol>
+          </div>
+          <div class="year-card">
+            <h3>2021 年</h3>
+            <p class="year-src">考生回忆版 · 西方音乐史板块</p>
+            <h4>名词解释</h4>
+            <ol>
+              <li>意大利</li>
+              <li>亨德尔</li>
+              <li>法国民族乐派</li>
+              <li>新古典主义</li>
+              <li>《特里斯坦与伊索尔德》</li>
+              <li>柴可夫斯基</li>
+            </ol>
+            <h4>论述题</h4>
+            <ol>
+              <li>请简述莫扎特的协奏曲创作</li>
+              <li>请简述意大利歌剧早期的发展</li>
+            </ol>
+          </div>
+          <div class="year-card">
+            <h3>2020 年</h3>
+            <p class="year-src">考生回忆版 · 西方音乐史板块</p>
+            <h4>名词解释</h4>
+            <ol>
+              <li>经文歌</li>
+              <li>交响诗</li>
+              <li>印象主义音乐</li>
+              <li>约翰·凯奇</li>
+              <li>弥撒曲</li>
+              <li>新德意志乐派</li>
+            </ol>
+            <h4>论述题</h4>
+            <ol>
+              <li>请简述巴赫的音乐创作</li>
+              <li>请简述贝多芬的交响曲创作</li>
+            </ol>
+          </div>
         </div>
+        <p class="e711-src">题目来源为考生回忆整理版（小红书 Music_泛音），个别条目原图字样不完整处按原图录入，仅供备考参考。</p>
       </div>
     </main>
 
@@ -1800,5 +1965,69 @@
         });
       })();
     </script>
-  </body>
+  
+<script>
+// ---------- cloud save (CloudBase 云函数) ----------
+(function () {
+  var API = 'https://huashanhu-d8gc6g7x681612ecd-1542175561.ap-shanghai.app.tcloudbase.com/xifang-edits';
+  var SEL = [".wrap h1", ".wrap h2", ".wrap h3", ".wrap p", ".wrap li",
+    ".crow > div", ".terms .term", ".kw-row .kw",
+    ".tl-body .t", ".tl-body .d", ".o-title", ".o-loc",
+    ".exam-card .pct", ".q-card .q-type", ".ans-label", ".ep-title",
+    ".book-card .role", ".topbar-title .name", ".topbar-title .tag",
+    ".p-head .p-no", ".sec-head .sec-tag", ".division", "footer.site"].join(",");
+  function els() { return Array.prototype.slice.call(document.querySelectorAll(SEL)); }
+  function fp(el) { return (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+  var pristine = [], baseline = [];
+  function snapPristine() { pristine = els().map(fp); }
+  function snapBaseline() { baseline = els().map(function (el) { return el.innerHTML; }); }
+  function load() {
+    snapPristine(); snapBaseline();
+    fetch(API, { method: "GET" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || !j.edits) return;
+      var e = els();
+      Object.keys(j.edits).forEach(function (k) {
+        var i = parseInt(k.slice(1), 10);
+        if (isNaN(i) || !e[i]) return;
+        var rec = j.edits[k];
+        if (rec.orig && pristine[i] && rec.orig !== pristine[i]) return;
+        e[i].innerHTML = rec.html;
+      });
+      snapBaseline();
+    }).catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+  function save() {
+    var status = document.getElementById("cloud-save-status");
+    var token = sessionStorage.getItem("xifang_edit_token");
+    if (!token) {
+      token = window.prompt("请输入编辑口令（站主专用）：");
+      if (!token) return;
+      sessionStorage.setItem("xifang_edit_token", token);
+    }
+    var e = els(), items = [];
+    e.forEach(function (el, i) {
+      if (el.innerHTML !== baseline[i]) items.push({ key: "b" + i, html: el.innerHTML, orig: pristine[i] });
+    });
+    if (!items.length) { status.textContent = "没有改动需要保存。"; return; }
+    status.textContent = "正在保存 " + items.length + " 处改动…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token, items: items }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) {
+          snapBaseline();
+          var d = new Date();
+          status.textContent = "✓ 已保存到服务器（" + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2) + "），刷新或换设备打开都是新内容。";
+        } else {
+          sessionStorage.removeItem("xifang_edit_token");
+          status.textContent = "保存失败：" + ((j && j.error) || "未知错误") + "，请重试。";
+        }
+      })
+      .catch(function () { status.textContent = "保存失败：网络错误，请重试。"; });
+  }
+  var btn = document.getElementById("cloud-save");
+  if (btn) btn.addEventListener("click", save);
+})();
+</script>
+</body>
 </html>
